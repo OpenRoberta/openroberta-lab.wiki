@@ -1,0 +1,1 @@
+This page has been merged with [[General Sensor Actor Block for Arduino]].

@@ -4,7 +4,7 @@ Eclipse setup is fairly simple. Before we import the Open Roberta Lab project in
 
 We have designed our code style formatter for Java and JavaScript code. 
 
-* Go to **Window->Preferences->Java->Code Style->Formatter** and import _openRobertaJava_ formatter from _robertalab/Resources/formatter_ folder
+* Go to **Window->Preferences->Java->Code Style->Formatter** and import _openRobertaJava_ formatter from _openroberta-lab/Resources/formatter_ folder
 * Do the same for Javascript
 
 ### Setup 'save actions'
@@ -51,7 +51,7 @@ You are now running OpenRoberta server locally on tour machine and can edit all 
 `-d database.parentdir=<path to git repository>/OpenRobertaParent/OpenRobertaServer/`  
 `-d server.staticresources.dir=<path to git repository>/OpenRobertaParent/OpenRobertaServer/staticResources`  
 `-d robot.crosscompiler.resourcebase=<path to git repository>` e.g. `<path to git repositories>/ora-cc-rsc`
-  * in Working directory: Check Other and add: `<path to your git repo>/robertalab/`
+  * in Working directory: Check Other and add: `<path to your git repo>/openroberta-lab/`
 
 
 

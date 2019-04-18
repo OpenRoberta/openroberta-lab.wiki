@@ -47,7 +47,10 @@ You are now running OpenRoberta server locally on tour machine and can edit all 
   * This will immediately start the server, but paths to the compiler are not correct until now
   * Terminate the server with a click on the red square
 * Go to run configurations in Eclipse (drop-down arrow next to green run button), select ServerStarter and go to Arguments. 
-  * in Program Arguments add: `-d database.parentdir=<path to git repository>/OpenRobertaParent/OpenRobertaServer/ -d server.staticresources.dir=<path to git repository>/OpenRobertaParent/OpenRobertaServer/staticResources` 
+  * in Program Arguments add:  
+`-d database.parentdir=<path to git repository>/OpenRobertaParent/OpenRobertaServer/`  
+`-d server.staticresources.dir=<path to git repository>/OpenRobertaParent/OpenRobertaServer/staticResources`  
+`-d robot.crosscompiler.resourcebase=<path to git repository>` e.g. `<path to git repositories>/ora-cc-rsc`
   * in Working directory: Check Other and add: `<path to your git repo>/robertalab/`
 
 

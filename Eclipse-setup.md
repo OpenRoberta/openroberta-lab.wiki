@@ -61,7 +61,7 @@ If you encounter an error with hibernate go to run configurations in Eclipse (dr
 
 After updating certain resources or if something gets cached and does not change, right click on any project and go to **Maven -> Update** project, in the window that pops up, select all related projects and update. If this does not help, open Terminal (e.g. Git Bash) and type:
 
-> cd robertalab
+> cd openroberta-lab
 
 > mvn clean install
 

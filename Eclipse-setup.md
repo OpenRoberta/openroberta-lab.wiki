@@ -50,20 +50,18 @@ You are now running OpenRoberta server locally on tour machine and can edit all 
   * in Program Arguments add:  
 `-d database.parentdir=<path to git repository>/OpenRobertaServer/`  
 `-d server.staticresources.dir=<path to git repository>/OpenRobertaServer/staticResources`  
-`-d robot.crosscompiler.resourcebase=<path to git repository>` e.g. `<path to git repositories>/ora-cc-rsc`
+`-d robot.crosscompiler.resourcebase=<path to the ora-cc-rsc repository>/`
   * in Working directory: Check Other and add: `<path to your git repo>/openroberta-lab/`
 
 
 
 ### Possible errors
 If you encounter an error with hibernate go to run configurations in Eclipse (drop-down arrow next to green run button), select ServerStarter and go to Arguments, add this argument as well: 
-`-d hibernate.connection.url=jdbc:hsqldb:file:<path to git repository>/OpenRobertaParent/OpenRobertaServer/db-<insert version here>/openroberta-db`
+`-d hibernate.connection.url=jdbc:hsqldb:file:<path to git repository>/OpenRobertaServer/db-<insert version here>/openroberta-db`
 
-After updating certain resources or if something gets cached and does not change, right click on any project and go to **Maven -> Update** project, in the window that pops up, select all related projects and update. If this does not help, open Terminal (e.g. Git Bash) and type:
-
-> cd openroberta-lab
-
-> mvn clean install
+After updating certain resources or if something gets cached and does not change, right click on any project and go to **Maven -> Update** project, in the window that pops up, select all related projects and update. If this does not help, open Terminal (e.g. Git Bash) and type:   
+`cd openroberta-lab`   
+`mvn clean install`
 
 
 If you encounter "name of robot" has invalid factory - `class not found exception` - this is due to the fact that your classpath is not updated. Right click OpenRobertaServer project, go to **Properties -> Java Build Path -> Projects** and add all robot plugin projects and click "Apply". Now all needed classes should be on the class path.

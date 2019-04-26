@@ -13,10 +13,12 @@ Here are some more ideas to improve the connection programs in general:
 - Improved update process for EV3
   - Server decides files
   - Robot only validates the files, but does not choose them
-- Auto copying of the token
 - Add EV3dev to supported robots
 - Calliope Bluetooth flashing
 - Create .deb install for Debian based systems
 - Automated testing
-- Improved deployment
 - Refactor UI
+
+Done:
+- Improved deployment
+- Auto copying of the token

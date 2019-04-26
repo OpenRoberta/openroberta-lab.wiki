@@ -26,8 +26,9 @@ We have designed our code style formatter for Java and JavaScript code.
         * This will immediately start the server, but paths to the compiler are not correct until now
         * Terminate the server with a click on the red square
 * Open newly generated Run Configuration
-    * in `Program Arguments` add: `-d database.mode=embedded  -d database.parentdir=OpenRobertaParent/OpenRobertaServer/ -d server.staticresources.dir=OpenRobertaParent/OpenRobertaServer/staticResources`
-    * Make sure the `Working directory` is set: <path to your git repo>/robertalab/
+    * in `Program Arguments` add: `-d database.parentdir=<path to git repository>/OpenRobertaServer/ -d server.staticresources.dir=<path to git repository>/OpenRobertaServer/staticResources -d
+robot.crosscompiler.resourcebase=<path to the ora-cc-rsc repository>` (relative paths also work)
+    * Make sure the `Working directory` is set: `<path to your git repo>/openroberta-lab/` (relative paths also work)
 
 ### Run the tests ###
 

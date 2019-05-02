@@ -26,8 +26,8 @@ Model of the OR database with groups:
 [graphml file to edit the model](https://github.com/OpenRoberta/openroberta-lab/blob/groups/Resources/database_visualization/OR_DB_with_groups.graphml)
 
 Description (added groups):
-* Each used is now defined not only by ACCOUNT but also GROUP_ID. If GROUP_ID is null -- the user is a teacher that has an email that can be confirmed or used to restore his or the student's lost passwords. Otherwise, USER is a student.
+* Each used is now defined not only by ACCOUNT but also GROUP_ID. If GROUP_ID is null -- the user is a teacher that has an email that can be confirmed or used to restore his or the student's lost passwords. Otherwise, USER is a student. By default GROUP_ID is null and thereby USER is a teacher.
 * Teacher-USER can own a GROUP -- NAME of the GROUP and OWNER_ID (USER's) are required to define the table
-* Student-USER can be in a GROUP
+* Student-USER can belong to a GROUP
 * GROUP can be limited to multiple ROBOT types, if the ROBOT types list is empty -- programs for all ROBOTs can be shared in the GROUP
 * GROUP can have ACCESS_RIGHT_HISTORY that can also be null -- GROUP_ID is required to define the table

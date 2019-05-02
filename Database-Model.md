@@ -17,6 +17,7 @@ Description:
 * Multiple PROGRAMs can be run on a ROBOT -- NAME of the ROBOT is required to define the table
 * ROBOT can have multiple CONFIGURATIONs
 * Multiple CONFIGURATIONs can be hashed to CONFIGURATION_DATA -- CONFIGURATION_HASH is required to define the table
+* TOOLBOX is not used at the moment
 
 Model of the OR database with groups:
 

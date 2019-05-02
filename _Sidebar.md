@@ -22,6 +22,7 @@
   * [[IntelliJ setup]]
 * Architecture
   * [[System Overview]]
+  * [[Database Model]]
   * [[Robot-Server Protocol]]
   * [[Plugin Structure for Robots]]
   * [[NAO client]]

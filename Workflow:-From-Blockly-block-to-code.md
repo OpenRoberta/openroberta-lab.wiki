@@ -24,8 +24,20 @@ Now the user clicks the `show code` button. Blockly generates a XML representati
         </value>
     </block>
 
-The XML is stored in a JSON object and send from the browser (till here everything is Javascript) to a REST-endpoint of the server. From here everything is implemented in Java.
+The XML is stored into a JSON object and send from the browser (up to this ponit everything is Javascript) to a REST-endpoint of the server. From here everything is implemented in Java.
 
-XML is not nice to process and should be validated w.r.t. a schema. The XML, which Blockly generates, matches a schema defined in `blockly.xsd`. It is common to use the JAXB framework to process XML input:
+XML is not nice to process and furthermore XML should be validated w.r.t. a schema. The XML, which Blockly generates, matches the schema defined in `OpenRobertaRobot/src/main/resources/blockly.xsd`. It is common to use the JAXB framework to process XML input and to use a JAXB tool to generate beans for the XML elements. This is done with maven at compile time. You'll find the generated classes in `OpenRobertaRobot/target/generated-sources/jaxb/blockly/de/fhg/iais/roberta/blockly/generated`.
 
-* from the xsd a JAXB tool generates beans for the XML elements and so on. You'll 
+For unit test there exist a lot of helper classes (whose names follow the pattern `*Helper*ForXmlTest`), which show, how the transformation with these generated classes is done programmatically. The basis of the transformation is class `JaxbHelper`:
+
+* it takes the `blockly.xsd` to generate two static objects: the schema object `blockSetSchema` and the jaxb context object `jaxbContext`. Note, that objects of class `BlockSet` are the root of transformed XML.
+* method `BlockSet xml2BlockSet(String blocklyXml)` of class `JaxbHelper` creates an unmarshaller (i.e. an transformer from XML to bean), sets the schema, starts the transformation and returns the `BlockSet` object representing the transformed XML.
+
+Our code snippet is transformed to the Java object tree:
+
+ 
+
+    
+
+
+

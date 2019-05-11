@@ -7,7 +7,7 @@ Persistence is implemented using the [hibernate orm](http://hibernate.org/orm/) 
 
 The robot functionality is contained in plugins. The robots that are offered by a server are configured through the `robot.whitelist` property.
 
-Robots use different mechanisms to communicate with the server (see [Robot connectivity matrix]). Those that use wifi will talk http-rest to the server. The server side handler are under [OpenRobertaServer/src/main/java/de/fhg/iais/roberta/javaServer/restServices/robot](https://github.com/OpenRoberta/openroberta-lab/tree/develop/OpenRobertaServer/src/main/java/de/fhg/iais/roberta/javaServer/restServices/robot)
+Robots use different mechanisms to communicate with the server (see [[Robot connectivity matrix]]). Those that use wifi will talk http-rest to the server. The server side handler are under [OpenRobertaServer/src/main/java/de/fhg/iais/roberta/javaServer/restServices/robot](https://github.com/OpenRoberta/openroberta-lab/tree/develop/OpenRobertaServer/src/main/java/de/fhg/iais/roberta/javaServer/restServices/robot)
 
 _TODO_:
 * main server components

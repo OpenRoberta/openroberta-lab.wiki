@@ -28,7 +28,7 @@
   * [[NAO client]]
   * [[Colors and Colours in OpenRoberta]]
 * Blockly
-  * [[Workflow: From Blockly block to code]]
+  * [[From Blockly XML to Code Generation]]
   * [[Adding new blockly block in frontend]]
   * [[Connecting blockly block with java backend]]
 * Software engineering issues

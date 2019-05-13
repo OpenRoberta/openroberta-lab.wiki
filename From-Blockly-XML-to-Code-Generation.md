@@ -48,7 +48,7 @@ The bean returned is structurally equivalent to the XML. For instance, the XML e
 
 Our code snippet is transformed to the JAXB-gemnerated tree:
 
-    to be filled
+[[images/jaxb-bean-annotated.png]]
 
 ## AST
 

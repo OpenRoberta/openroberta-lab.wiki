@@ -44,7 +44,7 @@ For unit test there exist a lot of helper classes (whose names follow the patter
 * it takes the `blockly.xsd` to generate two static objects: the schema object `blockSetSchema` and the jaxb context object `jaxbContext`. Note, that objects of class `BlockSet` are the root of transformed XML.
 * method `BlockSet xml2BlockSet(String blocklyXml)` of class `JaxbHelper` creates an unmarshaller (i.e. an transformer from XML to beans), sets the schema, starts the transformation and returns the `BlockSet` object representing the transformed XML.
 
-The bean returned is structurally equivalent to the XML. For instance, the XML element `statement` contains an unlimited number of sub-elements, which are blocks, the generated class `Statement` contains a getter `getBlock()`, which returns a `List<Block> `. To tell it again: JAXB generates another representation only, which is much easier to process later.
+The bean returned is structurally equivalent to the XML. For instance, the XML element `statement` contains an unlimited number of sub-elements, which are blocks, the generated class `Statement` contains a getter `getBlock()`, which returns a `List<Block> `. To tell it again: JAXB generates another representation, which is much easier to process than a XML string.
 
 Our code snippet is transformed to the JAXB-gemnerated tree:
 

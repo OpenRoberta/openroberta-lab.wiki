@@ -4,9 +4,8 @@ IntelliJ provides a free IDEA community edition.
 
 We have designed our code style formatter for Java and JavaScript code.
 
-* Go to **File->Settings->Editor->Code Style->Java->Cog symbol->Import Scheme->Eclipse XML Profile** and import openRobertaJava formatter from robertalab/Resources/formatter folder
+* Go to **File->Settings->Editor->Code Style->Java->Cog symbol->Import Scheme->Eclipse XML Profile** and import openRobertaJava formatter from `./Resources/formatter` folder
 * Do the same for Javascript (in IDEA Ultimate)
-
 
 ### Import the project ###
 

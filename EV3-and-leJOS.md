@@ -9,4 +9,4 @@ As EV3Lejos uses the legacy diffie hellman algorithm for key exchange, it has to
 * password: robot (default)
 * ip: 10.0.1.1 (usb) or other network ip (displayed on screen)
 
-`ssh root@10.0.1.1 -oKexAlgorithms=+diffie-hellman-group1-sha1`
+`ssh root@10.0.1.1 -oKexAlgorithms=+diffie-hellman-group1-sha1 -c aes128-cbc`

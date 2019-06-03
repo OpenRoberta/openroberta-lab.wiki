@@ -1,4 +1,4 @@
-## Anforderungen an Lerngruppen für Lehrer
+## Anforderungen an (Lern-)Gruppen für Lehrer
 
 Sorry, in german. If after some discussions we get more detailed requirements, I'll translate it, of course :-). Please mail enhancements, corrections, questions
 to reinhard dot budde at iais.fraunhofer.de

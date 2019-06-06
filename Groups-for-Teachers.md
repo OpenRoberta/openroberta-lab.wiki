@@ -57,3 +57,6 @@ Ein späterer Ausbau wird folgendes ermöglichen:
   oder summarisch von der GA in der Lerngruppe gesehen werden können. Die Antwort kann den Namen eines Programms
   des GM enthalten.
   [ist es evtl. besser, dies in einen Chat zu verlagern, um doppelte Implementationen zu vermeiden?]
+
+
+## Mock-ups for Teacher Groups

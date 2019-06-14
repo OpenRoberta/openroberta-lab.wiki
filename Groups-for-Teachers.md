@@ -60,3 +60,7 @@ Ein späterer Ausbau wird folgendes ermöglichen:
 
 
 ## Mock-ups for Teacher Groups
+
+Groups for teachers from the [teacher's](https://raw.githubusercontent.com/wiki/OpenRoberta/openroberta-lab/documents/Teacher.pdf) point of view
+
+Groups for teachers from the [student's](https://raw.githubusercontent.com/wiki/OpenRoberta/openroberta-lab/documents/Student.pdf) point of view

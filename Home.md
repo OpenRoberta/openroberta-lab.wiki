@@ -1,4 +1,1 @@
-<img src="https://github.com/OpenRoberta/openroberta-lab/blob/master/OpenRobertaServer/staticResources/css/svg/OpenRobertaLab_logo.svg" width="40%">
-
-
 The programming environment »Open Roberta Lab« by Fraunhofer IAIS enables children and adolescents to program robots. A variety of different programming blocks are provided to program motors and sensors of the robot. Open Roberta Lab uses an approach of graphical programming so that beginners can seamlessly start coding. As a cloud-based application, the platform can be used without prior installation of specific software but runs in any popular browser, independent of operating system and device.

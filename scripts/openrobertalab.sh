@@ -15,7 +15,7 @@
 case "$1" in
     start)
         cd /home/pi/OpenRoberta
-        nohup ./admin.sh start-embedded-server -d server.port=80 -d robot.crosscompiler.resourcebase=ora-cc-rsc -d database.parentdir=. -d robot.whitelist=sim,wedo,ev3lejosv1,ev3lejosv0,ev3dev,nxt,microbit,botnroll,nao,bob3,sensebox,mbot,uno,nano,mega,calliope2017,calliope2016 &
+        nohup ./admin.sh start-embedded-server -d server.port=80 -d robot.crosscompiler.resourcebase=ora-cc-rsc -d database.parentdir=. -d robot.whitelist=sim,wedo,ev3lejosv1,ev3lejosv0,ev3dev,nxt,microbit,botnroll,nao,bob3,sensebox,mbot,uno,nano,mega,calliope2017,calliope2016&
         ;;
     stop)
         cd /home/pi/OpenRoberta

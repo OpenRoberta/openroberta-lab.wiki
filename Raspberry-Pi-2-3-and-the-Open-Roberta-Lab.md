@@ -106,17 +106,17 @@ $ pip install uflash
 Copy the server from the released versions on Github, just execute the following commands:
 
 ```
-$ wget https://github.com/OpenRoberta/robertalab/releases/download/V-3.0.3/robertalab_arm_binaries.zip
-$ unzip robertalab_arm_binaries.zip
-$ mv robertalab_arm_binaries OpenRoberta 
-$ rm robertalab_arm_binaries.zip 
+$ wget https://github.com/OpenRoberta/openroberta-lab/releases/download/ORA-3.4.1/robertalab-binaries.zip
+$ unzip robertalab-binaries.zip
+$ mv robertalab-binaries OpenRoberta 
+$ rm robertalab-binaries.zip 
 $ cd OpenRoberta
 ```  
-If you have a previously used database available you should copy it now into the OpenRoberta folder. For this documented version it might be something like db-3.0.2 or a lower version. If you don't have a database a new one will be created with the first start of the server.  
+If you have a previously used database available you should copy it now into the OpenRoberta folder. For this documented version it might be something like db-3.4.1 or a lower version. If you don't have a database an empty one will be created with the first start of the server. 
 
 check if the server is running:
 ```    
-$ ./start-ora-server-with-db-embedded.sh
+$ ./admin.sh start-embedded-server
 ```  
 
 open a browser window and type  

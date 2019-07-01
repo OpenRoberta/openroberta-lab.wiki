@@ -18,6 +18,7 @@
 **Development**
 * Get Started
   * [[Git Workflow]]
+  * [[Server setup]]
   * [[Eclipse setup]]
   * [[IntelliJ setup]]
 * Architecture

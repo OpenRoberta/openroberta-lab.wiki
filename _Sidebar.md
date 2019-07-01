@@ -20,7 +20,7 @@
   * [[Git Workflow]]
   * [[Server setup]]
   * [[Import into Eclipse]]
-  * [[IntelliJ setup]]
+  * [[Importing into IntelliJ]]
 * Architecture
   * [[System Overview]]
   * [[Database Model]]

@@ -1,4 +1,5 @@
 ### Setting up the project on Ubuntu 18.04 LTS ###
+All of the steps are done in the Terminal:
 
 * Create a new folder with `mkdir ~/OpenRoberta`
 * `git clone` both the '*openroberta-lab*' and '*ora-cc-rsc*' repository into the '*OpenRoberta*' directory

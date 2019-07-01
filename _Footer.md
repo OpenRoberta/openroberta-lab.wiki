@@ -1,1 +1,1 @@
-[[Home]] | [[Community]] | [[Installation]] | [[Development]] | [Team](https://github.com/orgs/OpenRoberta/teams/open-roberta-team) <img align="right" width = "25px" src="https://github.com/OpenRoberta/robertalab/blob/master/OpenRobertaParent/OpenRobertaServer/staticResources/css/img/Nepo_N.png">
+[[Home]] | [[Community]] | [[Installation]] | [Team](https://github.com/orgs/OpenRoberta/teams/open-roberta-team) <img align="right" width = "25px" src="https://github.com/OpenRoberta/robertalab/blob/master/OpenRobertaParent/OpenRobertaServer/staticResources/css/img/Nepo_N.png">

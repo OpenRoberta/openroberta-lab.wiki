@@ -19,7 +19,7 @@
 * Get Started
   * [[Git Workflow]]
   * [[Server setup]]
-  * [[Import into Eclipse]]
+  * [[Importing into Eclipse]]
   * [[Importing into IntelliJ]]
 * Architecture
   * [[System Overview]]

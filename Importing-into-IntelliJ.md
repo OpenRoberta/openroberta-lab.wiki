@@ -10,7 +10,7 @@ We have designed our code style formatter for Java and JavaScript code.
 -->
 
 ### Import the project in IntelliJ ###
-
+This assumes that you have read and followed the 'Prerequisites' page in our wiki with the same paths.
 * Start IntelliJ and use 'File | Open Project (Alt + F + O)'
 * Navigate to the '*openroberta-lab*' directory that was cloned with git and double-click it
 * In the upcoming dialog select 'Open as project'

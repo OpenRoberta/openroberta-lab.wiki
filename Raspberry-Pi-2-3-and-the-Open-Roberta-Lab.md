@@ -1,4 +1,4 @@
-<p align="center"><em>It is highly recommended to checkout the raspberry's websites, especially <a href="https://www.raspberrypi.org/help/">https://www.raspberrypi.org/help/</a>, where you will find all information about the necessary steps to get started.</em></p>
+<p align="center"><em>It is highly recommended to check the raspberry's websites, especially <a href="https://www.raspberrypi.org/help/">https://www.raspberrypi.org/help/</a>, where you will find all information about the necessary steps to get started.</em></p>
 
 You want to work with the Open Roberta Lab locally, e.g. in a classroom, with a raspberry pi?
 Here we explain all necessary steps to have a full working Open Roberta Server on a raspberry pi. 

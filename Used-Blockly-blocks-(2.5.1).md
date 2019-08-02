@@ -1,3 +1,5 @@
+The following list is derived from unique entries in all expert toolbox declarations and is not (yet) complete, because of missing information for mapped blocks.
+
  | Blockly type | mapped to | blocking |
  | --- | --- | --- |
  | bob3Actions_set_led | | |

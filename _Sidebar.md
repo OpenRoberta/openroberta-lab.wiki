@@ -32,6 +32,7 @@
   * [[From Blockly XML to Code Generation]]
   * [[Adding new blockly block in frontend]]
   * [[Connecting blockly block with java backend]]
+  * [[Used Blockly blocks (3.5.1)]]
 * Software engineering issues
   * [[Integration tests]]
   * [[Nepo assertion and debugging]]

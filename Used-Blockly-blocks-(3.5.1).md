@@ -1,86 +1,229 @@
 The following list is derived from unique entries in all expert toolbox declarations and is not (yet) complete, because of missing information for mapped blocks.
 
- | Blockly type | mapped to | blocking |
- | --- | --- | --- |
- | bob3Actions_set_led | | |
- | bob3Sensors_ambientlight | | |
- | bob3Sensors_getCode | | |
- | bob3Sensors_getSample_bob3 | | |
- | bob3Sensors_temperature_getSample | | |
- | controls_repeat | | |
- | controls_repeat_ext | | |
- | logic_boolean | | |
- | logic_compare | | |
- | logic_operation | | |
- | makeblockActions_leds_off | | |
- | makeblockActions_leds_on | | |
- | math_arithmetic | | |
- | math_number | | |
- | math_random_int | | |
- | mbedActions_display_clear | | |
- | mbedActions_display_image | | |(|)
- | mbedActions_display_text | | |
- | mbedActions_leds_off | | |
- | mbedActions_leds_on | | |
- | mbedActions_play_note | | |
- | mbedColour_picker | | |
- | mbedControls_wait_for | | |
- | mbedImage_get_image | | |
- | mbedImage_image | | |
- | mbedSensors_compass_getSample | | |
- | mbedSensors_gesture_isActive | | |
- | mbedSensors_getSample | | |
- | mbedSensors_key_isPressed | | |
- | mbedSensors_pin_isTouched | | |
- | mbedSensors_temperature_getSample | | |
- | mbedSensors_timer_getSample | | |
- | mbedSensors_timer_reset | | |
- | robActions_brickLight_on | | |
- | robActions_display_clear | | |
- | robActions_display_clear_i2c | | |
- | robActions_display_text | | |
- | robActions_display_text_i2c | | |
- | robActions_led_off | | |
- | robActions_led_on | | |
- | robActions_motorDiff_curve | | |
- | robActions_motorDiff_curve_for | | |
- | robActions_motorDiff_on | | |
- | robActions_motorDiff_on_for | | |
- | robActions_motorDiff_stop | | |
- | robActions_motorDiff_turn | | |
- | robActions_motorDiff_turn_for | | |
- | robActions_play_tone | | |
- | robActions_sendData | | |
- | robActions_serial_print | | |
- | robActions_write_pin | | |
- | robColour_picker | | |
- | robControls_if | | |
- | robControls_ifElse | | |
- | robControls_loopForever | | |
- | robControls_wait_for | | |
- | robControls_wait_time | | |
- | robSensors_accelerometer_getSample | | |
- | robSensors_battery_voltage | | |
- | robSensors_colour_getSample | | |
- | robSensors_compass_getSample | | |
- | robSensors_gesture_getSample | | |
- | robSensors_getSample | | |
- | robSensors_getSample_ardu | | |
- | robSensors_gyro_getSample | | |
- | robSensors_humidity_getSample | | |
- | robSensors_infrared_getSample | | |
- | robSensors_key_getSample | | |
- | robSensors_key_isPressed | | |
- | robSensors_light_getSample | | |
- | robSensors_lightveml_getSample | | |
- | robSensors_motion_getSample | | |
- | robSensors_out_getSample | | |
- | robSensors_pintouch_getSample | | |
- | robSensors_potentiometer_getSample | | |
- | robSensors_sound_getSample | | |
- | robSensors_temperature_getSample | | |
- | robSensors_timer_getSample | | |
- | robSensors_timer_reset | | |
- | robSensors_ultrasonic_getSample | | |
- | text | | |
- | text_comment | | |
+ | Blockly type | blocking | mapped to |
+ | --- | :---: | --- |
+ | bob3Actions_recall | - | | 
+ | bob3Actions_remember | - | | 
+ | bob3Actions_set_led | - | | 
+ | bob3Communication_receiveBlock | - | | 
+ | bob3Communication_sendBlock | - | | 
+ | bob3Sensors_ambientlight | - | | 
+ | bob3Sensors_getCode | - | | 
+ | bob3Sensors_getSample_bob3 | - | | 
+ | bob3Sensors_temperature_getSample | - | | 
+ | controls_flow_statements | - | | 
+ | controls_repeat_ext | - | | 
+ | controls_whileUntil | - | | 
+ | logic_boolean | - | | 
+ | logic_compare | - | | 
+ | logic_negate | - | | 
+ | logic_null | - | | 
+ | logic_operation | - | | 
+ | logic_ternary | - | | 
+ | makeblockActions_leds_off | - | | 
+ | makeblockActions_leds_on | - | | 
+ | math_arithmetic | - | | 
+ | math_constant | - | | 
+ | math_constrain | - | | 
+ | math_modulo | - | | 
+ | math_number | - | | 
+ | math_number | - | | 
+ | math_number_property | - | | 
+ | math_on_list | - | | 
+ | math_random_float | - | | 
+ | math_random_int | - | | 
+ | math_round | - | | 
+ | math_single | - | | 
+ | math_trig | - | | 
+ | mbedActions_display_clear | - | | 
+ | mbedActions_display_getBrightness | - | | 
+ | mbedActions_display_getPixel | - | | 
+ | mbedActions_display_image | - | | 
+ | mbedActions_display_setBrightness | - | | 
+ | mbedActions_display_setPixel | - | | 
+ | mbedActions_display_text | x | | 
+ | mbedActions_fourDigitDisplay_clear | - | | 
+ | mbedActions_fourDigitDisplay_show | - | | 
+ | mbedActions_ledBar_set | - | | 
+ | mbedActions_leds_off | - | | 
+ | mbedActions_leds_on | - | | 
+ | mbedActions_motor_on | - | | 
+ | mbedActions_motors_on | - | | 
+ | mbedActions_motors_stop | - | | 
+ | mbedActions_motor_stop | - | | 
+ | mbedActions_pin_set_pull | - | | 
+ | mbedActions_play_note | x | | 
+ | mbedActions_play_tone | x | | 
+ | mbedActions_single_motor_on | - | | 
+ | mbedActions_single_motor_stop | - | | 
+ | mbedActions_switch_led_matrix | - | | 
+ | mbedActions_write_to_pin | - | | 
+ | mbedColour_picker | - | | 
+ | mbedColour_rgb | - | | 
+ | mbedCommunication_receiveBlock | - | | 
+ | mbedCommunication_sendBlock | - | | 
+ | mbedCommunication_setChannel | - | | 
+ | mbedControls_wait_for | x | | 
+ | mbedImage_get_image | - | | 
+ | mbedImage_image | - | | 
+ | mbedImage_invert | - | | 
+ | mbedImage_shift | - | | 
+ | mbedSensors_compass_getSample | - | | 
+ | mbedSensors_gesture_isActive | - | | 
+ | mbedSensors_getSample | - | | 
+ | mbedSensors_key_isPressed | - | | 
+ | mbedSensors_temperature_getSample | - | | 
+ | mbedSensors_timer_getSample | - | | 
+ | mbedSensors_timer_reset | - | | 
+ | naoActions_animation | - | | 
+ | naoActions_applyPosture | - | | 
+ | naoActions_autonomous | - | | 
+ | naoActions_forgetFace | - | | 
+ | naoActions_getLanguage | - | | 
+ | naoActions_getVolume | - | | 
+ | naoActions_hand | - | | 
+ | naoActions_learnFace | - | | 
+ | naoActions_ledOff | - | | 
+ | naoActions_ledReset | - | | 
+ | naoActions_moveJoint | - | | 
+ | naoActions_pointLookAt | - | | 
+ | naoActions_randomEyes | - | | 
+ | naoActions_rasta | - | | 
+ | naoActions_recordVideo | - | | 
+ | naoActions_rgbLeds | - | | 
+ | naoActions_setIntensity | - | | 
+ | naoActions_setVolume | - | | 
+ | naoActions_stiffness | - | | 
+ | naoActions_stop | - | | 
+ | naoActions_takePicture | - | | 
+ | naoActions_turn | - | | 
+ | naoActions_walk | - | | 
+ | naoActions_walk_async | - | | 
+ | naoActions_walkTo | - | | 
+ | naoColour_picker | - | | 
+ | naoColour_rgb | - | | 
+ | naoColour_rgb | - | | 
+ | naoSensors_getFaceInformation | - | | 
+ | naoSensors_getMarkInformation | - | | 
+ | naoSensors_recognizeWord | - | | 
+ | robActions_brickLight_off | - | | 
+ | robActions_brickLight_on | - | | 
+ | robActions_brickLight_reset | - | | 
+ | robActions_display_clear | - | | 
+ | robActions_display_clear_i2c | - | | 
+ | robActions_display_picture_new | - | | 
+ | robActions_display_text | - | | 
+ | robActions_display_text_i2c | - | | 
+ | robActions_led_blink | - | | 
+ | robActions_led_dim | - | | 
+ | robActions_led_off | - | | 
+ | robActions_led_on | - | | 
+ | robActions_motorDiff_curve | - | | 
+ | robActions_motorDiff_curve_for | x | | 
+ | robActions_motorDiff_on | - | | 
+ | robActions_motorDiff_on_for | x | | 
+ | robActions_motorDiff_stop | - | | 
+ | robActions_motorDiff_turn | - | | 
+ | robActions_motorDiff_turn_for | x | | 
+ | robActions_motor_getPower | - | | 
+ | robActions_motor_on | - | | 
+ | robActions_motor_on_for | x | | 
+ | robActions_motor_on_for_ardu | - | | 
+ | robActions_motor_setPower | - | | 
+ | robActions_motor_stop | - | | 
+ | robActions_play_file | x | | 
+ | robActions_play_getVolume | - | | 
+ | robActions_play_setVolume | - | | 
+ | robActions_play_tone | x | | 
+ | robActions_plot_clear | - | | 
+ | robActions_plot_point     | - | | 
+ | robActions_sayText | - | | 
+ | robActions_sayText_parameters | - | | 
+ | robActions_sendData | - | | 
+ | robActions_sensorLight_on | - | | 
+ | robActions_serial_print | - | | 
+ | robActions_setLanguage | - | | 
+ | robActions_set_led | - | | 
+ | robActions_set_relay | - | | 
+ | robActions_write_pin | - | | 
+ | robColour_picker | - | | 
+ | robColour_rgb | - | | 
+ | robCommunication_checkConnection | - | | 
+ | robCommunication_connection | - | | 
+ | robCommunication_ir_receiveBlock | - | | 
+ | robCommunication_ir_sendBlock | - | | 
+ | robCommunication_receiveBlock | - | | 
+ | robCommunication_sendBlock | - | | 
+ | robCommunication_startConnection | - | | 
+ | robCommunication_waitForConnection | - | | 
+ | robControls_for | - | | 
+ | robControls_forEach | - | | 
+ | robControls_if | - | | 
+ | robControls_ifElse | - | | 
+ | robControls_loopForever | - | | 
+ | robControls_wait | - | | 
+ | robControls_wait_for | x | | 
+ | robControls_wait_time | - | | 
+ | robLists_create_with | - | | 
+ | robLists_getIndex | - | | 
+ | robLists_getSublist | - | | 
+ | robLists_indexOf | - | | 
+ | robLists_isEmpty | - | | 
+ | robLists_length | - | | 
+ | robLists_repeat | - | | 
+ | robLists_setIndex | - | | 
+ | robMath_change | - | | 
+ | robSensors_accelerometer_getSample | - | | 
+ | robSensors_battery_voltage | - | | 
+ | robSensors_colour_getSample | - | | 
+ | robSensors_compass_calibrate | - | | 
+ | robSensors_compass_getSample | - | | 
+ | robSensors_detectface_getSample | - | | 
+ | robSensors_detectmark_getSample | - | | 
+ | robSensors_drop_getSample | - | | 
+ | robSensors_drop_off_getSample | - | | 
+ | robSensors_electriccurrent_getSample | - | | 
+ | robSensors_encoder_getSample | - | | 
+ | robSensors_encoder_reset | - | | 
+ | robSensors_fsr_getSample | - | | 
+ | robSensors_gesture_getSample | - | | 
+ | robSensors_getSample | - | | 
+ | robSensors_getSample_ardu | - | | 
+ | robSensors_gyro_getSample | - | | 
+ | robSensors_gyro_reset | - | | 
+ | robSensors_humidity_getSample | - | | 
+ | robSensors_infrared_getSample | - | | 
+ | robSensors_irseeker_getSample | - | | 
+ | robSensors_key_getSample | - | | 
+ | robSensors_key_isPressed | - | | 
+ | robSensors_light_getSample | - | | 
+ | robSensors_lightveml_getSample | - | | 
+ | robSensors_moisture_getSample | - | | 
+ | robSensors_motion_getSample | - | | 
+ | robSensors_out_getSample | - | | 
+ | robSensors_pin_getSample | - | | 
+ | robSensors_pintouch_getSample | - | | 
+ | robSensors_potentiometer_getSample | - | | 
+ | robSensors_pulse_getSample | - | | 
+ | robSensors_rfid_getSample | - | | 
+ | robSensors_rssi_getSample | - | | 
+ | robSensors_sound_getSample | - | | 
+ | robSensors_temperature_getSample | - | | 
+ | robSensors_timer_getSample | - | | 
+ | robSensors_timer_reset | - | | 
+ | robSensors_touch_getSample | - | | 
+ | robSensors_touch_isPressed | - | | 
+ | robSensors_ultrasonic_getSample | - | | 
+ | robSensors_wall_getSample | - | | 
+ | robText_append | - | | 
+ | robText_join | - | | 
+ | text | - | | 
+ | text_comment | - | | 
+ | vorwerkActions_brush_off | - | | 
+ | vorwerkActions_brush_on | - | | 
+ | vorwerkActions_motor_on_for | x | | 
+ | vorwerkActions_motor_stop | - | | 
+ | vorwerkActions_play_file | x | | 
+ | vorwerkActions_side_brush | - | | 
+ | vorwerkActions_vacuum_off | - | | 
+ | vorwerkActions_vacuum_on | - | | 

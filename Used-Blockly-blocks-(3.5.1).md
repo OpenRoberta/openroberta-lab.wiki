@@ -156,15 +156,15 @@ The following list is derived from unique entries in all expert toolbox declarat
  | robCommunication_receiveBlock | - | | 
  | robCommunication_sendBlock | - | | 
  | robCommunication_startConnection | - | | 
- | robCommunication_waitForConnection | - | | 
+ | robCommunication_waitForConnection | x | | 
  | robControls_for | - | | 
  | robControls_forEach | - | | 
  | robControls_if | - | | 
  | robControls_ifElse | - | | 
  | robControls_loopForever | - | | 
- | robControls_wait | - | | 
+ | robControls_wait | x | | 
  | robControls_wait_for | x | | 
- | robControls_wait_time | - | | 
+ | robControls_wait_time | x | | 
  | robLists_create_with | - | | 
  | robLists_getIndex | - | | 
  | robLists_getSublist | - | | 

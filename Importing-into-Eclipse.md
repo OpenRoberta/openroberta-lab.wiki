@@ -56,7 +56,7 @@ This assumes that you have read and followed the 'Prerequisites' page in our wik
 `-d database.parentdir=./OpenRobertaServer/`  
 `-d server.staticresources.dir=./OpenRobertaServer/staticResources`  
 `-d robot.crosscompiler.resourcebase=../ora-cc-rsc`
-  * in Working directory: Check 'Other' and add: `/home/<username>/OpenRobertaFiles/openroberta-lab/` (relative paths might not work)
+  * in Working directory: Check 'Other' and add: `/home/<username>/OpenRoberta/openroberta-lab/` (relative paths might not work)
 * Run the server and it will be accessible on *localhost:1999*
 
 ### Possible errors

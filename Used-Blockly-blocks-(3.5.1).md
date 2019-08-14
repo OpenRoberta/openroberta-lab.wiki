@@ -138,8 +138,8 @@ The following list is derived from unique entries in all expert toolbox declarat
  | robActions_play_tone | x | | 
  | robActions_plot_clear | - | | 
  | robActions_plot_point     | - | | 
- | robActions_sayText | - | | 
- | robActions_sayText_parameters | - | | 
+ | robActions_sayText | x | | 
+ | robActions_sayText_parameters | x | | 
  | robActions_sendData | - | | 
  | robActions_sensorLight_on | - | | 
  | robActions_serial_print | - | | 

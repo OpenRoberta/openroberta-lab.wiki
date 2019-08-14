@@ -6,7 +6,7 @@ The following list is derived from unique entries in all expert toolbox declarat
  | bob3Actions_recall | - | | 
  | bob3Actions_remember | - | | 
  | bob3Actions_set_led | - | | 
- | bob3Communication_receiveBlock | - | | 
+ | bob3Communication_receiveBlock | x | | 
  | bob3Communication_sendBlock | - | | 
  | bob3Sensors_ambientlight | - | | 
  | bob3Sensors_getCode | - | | 
@@ -153,7 +153,7 @@ The following list is derived from unique entries in all expert toolbox declarat
  | robCommunication_connection | - | | 
  | robCommunication_ir_receiveBlock | - | | 
  | robCommunication_ir_sendBlock | - | | 
- | robCommunication_receiveBlock | - | | 
+ | robCommunication_receiveBlock | x | | 
  | robCommunication_sendBlock | - | | 
  | robCommunication_startConnection | - | | 
  | robCommunication_waitForConnection | x | | 

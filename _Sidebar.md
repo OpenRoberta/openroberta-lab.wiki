@@ -2,6 +2,8 @@
 
 **[[Google Summer of Code]]**
 
+**[[Google Code-in]]**
+
 **[[Project Ideas]]**
 
 **[[Community]]**

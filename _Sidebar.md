@@ -2,7 +2,7 @@
 
 **[[Google Summer of Code 2019]]**
 
-**[[Google Code-in]]**
+**[[Google Code-in 2019]]**
 
 **[[Project Ideas]]**
 

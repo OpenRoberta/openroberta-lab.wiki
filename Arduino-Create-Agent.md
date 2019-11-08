@@ -4,8 +4,9 @@ In order to use Create Agent one must install it first. The last windows release
 
 Links to installers:
 
-* [For Windows](https://github.com/OpenRoberta/arduino-create-agent/releases/download/v0.0.1/WindowsInstaller.zip)
-* [For Linux](https://github.com/OpenRoberta/arduino-create-agent/releases/download/v0.0.1/LinuxInstaller.tar.gz)
+* [For Windows](https://github.com/OpenRoberta/arduino-create-agent/releases/download/v1.0.0/Windows64_ORCA_1.0.0.exe)
+* [For Linux](https://github.com/OpenRoberta/arduino-create-agent/releases/download/v1.0.0/Linux64_ORCA_1.0.0.tar.gz)
+* [For MacOS](https://github.com/OpenRoberta/arduino-create-agent/releases/download/v1.0.0/MacOS64_ORCA_1.0.0.pkg)
 
 A couple of things need to be changed for the Create Agent to work with RobertaLab:
 

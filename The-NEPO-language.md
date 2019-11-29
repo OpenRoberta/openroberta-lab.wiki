@@ -185,8 +185,8 @@ Examples:
 - ``1+3 == round(3.6)``   is an expresion.
 - ``pi+"4"`` is an expresion, even if it makes no sense as it is ill-typed (see below).
 
-In the definition of statements below, expressions are used a lot as non terminals. They are written either <e> or <f:expr> if
-a "speaking" name f is needed in explanations.
+In the definition of statements below, expressions are used a lot as non terminals. They are written either ``<e>``, or ``<f:expr>`` if
+a "speaking" name ``f`` is needed in explanations.
 
 ## The type of a expression
 

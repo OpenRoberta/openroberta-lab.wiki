@@ -96,17 +96,17 @@ Notes:
 - if the task terminates because its statement list is exhausted, the task is removed from the set of tasks.
 - in both cases the scheduler gets control.
 
-- if the scheduler gets control and an (hardware triggered) event occured (this is the "cheap" case), the associated statement list is executed. The scheduler becomes active again after
-  its statement list terminates.
-- this is repeated until all these kind of events have been processed. Note, that this  can freeze the execution of tasks forever.
+- if the scheduler gets control and an (hardware triggered) event occured (this is the "cheap" case), the event's statement list is executed. The scheduler becomes active again after
+  that statement list terminates.
+- this process is repeated until all these kind of events have been processed. Note, that this can freeze the execution of tasks forever.
 
-- otherwise the awake-conditions are checked. This includes reading sensor values and is with some cost. If a condition is true (now), the
+- now the awake-conditions are checked. This includes reading sensor values and comes with some cost. If a condition is true (now), the
   corresponding task is selected and gets control. For fairness a round-robin mechanism is used to avoid starvation of a task.
 - due to the cooperative scheduling it is possible, that event pairs get lost (e.g. a rise and fall of a pin occured, because the scheduler didn't
   get control during the time span in which the pin was in state down. This is inevitable.
-- otherwise the task with the shortest wake-up time is selected. If this time points into the future, the scheduler issues a sleep until that time. Otherwise the task gets control.
-  Note, that this sleep time cannot be greater than the sleep interval of the idle task.
-- if the sleep time of the schedulter terminates, the event checking process is re-executed.
+- if no hardware event has to be processed, the task with the shortest wake-up time is selected. If this time points into the future, the scheduler sleeps until that time. Note, that the sleep time of the scheduler cannot be greater than the sleep interval of the idle task.
+- Otherwise the selected task gets control.
+- if the scheduler awakes again, the whole event checking process is re-executed.
 - due to a processor overload it may happen, that a task starts running an arbitrary time span *after* its wake-up time. This is inevitable.
 
 ### Complexity of Implementation for Different Robots
@@ -125,10 +125,10 @@ Detailed prototyping is needed for each robot to avoid pitfalls as "implementati
 
 ### Discussion
 
-- it is possible, to use very general conditions to trigger event occurences, i.e. any boolean expression. This add costs, but not much more than checking
-  ``ultrasonic distance < x cm``. On the other side this allows eventually to add more than one handler to the same condition.
+- it is possible, to use very general conditions to trigger event occurences, i.e. any boolean expression. This add costs, but not more than checking a condition as
+  ``ultrasonic distance < x cm``.
 - for prototyping it makes sense, to set up an IDE for C++ programming of the Calliope. This system supports most of the requiured functionality.
-- probably we need a third toolbox with event blocks to avoid irritation for users.
+- to set this productive, we probably need a third toolbox with event blocks to avoid irritation for users.
 - the code generation process may follow these lines:
   - statement list for event handlers and tasks are packaged into a void function (~an instance of a class with a ``run():void`` method)
   - trigger expressions of events are packaged into a boolean function (~an instance of a class with an ``eval():boolean`` method)

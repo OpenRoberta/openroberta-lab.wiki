@@ -43,7 +43,7 @@ This assumes that you have read and followed the 'Prerequisites' page in our wik
 * Check that all projects are selected, and finish
 * If a window pops up with m2e connectors, click "Resolve All Later" and finish
 * In the Project Explorer, select 'OpenRobertaServer' and hit *Alt+Enter* to open the properties
-* In the properties window, under 'Java Build Path', select the  'Projects' tab and add all robots as required projects
+* In the properties window, under 'Java Build Path', select the  'Projects' tab and add all robots as required projects (Not WedoInterpreter)
 
 
 

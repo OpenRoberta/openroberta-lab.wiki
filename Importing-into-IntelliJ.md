@@ -19,7 +19,7 @@ This assumes that you have read and followed the 'Prerequisites' page in our wik
 * In the upcoming dialog select 'Open as project'
 * In the popup in the button 'Unregistered VCS root detected', click 'Add root'
 * Right click OpenRobertaServer and choose 'Open Module Settings (F4)'
-* Under 'Project Settings | Modules', add all robot plugin modules as a Compile dependency
+* Under 'Project Settings | Modules', add all robot plugin modules as a Compile dependency (Not WedoInterpreter)
 * Under 'Project Settings | Project' set the project SDK to Java 1.8
 
 ### Start the server ###

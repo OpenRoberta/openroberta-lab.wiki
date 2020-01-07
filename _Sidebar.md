@@ -53,6 +53,3 @@
 **Discussions on future development**
  * [[Lists]]
  * [[Open Roberta Robot Connection Program]]
- * [[Proposal: Configuration in JSON]]
- * [[Proposal: Refactor Cookie usage to remove Cookie Disclaimer]]
- * [[Group ]]

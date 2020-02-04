@@ -10,7 +10,6 @@ Have a look at our list of proposals for this GSOC. If you have another good ide
 * [[Specifying the robot configuration of Arduinos and WeDos realistically]]
 * [[General Sensor Actor Block for Arduino]]
 * [[Generating test programs for our CI system Bamboo]]
-* [[Python server protocol library]]
 * [[Interactive source code view]]
 * [[The NEPO debugger]]
 

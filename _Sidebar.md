@@ -1,6 +1,6 @@
 **[[Roadmap]]**
 
-**[[Google Summer of Code 2019]]**
+**[[Google Summer of Code 2020]]**
 
 **[[Google Code-in 2019]]**
 

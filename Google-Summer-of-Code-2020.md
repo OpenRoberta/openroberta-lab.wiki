@@ -8,10 +8,7 @@ If you have already committed to an Open Source project, please provide a link t
 Have a look at our list of proposals for this GSOC. If you have another good idea, don't hesitate to come up with your own project proposal. Maybe you would like to discuss it with us before you apply, please use [Gitter](https://gitter.im/open-roberta-lab/GSoC).
 
 * [[Specifying the robot configuration of Arduinos and WeDos realistically]]
-* [[EV3 as a Storage Device]]
 * [[General Sensor Actor Block for Arduino]]
-* [[Expression-block-...-and-more]]
-* [[Support for custom assets (EV3, NXT)]]
 * [[Generating test programs for our CI system Bamboo]]
 * [[Python server protocol library]]
 * [[Interactive source code view]]

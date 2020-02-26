@@ -1,4 +1,4 @@
-This year (2020) we apply again for participating in Google Summer of Code. Keep your fingers crossed that we get accepted ;-)
+We have been accepted to GSOC 2020!
 
 ## Application instructions
 Before you apply, please have a look at what we have already developed. Play around with our [Lab](https://lab.open-roberta.org), fork the openroberta-lab repository, try to install and run it locally. Feel free to ask us for help, if necessary.
@@ -9,7 +9,6 @@ Have a look at our list of proposals for this GSOC. If you have another good ide
 
 * [[Specifying the robot configuration of Arduinos and WeDos realistically]]
 * [[General Sensor Actor Block for Arduino]]
-* [[Generating test programs for our CI system Bamboo]]
 * [[Interactive source code view]]
 * [[The NEPO debugger]]
-
+* [[Simulation WIP]]

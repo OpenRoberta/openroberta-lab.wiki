@@ -177,7 +177,7 @@ The following list is derived from unique entries in all expert toolbox declarat
  | robSensors_accelerometer_getSample | - | | 
  | robSensors_battery_voltage | - | | 
  | robSensors_colour_getSample | - | | 
- | robSensors_compass_calibrate | - | | 
+ | robSensors_compass_calibrate | x | | 
  | robSensors_compass_getSample | - | | 
  | robSensors_detectface_getSample | - | | 
  | robSensors_detectmark_getSample | - | | 

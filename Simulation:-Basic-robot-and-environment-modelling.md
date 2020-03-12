@@ -1,4 +1,5 @@
 **preconditions**: Javascript; browser-enabled graphic frameworks; physic engines; robotics
+
 **context**: OpenRoberta is a learning platform. It uses a graphical programming language (based on blockly) and has code generators/loader for many robots and embedded systems used in education. Browse through https://lab.open-roberta.org . Use the simulator and write some simple programs                               
 
 **problem**: The simululation for the autonomous robot in the Open Roberberta Lab is very limited. It only works for the standard model of the robots with fixed positions of sensors and acuators. The environment only allows uploading and evaluating pictures and their colors. The normal simulation only allows one object as an obstacle.

@@ -10,4 +10,4 @@
                 
 **note**: several layout-algorithms should be tried and user experience with these layouts should be collected. As this task could go beyond the scope we would like to start incremental with a concept that allows full flexibility at a later stage.
 
-**contact**: beate.jost AT iais.fraunhofer.de, patrick.werner AT iais.fraunhofer.de
+**contact**: Beate Jost <beate.jost AT iais.fraunhofer.de> @bjost2s, Patrick Werner <patrick.werner AT iais.fraunhofer.de> @boonto

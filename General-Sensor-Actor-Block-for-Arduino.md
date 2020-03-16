@@ -11,4 +11,4 @@
        
 **note**: the project is more demanding than one expects.
 
-**contact**: Reinhard Budde &lt;reinhard.budde AT iais.fraunhofer.de&gt;, Stefan Sauer &lt;ensonic AT google.com&gt;
+**contact**: Reinhard Budde &lt;reinhard.budde AT iais.fraunhofer.de&gt; @rbudde, Stefan Sauer &lt;ensonic AT google.com&gt;

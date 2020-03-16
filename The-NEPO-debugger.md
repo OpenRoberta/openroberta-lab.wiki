@@ -10,4 +10,4 @@ On the technical side, the project involves:
 * adding UI support for highlighting the current executed code
 * adding UI support for showing the sensor values
 
-**contact**: Reinhard Budde <reinhard.budde AT iais.fraunhofer.de>, Kostadin
+**contact**: Reinhard Budde <reinhard.budde AT iais.fraunhofer.de> @rbudde, Kostadin

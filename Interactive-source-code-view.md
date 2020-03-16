@@ -13,4 +13,4 @@ On the technical side, the project involves:
 * optionally, linking the block parameters to the parameters in the generated code
 * optionally, improving the readability of generated code
 
-**contact**: Kostadin, Beate, Reinhard
+**contact**: Beate Jost <beate.jost AT iais.fraunhofer.de>, Reinhard Budde <reinhard.budde AT iais.fraunhofer.de>

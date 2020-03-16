@@ -10,4 +10,4 @@
 
 **note**: several layout-algorithms should be tried and user experience with these layouts should be collected.
 
-**contact**: beate.jost AT iais.fraunhofer.de
+**contact**: beate.jost AT iais.fraunhofer.de, patrick.jost AT iais.fraunhofer.de

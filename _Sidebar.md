@@ -20,7 +20,6 @@
 **Development**
 * Get Started
   * [[Git Workflow]]
-  * [[Prerequisites]]
   * [[Importing into Eclipse]]
   * [[Importing into IntelliJ]]
 * Architecture

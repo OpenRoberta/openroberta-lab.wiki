@@ -58,7 +58,7 @@ To "install" directly downloaded compilers on Linux systems, extract them to a f
 
 ### Start the Open Roberta Lab server
 * For Windows: download and install [Git](https://git-scm.com/) or another method to run shell scripts on Windows. During the Git installation make sure to keep the option `run .sh files with git bash` ticked.
-* The simplest way is to start the server via the start script `./admin.sh start-embedded-server`. Double click it or execute it in a terminal. Here the database is running in an embedded mode.
+* The simplest way is to start the server via the start script `./admin.sh start-embedded-server`. Here the database is running in an embedded mode.
 * You can configure the start of the server with parameters for the start script, here is an overview what is possible and the default values:
   * determine the port: `-d server.port=1999`
   * determine the available robot systems:  

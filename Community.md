@@ -6,11 +6,11 @@ We want to make it easy for our users and contributors to get in touch with us a
 
 The Open Roberta Google Group is a good first stop for a general inquiry about the Open Roberta Lab. It's also a good forum for discussions about the roadmap or potential new functionality.
 
-## gitter (formerly IRC)
+## Gitter
 
-https://gitter.im/open-roberta-lab/Lobby
+[openroberta-lab Gitter](https://gitter.im/openroberta-lab/community)
 
-From February on, we use gitter for our developer group. Feel free to join the group.
+We use Gitter for our developer group. Feel free to join the group.
 
 ## GitHub
 

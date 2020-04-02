@@ -42,6 +42,7 @@
   * [[Robot connectivity matrix]]
   * [[Refactoring]]
   * [[URL parameters]]
+  * [[Tutorials]]
 * Notes on robots
   * [[SenseBox]]
   * [[SenseBox - implementation]]

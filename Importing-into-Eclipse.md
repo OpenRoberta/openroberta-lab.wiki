@@ -29,7 +29,7 @@ Another thing to configure in Eclipse is to setup 'save actions' in **Window -> 
 * Remove trailing white spaces on all lines
 * Correct indentation
 
-Also enable the `Format source code` `save action` for JavaScript.
+Also enable the 'Format source code' 'save action' for JavaScript.
 
 If you wish to counter long package names and provide somewhat clearer package explorer view, then go to **Window -> Preferences -> Java -> Appearance** and tick the "Abbreviate package names" checkbox. A suggested template for this is as follows:
 

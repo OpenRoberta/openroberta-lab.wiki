@@ -16,7 +16,7 @@ We have designed our code style formatter for Java code.
 This assumes that you have read and followed the 'Prerequisites' page in our wiki with the same paths.
 * Start IntelliJ and use 'File | Open Project (Alt + F + O)'
 * Navigate to the '*openroberta-lab*' directory that was cloned with git and double-click it
-* In the upcoming dialog select 'Open as project'
+* (In the upcoming dialog select 'Open as project')
 * If 'Unregistered VCS root detected' pops up, click 'Add root'
 * Right click OpenRobertaServer and choose 'Open Module Settings (F4)'
 * Under 'File | Project Structure | Project Settings | Modules', add all robot plugin modules as a Compile dependency (Not WedoInterpreter)

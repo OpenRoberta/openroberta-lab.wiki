@@ -34,6 +34,9 @@ To "install" directly downloaded compilers on Linux systems, extract them to a f
     * `sudo apt-get install g++-arm-linux-gnueabi`
   * Edison
     * `sudo apt-get python` (Python 2 is needed, it is called `python` for Ubuntu 18.04)
+  * Bionics4Education
+    * install [xtensa-esp32-elf](https://dl.espressif.com/dl/xtensa-esp32-elf-linux64-1.22.0-61-gab8375a-5.2.0.tar.gz)
+
 * on Fedora systems (Fedora, probably also CentOS, RHEL and derivatives)
   * for Calliope
     * `# sudo dnf install arm-none-eabi-gcc-cs.x86_64 arm-none-eabi-gcc-cs-c++.x86_64 arm-none-eabi-newlib.noarch srecord`

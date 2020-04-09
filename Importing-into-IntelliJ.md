@@ -17,10 +17,9 @@ This assumes that you have read and followed the 'Prerequisites' page in our wik
 * Start IntelliJ and use 'File | Open Project (Alt + F + O)'
 * Navigate to the '*openroberta-lab*' directory that was cloned with git and double-click it
 * In the upcoming dialog select 'Open as project'
-* In the popup in the button 'Unregistered VCS root detected', click 'Add root'
+* If 'Unregistered VCS root detected' pops up, click 'Add root'
 * Right click OpenRobertaServer and choose 'Open Module Settings (F4)'
-* Under 'Project Settings | Modules', add all robot plugin modules as a Compile dependency (Not WedoInterpreter)
-* Under 'Project Settings | Project' set the project SDK to Java 1.8
+* Under 'File | Project Structure | Project Settings | Modules', add all robot plugin modules as a Compile dependency (Not WedoInterpreter)
 
 ### Start the server ###
 

@@ -119,7 +119,7 @@ sudo ln -s /opt/C4EV3.Toolchain-2019.08.0/arm-c4ev3-linux-uclibceabi/gcc-8.2.1-u
 ```
 
 #### Bionics4Education ####
-Follow the "Alternative Step 1" to build the compiler for Raspberry Pi, or run the following (takes about an hour on a Raspberry Pi 4):
+Follow the "Alternative Step 1" described [here](https://gitdemo.readthedocs.io/en/latest/linux-setup.html) to build the compiler for Raspberry Pi, or run the following (takes about an hour on a Raspberry Pi 4):
 ```
 sudo apt-get install gawk gperf grep gettext libncurses-dev python python-dev automake bison flex texinfo help2man libtool libtool-bin
 mkdir ~/esp-tmp-build && cd ~/esp-tmp-build

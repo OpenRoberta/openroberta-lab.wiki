@@ -100,10 +100,43 @@ $ sudo apt-get install gcc-arm-none-eabi srecord libssl-dev
 #### micro:bit ####
 ```  
 $ pip install uflash
-```  
+```
+
+#### Edison ####
+seems to be already installed, please check with (Python 2 is needed) 
+```
+$ python --version
+Python 2.7.17
+```
+
+#### C4EV3 ####
+```
+wget https://github.com/OpenRoberta/openroberta-lab/releases/download/ORA-3.6.0/C4EV3.Toolchain-2019.08.0-rpi.tar.gz
+tar -xzvf C4EV3.Toolchain-2019.08.0-rpi.tar.gz
+sudo mv C4EV3.Toolchain-2019.08.0 /opt/C4EV3.Toolchain-2019.08.0
+rm C4EV3.Toolchain-2019.08.0-rpi.tar.gz
+sudo ln -s /opt/C4EV3.Toolchain-2019.08.0/arm-c4ev3-linux-uclibceabi/gcc-8.2.1-uclibc-ng-1.0.31-binutils-2.31.1-kernel-2.6.33-rc4-sanitized/bin/arm-c4ev3-linux-uclibceabi-g++ /usr/bin/arm-c4ev3-linux-uclibceabi-g++
+```
+
+#### Bionics4Education ####
+Follow the "Alternative Step 1" to build the compiler for Raspberry Pi, or run the following (takes about an hour on a Raspberry Pi 4):
+```
+sudo apt-get install gawk gperf grep gettext libncurses-dev python python-dev automake bison flex texinfo help2man libtool libtool-bin
+mkdir ~/esp-tmp-build && cd ~/esp-tmp-build
+git clone -b xtensa-1.22.x https://github.com/espressif/crosstool-NG.git
+cd crosstool-NG
+./bootstrap && ./configure --prefix=$PWD && make install
+./ct-ng xtensa-esp32-elf
+./ct-ng build
+chmod -R u+w builds/xtensa-esp32-elf
+cd ~
+sudo mv ~/esp-tmp-build/crosstool-NG/builds/xtensa-esp32-elf /opt/xtensa-esp32-elf
+rm -rf ~/esp-tmp-build
+echo "export PATH=\$PATH:/opt/xtensa-esp32-elf/bin" >> ~/.profile
+```
 
 ### Open Roberta Lab server ###
-Copy the server from the released versions on Github, just execute the following commands:
+Copy the server from the released versions on GitHub, just execute the following commands:
 
 ```
 $ wget https://github.com/OpenRoberta/openroberta-lab/releases/download/ORA-3.4.1/robertalab-binaries.zip

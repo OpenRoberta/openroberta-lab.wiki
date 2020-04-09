@@ -22,7 +22,7 @@
             "toolbox": "<toolbox_set... </toolbox_set>", // text/xml, the toolbox for this step
             "maxBlocks": 3, // number, 0 unlimited, otherwise max blocks that can be in the editor, don't forget to count the start block!
             "solution": "html image", // text, e.g. text and img tag with image
-            "tip": "A useful hint" // text, will be placed after the instructions
+            "tip": ["A useful hint", "Another useful hint"] // array/text, will be placed after the instructions
         },
         ... // more steps
         }

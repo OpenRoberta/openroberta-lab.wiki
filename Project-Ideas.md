@@ -3,13 +3,10 @@ Please find here a list of project ideas in the context of the Open Roberta Lab.
 Also new project ideas are welcome!
 
 * [[Tangibles]]
-* [[Specifying the robot configuration of Arduinos and WeDos realistically]]
-* [[~~EV3 as a Storage Device~~]]
+* [[Visualize the robot's configuration more realistically]]
 * [[General Sensor Actor Block for Arduino]]
-* [[~~Expression-block-...-and-more~~]]
 * [[Generating test programs for our CI system Bamboo]]
 * [[Adding a plugin that would support ESP8266 controllers]]
-* [[~~Support for custom assets (EV3, NXT)~~]]
 * [[Python server protocol library]]
 * [[Interactive source code view]]
 * [[The NEPO debugger]]

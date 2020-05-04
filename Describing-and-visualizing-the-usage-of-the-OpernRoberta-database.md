@@ -13,6 +13,11 @@ To allow external programmers to understand, modify and extend this architecture
 * describing the architecture itself and
 * giving hints what should be done when modifying its components and what not.
 
+The database schema we use should be described in great detail,
+
+* especially our distinction between a technical key (the primary key) and natural key (business key, enforced by unique constraints) in all tables
+* the relation between our indexes and the SQL queries we expect using them (maybe we can improve the schema ...)
+
 It would be great, but _not _required, if the documentation described
 
 * other object-relational frameworks, that could do the job comparably good. We restricted ourselfes to the core concepts of Hibernate, thus there _are _alternatives.

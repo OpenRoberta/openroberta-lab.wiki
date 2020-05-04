@@ -2,10 +2,10 @@ Currently we are using HSQLDB as our database. It is running in a docker contain
 
 The REST server, that accesses the database, is build straight-forward:
 
-* a REST service retrieves data from the payload of the request and then call ...
-* a workflow object, that encapsulates everything from consistency check to the way the data is processed. They use many ...
+* a REST service retrieves data from the payload of the request and then calls ...
+* a workflow object, that encapsulates everything from consistency checking to the way the data is processed. The workflows use many ...
 * DAOs (data access objects) that transfer data from and to the database by using ...
-* DTOs (data transfer objects). As object-relational framework we use Hiberate, thus the DTOs are Hibernate-managed classes.
+* DTOs (data transfer objects). As an object-relational framework we use Hiberate, thus the DTOs are Hibernate-managed classes.
 
 To allow external programmers to understand, modify and extend this architecture (without destroying its architecture, hopefully :-), we need a detailed documentation 
 
@@ -16,7 +16,7 @@ To allow external programmers to understand, modify and extend this architecture
 The database schema we use should be described in great detail,
 
 * especially our distinction between a technical key (the primary key) and natural key (business key, enforced by unique constraints) in all tables
-* the relation between our indexes and the SQL queries we expect using them (maybe we can improve the schema ...)
+* the relation between our indexes and the SQL queries we expect, that use the indexes (maybe we can improve the schema ...)
 
 It would be great, but _not _required, if the documentation described
 

@@ -54,16 +54,15 @@ This assumes that you have read and followed the 'Prerequisites' page in our wik
 * Right-click on ``public static void main(String[] args)`` and select 'Run As  | Java Application'
   * The server will start and immediately crash because there are program arguments missing
 * In the Menu bar, open 'Run  | Run Configurations...'
-  * in 'Arguments  | Program arguments' add:  
-`-d database.parentdir=./OpenRobertaServer/`  
-`-d server.staticresources.dir=./OpenRobertaServer/staticResources`  
+  * in 'Arguments  | Program arguments' add:
+`-d server.staticresources.dir=./OpenRobertaServer/staticResources`
 `-d robot.crosscompiler.resourcebase=../ora-cc-rsc`
   * in Working directory: Check 'Other' and add: `/home/<username>/OpenRoberta/openroberta-lab/` (relative paths might not work)
 * Run the server and it will be accessible on *localhost:1999*
 
 ### Possible errors
 If you encounter an error with hibernate go to run configurations in Eclipse (drop-down arrow next to green run button), select ServerStarter and go to Arguments, add this argument as well: 
-`-d hibernate.connection.url=jdbc:hsqldb:file:<path to git repository>/OpenRobertaServer/db-<insert version here>/openroberta-db`
+`-d hibernate.connection.url=jdbc:hsqldb:file:<path to git repository>/OpenRobertaServer/db-embedded/openroberta-db`
 
 After updating certain resources or if something gets cached and does not change, right click on any project and go to *Maven | Update Project*, in the window that pops up, select all related projects and update. If this does not help, open Terminal (e.g. Git Bash) and type:   
 `cd openroberta-lab`   

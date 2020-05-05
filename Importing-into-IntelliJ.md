@@ -28,7 +28,7 @@ This assumes that you have read and followed the 'Prerequisites' page in our wik
         * This will immediately start the server, but paths to the compiler are not correct until now
         * Terminate the server with a click on the red square
 * Open newly generated Run Configuration (Menu: 'Run / Edit Configurations... ')
-    * in `Program Arguments` add: `-d database.parentdir=./OpenRobertaServer -d server.staticresources.dir=./OpenRobertaServer/staticResources -d robot.crosscompiler.resourcebase=../ora-cc-rsc`
+    * in `Program Arguments` add: `-d server.staticresources.dir=./OpenRobertaServer/staticResources -d robot.crosscompiler.resourcebase=../ora-cc-rsc`
     * Make sure the `Working directory` is set: `<path to your git repo>` (relative paths also work)
 
 ### Run the tests ###

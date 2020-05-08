@@ -66,7 +66,7 @@ Started rewriting configuration, starting with NXT as basis.
 - Extract a sensible naming strategy for the properties
 
 ### October 23rd & 24th:
-Started [refactoring](https://github.com/OpenRoberta/robertalab/commits/refactoring) of the `IRobotFactory`, split into `BlocklyDropdownFactory` and `IRobotFactory`. Moving the modes into the properties.
+Started refactoring of the `IRobotFactory`, split into `BlocklyDropdownFactory` and `IRobotFactory`. Moving the modes into the properties.
 
 #### Changes:
 - `MicrobitFactory` now inherits from `AbstractMbedFactory`

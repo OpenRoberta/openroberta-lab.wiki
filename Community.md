@@ -14,7 +14,7 @@ We use Gitter for our developer group. Feel free to join the group.
 
 ## GitHub
 
-[Open Roberta Issues](https://github.com/OpenRoberta/robertalab/issues)
+[Open Roberta Issues](https://github.com/OpenRoberta/openroberta-lab/issues)
 
 If you spot a bug, then please raise an issue in our main GitHub project (OpenRoberta/robertalab).
 

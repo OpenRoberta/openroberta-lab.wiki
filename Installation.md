@@ -4,11 +4,11 @@ A lot of people, teachers and students, around the world have no good internet c
 You can install the Open Roberta Lab on several different systems. We recommend to install it on a linux system like Ubuntu, which is easy, but depending on what you want to use Windows or Mac OS X can be an alternative. So please read carefully what you have to install besides the Open Roberta Lab, maybe you don't need all of this.
 
 ### Get the Open Roberta Lab
-* download the binaries from the latest release [here](https://github.com/OpenRoberta/robertalab/releases). Please choose the latest version `robertalab_binaries.zip`
+* download the binaries from the latest release [here](https://github.com/OpenRoberta/openroberta-lab/releases). Please choose the latest version `openrobertalab_binaries.zip`
 
-License information is available here [https://github.com/OpenRoberta/robertalab/tree/master/Resources](https://github.com/OpenRoberta/robertalab/tree/master/Resources). Please read the file LICENCE and NOTICE carefully. If you have questions please contact us.
+License information is available [here](https://github.com/OpenRoberta/openroberta-lab). Please read the file [LICENCE](https://github.com/OpenRoberta/openroberta-lab/blob/master/LICENSE) and [NOTICE](https://github.com/OpenRoberta/openroberta-lab/blob/master/NOTICE) carefully. If you have questions please contact us.
 
-* extract the zip file and copy the content of the the robertalab_binaries folder to your desired location, e.g. into a new folder "OpenRobertaLab".
+* extract the zip file and copy the content of the the openrobertalab_binaries folder to your desired location, e.g. into a new folder "OpenRobertaLab".
 
 ### Get the necessary programs / packages for your system, used by the Open Roberta server:
 * make sure that Java Runtime Environment (JRE) is available. Open a command prompt and type `java -version`, if it is already available then the output is something with `java version "1.8.a_b"` or a higher version number.

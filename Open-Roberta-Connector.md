@@ -1,12 +1,8 @@
-Most of the USBProgram was refactored in [robertalab-usbprogram#1](https://github.com/OpenRoberta/robertalab-usbprogram/issues/1).
+The USBProgram was replaced by the [Open Roberta Connector](https://github.com/OpenRoberta/openroberta-connector)
 
 Here are some more ideas to improve the connection programs in general:
 
-- Combine all of the connection programs USB, NXT and NAO into one:
-  - General user experience is simplified
-  - Changes of the UI would be easier and consistent
-  - Unified server connection protocol for all robots
-  - Only one program has to be supported
+- Integrate NXT program into Connector
 - Rework communication protocol between server and client
   - During this the remaining parts of the USBProgram will be refactored
 - Taskbar mode
@@ -18,7 +14,4 @@ Here are some more ideas to improve the connection programs in general:
 - Create .deb install for Debian based systems
 - Automated testing
 - Refactor UI
-
-Done:
-- Improved deployment
-- Auto copying of the token
+- Add a WebView to the program

@@ -41,7 +41,7 @@ First you fork the [project](https://github.com/OpenRoberta/openroberta-lab#fork
 ```bash
 # Clone the fork and checkout the 'develop' branch
 git clone git@github.com:<username>/openroberta-lab.git
-cd robertalab
+cd openroberta-lab
 git checkout develop
 # Add the [upstream remote](https://help.github.com/articles/configuring-a-remote-for-a-fork/)
 git remote add upstream https://github.com/OpenRoberta/openroberta-lab

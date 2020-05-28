@@ -11,6 +11,7 @@ Also, new project ideas are very welcome!
 * [[Python server protocol library]]
 * [[Interactive source code view]]
 * [[The NEPO debugger]]
+* [[Basic robot and environment modelling in simulation]]
 
 ## Documentation
 * [[Describing the REST-Endpoint structure and usage through the frontend]]

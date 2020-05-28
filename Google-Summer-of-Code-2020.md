@@ -7,8 +7,9 @@ If you have already committed to an Open Source project, please provide a link t
 
 Have a look at our list of proposals for this GSOC. If you have another good idea, don't hesitate to come up with your own project proposal. Maybe you would like to discuss it with us before you apply, in that case please use [Gitter](https://gitter.im/openroberta-lab/GSoC).
 
-* [[Visualize the robot's configuration more realistically]]
+* [[Visualize the robot's configuration more realistically]] (In progress)
 * [[General Sensor Actor Block for Arduino]]
 * [[Interactive source code view]]
-* [[The NEPO debugger]]
+* [[The NEPO debugger]] (In progress)
 * [[Basic robot and environment modelling in simulation]]
+* [[Tangibles]] (In progress)

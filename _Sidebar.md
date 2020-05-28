@@ -1,7 +1,5 @@
 **[[Google Summer of Code 2020]]**
 
-**[[Google Code-in 2019]]**
-
 **[[Project Ideas]]**
 
 **[[Community]]**

@@ -8,7 +8,7 @@ The `OpenRobertaServer` project uses the plugins to deliver the robot specific f
 The following two sections show a general overview of tasks for each of these cases. Details are either covered in their own wiki pages or in following sections below.
 
 ## Standalone plugin tasks:
-  - *Under construction.*
+  - *Under construction.* For a general overview you can follow the latest commits on the [`feature/orb` branch](https://github.com/OpenRoberta/openroberta-lab/tree/feature/orb), a new plugin for a `webView` based robot.
 
 ## Sub plugin tasks:
 - Basic plugin setup (based on [this commit](https://github.com/OpenRoberta/openroberta-lab/commit/d5d9177f6a8a1d41292b355053d4914042df814f#diff-5e6a54a0ee6f57428ce011298ea6113f))

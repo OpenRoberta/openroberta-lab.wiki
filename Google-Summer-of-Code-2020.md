@@ -11,4 +11,4 @@ Have a look at our list of proposals for this GSOC. If you have another good ide
 * [[General Sensor Actor Block for Arduino]]
 * [[Interactive source code view]]
 * [[The NEPO debugger]]
-* [[Simulation: Basic robot and environment modelling]]
+* [[Basic robot and environment modelling in simulation]]

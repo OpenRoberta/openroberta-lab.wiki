@@ -1,0 +1,54 @@
+Adding a completely new plugin:
+
+Adding a sub plugin:
+- General Setup of the plugin (https://github.com/OpenRoberta/openroberta-lab/commit/d5d9177f6a8a1d41292b355053d4914042df814f#diff-5e6a54a0ee6f57428ce011298ea6113f)
+  - create <robotname>.properties file in the parent plugin (orient on other plugins)
+    - what factory to use
+    - compiler directories
+    - fileextensions
+    - program and configuration toolboxes
+    - robot name/info/state
+    - what type of configuration
+    - connection type
+    - simulation yes no?
+    - yml descriptor file
+    - workers
+    - workflows
+  - add toolboxes and default configuration
+  - add workers and associated visitors
+    - codegeneration worker always needed
+    - probably compiler worker
+  - add a hardware visitor interface which defines capabilites of the robot
+  - add tests for robot specific functionalities
+  - add to robot.whitelist in openroberta.properties
+  - add icon to typicons
+  - add case <robotname> to `RobotDownloadProgram` in the server module (should be removed)
+- cross compiler resources
+  - if arduino based -> arduino-resources (https://github.com/OpenRoberta/arduino-resources)
+    - add or reuse a packing.ino
+    - add build_project if necessary
+    - add compile_resources if necessary
+    - add to compile_all script
+    - add new external libraries to Dockerfile and packing.ino if necessary
+    - add new custom libraries to RobotArdu/libraries
+    - create a new release
+    - update linked release version in ora-cc-rsc
+  - else add resources directly to suitable folder in ora-cc-rsc
+- blockly (will change soon) (https://github.com/OpenRoberta/blockly/commit/b2d46fb8ea9b8f28b4ad394971348cb7c71302eb)
+  - add case <robotname> to core/constants.js
+  - reusing implementation of existing aciton blocks -> sometimes "if this.workspace.devices == '<robotname>' required in robActions
+  - adding a new action block -> link to other documentation?
+  - reusing a sensor block -> robSensorDefinitions, dont forget "sensorsAll" in the bottom
+  - adding a new sensor block -> robSensorDefinitions, details in other documentation site?
+  - adding a new configuration block -> robConfigDefinitions
+    - add pins
+  - build and copy over to openroberta-lab
+- Connection type:
+  - Flashable via drag and drop -> nothing should be needed (not sure)
+  - Flashable via special program -> Connector (https://github.com/OpenRoberta/openroberta-connector/commit/88f92ea4980621a9bacaf9312c99ab7bda2fb233)
+    - add robot to specific *RobotType
+    - add to specific *Detector
+    - add to communicator
+    - or if nothing exisiting fits, create everything from base
+    - if wired add to wired-robot-ids.txt
+  - Bluetooth/Smartphone -> android app

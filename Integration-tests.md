@@ -4,7 +4,9 @@ Integration tests in OpenRoberta use exported blockly-XML (the blocks of the pro
 
 We hope, that this detects many errors in our code generators (but also errors in the crosscompilers. For example, NXC has some, documented in the issue tracker). To detect as much errors as possible, the blockly-XML should cover as many blocks and as many variants of the blocks as possible.
 
-The blockly-XML of all tests is stored in project `OpenRobertaServer` in directory `src/test/resources/crossCompilerTests`. The tests run every night in a docker container for branch `develop`. We support two types of integration tests: robot specifi tests and common tests.
+The blockly-XML of all tests is stored in project `OpenRobertaServer` in directory `src/test/resources/crossCompilerTests`. The tests run every night in a docker container for branch `develop`. We support two types of integration tests: robot specific tests and common tests.
+
+In order to run the tests you need to specify the path to the `ora-cc-rsc` repository in the environment variable `robot_crosscompiler_resourcebase`.
 
 ## Robot specific tests
 

@@ -4,8 +4,6 @@
 
 **[[Project Ideas]]**
 
-**[[Documentation Projects]]**
-
 **[[Community]]**
 
 **Installation**

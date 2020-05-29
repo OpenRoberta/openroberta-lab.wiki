@@ -36,11 +36,13 @@ The following two sections show a general overview of tasks for each of these ca
     - add resources directly to suitable directory in [ora-cc-rsc](https://github.com/OpenRoberta/ora-cc-rsc)
 - Add blocks to [blockly](https://github.com/OpenRoberta/blockly) (this process will change soon) (based on [this commit](https://github.com/OpenRoberta/blockly/commit/b2d46fb8ea9b8f28b4ad394971348cb7c71302eb))
   - add `case <robotname>:` to `core/constants.js`
-  - reuse implementation of existing action blocks -> sometimes `if this.workspace.devices == '<robotname>'` is required in robActions
-  - add new action blocks -> see this TODO
-  - add or reuse sensor blocks -> robSensorDefinitions, dont forget "sensorsAll" on the bottom, see this TODO
-  - adding a new configuration block -> robConfigDefinitions, see this TODO
+  - reuse implementation of existing action blocks -> sometimes `if this.workspace.devices == '<robotname>'` is required in `robActions.js`
+  - add new action blocks -> `robActions.js`, see this TODO
+  - add or reuse sensor blocks -> `robSensorDefinitions.js`, don't forget to also add an entry to `sensorsAll` on the bottom, see this TODO
+  - add new configuration blocks -> `robConfigDefinitions.js`, see this TODO
     - add pins
+  - new messages -> add english message to `robMessages.js` and translations to `<lang>.json`
+  - add testing playground
   - build with `python build.py` and [closure-library](https://github.com/google/closure-library) downloaded (only works on Unix, use WSL on Windows)
   - copy built files to `openroberta-lab\OpenRobertaServer\staticResources\blockly`
 - Connection (for details see [Properties](#Properties)):

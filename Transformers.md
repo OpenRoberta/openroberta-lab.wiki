@@ -70,3 +70,5 @@ The version transformation is structured as follows (with the version two to thr
   - Contains modified names for the frontend based on the internal name, e.g. `robConf_humidity` with `5` should be called `A1`.
   - Contains some Callibot specific mappings.
   - If necessary, generates the desired configuration component.
+
+In conjunction, these provide the functionality to modify or even replace blocks in the program AST, as well as creating a configuration AST from the program XML.

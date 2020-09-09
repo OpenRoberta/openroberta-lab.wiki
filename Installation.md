@@ -15,7 +15,7 @@ License information is available [here](https://github.com/OpenRoberta/openrober
 
 **Install now all the programs needed for compilation of code for the different supported robot systems, maybe you do not need all of them**
 
-To "install" directly downloaded compilers on Linux systems, extract them to a folder of your choice and add the `bin` folder to your `PATH`, e.g. with `echo export PATH="$PATH:<path-to-the-compiler-folder>/bin" >> ~/.profile`
+To "install" directly downloaded compilers on Linux systems, extract them to a folder of your choice (e.g. `/opt/compilers/`) and add the `bin` folder to your `PATH`, e.g. with `echo export PATH="$PATH:<path-to-the-compiler-folder>/bin" >> ~/.profile`
 
 * on Ubuntu systems
   * Arduino based robots, e.g. Bot'n Roll

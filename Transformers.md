@@ -9,6 +9,8 @@ Currently, there are two XSLT transformations which are applied in sequence:
 - First, the `mapping.xslt` handles all *simple* renamings from one name to another.
 - Second, the `expansion.xslt` expands or modifies elements, e.g. ensuring that all `*_getSample` blocks have a `MODE`, `PORT` and `SLOT` (and ***a lot*** more).
 
+These should effectively be **final**, as they should only capture all *older* changes to blockly (pre transformers) and bring the XML up to date. Changes should only be necessary when the initial implementation was wrong or missing something.
+
 The transformers are loaded once in the singleton class `XsltTransformer` (injected with Guice) and operate on  the XML directly in the `/import` and `/listing` REST calls.
 
 They were validated by cross checking the output with a [headless Blockly version](https://github.com/OpenRoberta/blockly/tree/two2three-transform/headless) from *before* any new configuration changes for Calliope were applied. This should ensure that all old programs a user may have as XML, or saved in the database should work the same as before.
@@ -72,3 +74,10 @@ The version transformation is structured as follows (with the version two to thr
   - If necessary, generates the desired configuration component.
 
 In conjunction, these provide the functionality to modify or even replace blocks in the program AST, as well as creating a configuration AST from the program XML.
+
+## Incrementing `xmlversion`
+
+- Changes in the XSLT do not require increasing the version, as the XSLT transformers (should) only pull very old programs up to `xmlversion=2.0`.
+- Small, visual changes to blocks do not require a change to the version or the transformers.
+- Removing or ignoring single elements or attributes **should not** require incrementing the version, as long as the old XML stays valid.
+- Adding or changing an element or attribute **should** require incrementing the version, old programs do not contain all necessary information.

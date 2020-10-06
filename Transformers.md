@@ -79,5 +79,5 @@ In conjunction, these provide the functionality to modify or even replace blocks
 
 - Changes in the XSLT do not require increasing the version, as the XSLT transformers (should) only pull very old programs up to `xmlversion=2.0`.
 - Small, visual changes to blocks do not require a change to the version or the transformers.
-- Removing or ignoring single elements or attributes **should not** require incrementing the version, as long as the old XML stays valid.
+- Removing or ignoring single elements or attributes **should not** require incrementing the version, as long as the old XML stays valid. However, it should probably be increased anyway to stay consistent.
 - Adding or changing an element or attribute **should** require incrementing the version, old programs do not contain all necessary information.

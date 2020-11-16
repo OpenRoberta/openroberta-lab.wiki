@@ -4,7 +4,7 @@ You want to work with the Open Roberta Lab locally, e.g. in a classroom, with a 
 Here we explain all necessary steps to have a full working Open Roberta Server on a raspberry pi. 
 
 ---
-If you don't want to do it on your own (there are reasons for this) please use our ready to use image. It can be downloaded from [here](https://www.roberta-home.de/lab/lokale-installation/).  
+If you don't want to do it on your own (there are reasons for this) please use our ready to use image. It can be downloaded from [here](https://owncloud.fraunhofer.de/index.php/s/D45gH3siYyYgYgb).  
 ***
 
 ### What you need ###

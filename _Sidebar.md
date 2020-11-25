@@ -16,6 +16,8 @@
 **Development**
 * Get Started
   * [[Git Workflow for Team Members]]
+  * [[The Benefit of Rebasing]]
+  * [[Guide for Contributors (Forks and Pull Requests)]]
   * [[Importing into Eclipse]]
   * [[Importing into IntelliJ]]
 * Architecture

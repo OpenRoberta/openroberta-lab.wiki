@@ -1,4 +1,4 @@
-## Step-by-step guide for team members
+## Step-by-step guide
 
 Command | Description
 --- | ---

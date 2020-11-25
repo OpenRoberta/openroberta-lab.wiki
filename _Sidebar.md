@@ -14,7 +14,7 @@
 * [[Arduino Create Agent]]
 
 **Development**
-* Get Started
+* Workflows
   * [[Git Workflow for Team Members]]
   * [[The Benefit of Rebasing]]
   * [[Guide for Contributors (Forks and Pull Requests)]]

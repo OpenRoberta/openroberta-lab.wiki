@@ -15,7 +15,7 @@
 
 **Development**
 * Get Started
-  * [[Git Workflow]]
+  * [[Git Workflow for Team Members]]
   * [[Importing into Eclipse]]
   * [[Importing into IntelliJ]]
 * Architecture

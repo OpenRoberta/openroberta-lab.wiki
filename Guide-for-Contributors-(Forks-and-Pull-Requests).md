@@ -1,3 +1,5 @@
+Have a look at the github documentation. There is a lot written about clone, fork, pull requests. In the net there are many resources easy to google, too. Anyhow:
+
 * first you fork the openroberta-lab repository on github: open the repository page and in the top-right corner of the page, click `Fork`. You get a fork on github with URL `https://github.com/<username>/openroberta-lab.git`
 * clone this repository to get a local copy of it. You should work on a feature branch (e.g. `feature/myAdditions`) derived from develop:
 ```bash

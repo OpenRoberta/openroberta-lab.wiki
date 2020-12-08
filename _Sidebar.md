@@ -29,6 +29,7 @@
   * [[NAO client]]
   * [[Colors and Colours in OpenRoberta]]
   * [[Adding a new plugin]]
+  * [[Adding a New Block to the Lab]]
 * Blockly
   * [[From Blockly XML to Code Generation]]
   * [[Adding new blockly block in frontend]]

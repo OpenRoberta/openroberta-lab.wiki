@@ -20,6 +20,8 @@
   * [[Guide for Contributors (Forks and Pull Requests)]]
   * [[Importing into Eclipse]]
   * [[Importing into IntelliJ]]
+  * [[Adding a New Block to the Lab]]
+  * [[Adding a new plugin]]
 * Architecture
   * [[System Overview]]
   * [[Database Model]]
@@ -28,12 +30,8 @@
   * [[Transformers]]
   * [[NAO client]]
   * [[Colors and Colours in OpenRoberta]]
-  * [[Adding a new plugin]]
-  * [[Adding a New Block to the Lab]]
 * Blockly
-  * [[From Blockly XML to Code Generation]]
-  * [[Adding new blockly block in frontend]]
-  * [[Connecting blockly block with java backend]]
+  * [[Notes on Using Blockly and its XML]]
   * [[Used Blockly blocks (3.5.1)]]
 * Software engineering issues
   * [[Integration tests]]

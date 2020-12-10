@@ -21,7 +21,8 @@
   * [[Importing into Eclipse]]
   * [[Importing into IntelliJ]]
   * [[Adding a New Block to the Lab]]
-  * [[Adding a new plugin]]
+  * [[Adding a New Arduino Library]]
+  * [[Adding a new plugin]] - under construction
 * Architecture
   * [[System Overview]]
   * [[Database Model]]

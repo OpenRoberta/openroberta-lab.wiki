@@ -1,8 +1,6 @@
-**[[Google Summer of Code 2020]]**
-
 **[[Project Ideas]]**
-
 **[[Community]]**
+**[[Google Summer of Code]]**
 
 **Installation**
 * [[Windows/Mac OS X /Linux|Installation]]

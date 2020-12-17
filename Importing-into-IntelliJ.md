@@ -19,7 +19,8 @@ This assumes that you have read and followed the 'Prerequisites' page in our wik
 * (In the upcoming dialog select 'Open as project')
 * If 'Unregistered VCS root detected' pops up, click 'Add root'
 * Right click OpenRobertaServer and choose 'Open Module Settings (F4)'
-* Under 'File | Project Structure | Project Settings | Modules', add all robot plugin modules as a Compile dependency (Not WedoInterpreter)
+* Add all robot plugin modules as a Compile dependency (Not WedoInterpreter)
+  * select all 'Robot*' module and make sure it says 'Compile' at the right
 
 ### Start the server ###
 

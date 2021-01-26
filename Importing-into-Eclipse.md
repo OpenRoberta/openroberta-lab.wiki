@@ -39,7 +39,7 @@ If you wish to counter long package names and provide somewhat clearer package e
 * de.fhg.iais.roberta.factory={factory}
 
 ### Importing the project
-This assumes that you have read and followed the 'Prerequisites' page in our wiki with the same paths.
+This assumes that you have read and followed the 'ReadMe' page in our git repository.
 * Open Eclipse and use 'File  | Import' to import "Existing Maven Projects"
 * Set the '*openroberta-lab*' directory that was cloned with git as the root directory
 * Check that all projects are selected, and finish

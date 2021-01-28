@@ -22,6 +22,7 @@
   * [[Adding a New Arduino Library]]
   * [[Adding a new plugin]] - under construction
 * Architecture
+  * [[Workflows, Worker and Visitors]]
   * [[System Overview]]
   * [[Database Model]]
   * [[Robot-Server Protocol]]

@@ -5,7 +5,6 @@ Also, new project ideas are very welcome!
 ## Programming
 
 * [[Tangibles]]
-* [[Generating test programs for our CI system Bamboo]]
 * [[Python server protocol library]]
 * [[Interactive source code view]]
 * [[Tutorials: CRUD + Share]]

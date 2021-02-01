@@ -10,6 +10,8 @@ Also, new project ideas are very welcome!
 * [[Python server protocol library]]
 * [[Interactive source code view]]
 * [[Tutorials: CRUD + Share]]
+* [[Android/IOS App as generic Interpreter for Stack Machine Code]]
+* [[Open Roberta Connector in Go]]
 
 ## Documentation
 

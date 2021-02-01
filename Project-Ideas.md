@@ -12,6 +12,7 @@ Also, new project ideas are very welcome!
 * [[Tutorials: CRUD + Share]]
 * [[Android/IOS App as generic Interpreter for Stack Machine Code]]
 * [[Open Roberta Connector in Go]]
+* [[Custom Toolboxes]]
 
 ## Documentation
 

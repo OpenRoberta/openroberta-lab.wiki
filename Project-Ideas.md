@@ -2,7 +2,7 @@ Please find here a list of project ideas in the context of the Open Roberta Lab.
 
 Also, new project ideas are very welcome!
 
-## Programming
+## Programming Projects
 
 * [[Tangibles]]
 * [[Python server protocol library]]
@@ -15,7 +15,7 @@ Also, new project ideas are very welcome!
 * [[Integrate mBot finally]]
 * [[Calliope mini and Micro:bit Programs: Transfer via Bluetooth]]
 
-## Documentation
+## Documentation Projects
 
 * [[Describing the REST-Endpoint structure and usage through the frontend]]
 * [[Describing and visualizing the database usage model]]

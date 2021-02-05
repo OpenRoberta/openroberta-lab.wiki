@@ -8,6 +8,6 @@ If you have already committed to an Open Source project, please provide a link t
 
 Have a look at our list of proposals. If you have another good idea, don't hesitate to come up with your own project proposal. Maybe you would like to discuss it with us before you apply, in that case please use [Gitter-GSoC](https://gitter.im/openroberta-lab/GSoC).
 
-For general questions please visit our wiki page [[Community]].
+For general questions please visit our wiki page [[Community]]
 
-Please look for project proposals here: [[Project Ideas]]
+**Please look for project proposals here: [[Project Ideas]]**

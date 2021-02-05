@@ -6,6 +6,8 @@ Before you apply, please have a look at what we have already developed. Play aro
 
 If you have already committed to an Open Source project, please provide a link to this in your application. If you haven't, no problem, but maybe you can provide us some other samples of your programming experience. Also, student projects are welcome.
 
-Have a look at our list of proposals. If you have another good idea, don't hesitate to come up with your own project proposal. Maybe you would like to discuss it with us before you apply, in that case please use [Gitter](https://gitter.im/openroberta-lab/GSoC).
+Have a look at our list of proposals. If you have another good idea, don't hesitate to come up with your own project proposal. Maybe you would like to discuss it with us before you apply, in that case please use [Gitter-GSoC](https://gitter.im/openroberta-lab/GSoC).
+
+For general questions please visit our wiki page [[Community]].
 
 Please look for project proposals here: [[Project Ideas]]

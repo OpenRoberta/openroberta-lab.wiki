@@ -13,6 +13,7 @@ Also, new project ideas are very welcome!
 * [[Custom Toolboxes]]
 * [[NEPO2Image]]
 * [[Integrate mBot finally]]
+* [[Calliope mini and Micro:bit Programs: Transfer via Bluetooth]]
 
 ## Documentation
 

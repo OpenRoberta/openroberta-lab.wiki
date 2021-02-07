@@ -8,7 +8,7 @@ Also, new project ideas are very welcome!
 * [[Python server protocol library]]
 * [[Interactive source code view]]
 * [[Tutorials: CRUD + Share]]
-* [[Develop a generic Interpreter for Stack Machine Code]]
+* [[Develop a generic Interpreter for the simulator's Byte Code]]
 * [[Open Roberta Connector in Go]]
 * [[Custom Toolboxes]]
 * [[NEPO2Image]]

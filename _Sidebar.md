@@ -3,7 +3,7 @@
 * [[Google Summer of Code]]
 
 **Installation**
-* [[Windows/Mac OS X /Linux|Installation]]
+* [[Windows/Linux|Installation]]
 * [[Raspberry Pi 2/3/4 and the Open Roberta Lab]]
 * [[EV3 and leJOS]]
 * [[EV3 and ev3dev]]

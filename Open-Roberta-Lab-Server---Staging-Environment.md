@@ -42,5 +42,6 @@ With this tutorial you can check if the server will start correctly. You can't y
 * run all simulations from the robots/systems in the whitelist if there is a simulation available
 * run and test tutorials: put your tutorial JSON file into the admin/tutorial folder
 * use all functionalities around the database, e.g. create user accounts, edit and store programs, configurations ...
+
 NOTE: If you try to use any functionality around cross compilations the server will probably react with a "Server Error". This might be confusing for other users, so it is highly recommended to follow the instructions, how to set up the cross compiler and their resources to have a fully working system. 
 ---

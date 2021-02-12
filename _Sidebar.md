@@ -2,7 +2,12 @@
 * [[Community]]
 * [[Google Summer of Code]]
 
-**Installation**
+**Installation Tutorials**
+* [[Open Roberta Lab Server - Developement Environment|https://github.com/OpenRoberta/openroberta-lab/tree/develop]]
+* [[Open Roberta Lab Server - Staging Environment]]
+* [[Open Roberta Lab Cross Compiler Resources - Developement Evironment|https://github.com/OpenRoberta/openroberta-lab/tree/develop]]
+* [[Open Roberta Lab Cross Compiler Resources - Staging Evironment]]
+* [[Open Roberta Lab Cross Compiler - all Environments]]
 * [[Windows/Linux|Installation]]
 * [[Raspberry Pi 2/3/4 and the Open Roberta Lab]]
 * [[EV3 and leJOS]]

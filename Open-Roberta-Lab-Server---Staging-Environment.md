@@ -4,23 +4,23 @@ Many people, teachers and students, around the world have no good internet conne
 You can install the Open Roberta Lab on several different systems. We recommend to install it on a linux system like Ubuntu, which is easy, but depending on what you want to use, Windows can be an alternative. An installation on a Mac Os X is possible, but not part of this tutorial. 
 
 ### 1. Get the Open Roberta Lab Server Binaries
-* download the binaries from the latest release [here](https://github.com/OpenRoberta/openroberta-lab/releases). Please choose the latest version `openrobertalab_binaries.zip`
-* extract the zip file and copy the content of the the openrobertalab_binaries folder to your desired location, e.g. into a new folder "OpenRobertaLab".
+* Download the binaries from the latest release [here](https://github.com/OpenRoberta/openroberta-lab/releases). Please choose the latest version `openrobertalab_binaries.zip`
+* Extract the zip file and copy the content of the the openrobertalab_binaries folder to your desired location, e.g. into a new folder "OpenRobertaLab".
 
 ***
 License information is available [here](https://github.com/OpenRoberta/openroberta-lab). Please read the file [LICENCE](https://github.com/OpenRoberta/openroberta-lab/blob/master/LICENSE) and [NOTICE](https://github.com/OpenRoberta/openroberta-lab/blob/master/NOTICE) carefully. If you have questions please contact us.
 ***
 
 ### 2. Get Java for your System
-* make sure that Java Runtime Environment (JRE) is available. Open a command prompt and type `java -version`, if it is already available then the output is something with `java version "1.8.a_b"` or a higher version number.
+* Make sure that Java Runtime Environment (JRE) is available. Open a command prompt and type `java -version`, if it is already available then the output is something with `java version "1.8.a_b"` or a higher version number.
 * If you do not have the JRE already installed, please search in the internet for it and install it. Make sure that the above point is met.
 
 ### Start the Open Roberta Lab server
 #### For a unix like system
-* Start a terminal
-* Navigate to the folder where you have extracted the binaries in step 1.
+* start a terminal
+* navigate to the folder where you have extracted the binaries in step 1
 * type  `./admin.sh start-embedded-server`, you should see the output of the starting process in the terminal.
-* check now, if the server is available in the browser: type `localhost:1999` in the adress field and the Open Roberta Lab site will appear.
+* check now if the server is available in the browser: type `localhost:1999` in the adress field and the Open Roberta Lab site will appear
 
 With the admin.sh script you can configure the start of the server with a couple of parameters Here is an overview what is possible and the default values:
 * determine the port: `-d server.port=1999`

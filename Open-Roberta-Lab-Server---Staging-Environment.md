@@ -38,4 +38,8 @@ The `admin.sh` script cannot be used on a Windows system. There are two workarou
 * Use the `adminWindows.bat` script. This script does not offer any configurations so far, but when you start it, the server will start with the default parameters.
 
 ---
-With this tutorial you can only check if the server will start correctly. You can't yet compile any code for the robots/systems, but here is a list, what you can already do with the server and maybe this is already sufficient 
+With this tutorial you can check if the server will start correctly. You can't yet compile any code for the robots/systems, but here is a list, what you can already do with the server and maybe this is already sufficient for you:
+* run all simulations from the robots/systems in the whitelist if there is a simulation available
+* run and test tutorials: put your tutorial JSON file into the admin/tutorial folder
+* use all functionalities around the database, e.g. create user accounts, edit and store programs, configurations ...
+---

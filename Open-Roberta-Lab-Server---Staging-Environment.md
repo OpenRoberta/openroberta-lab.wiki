@@ -35,7 +35,7 @@ Example server start: `nohup ./admin.sh start-embedded-server -d robot.whitelist
 #### For Windows 10
 The `admin.sh` script cannot be used on a Windows system. There are two workarounds available:
 * Download and install [Git](https://git-scm.com/) or another method to run shell scripts on Windows. During the Git installation make sure to keep the option `run .sh files with git bash` ticked. Once you have installed it, open the program "Git Bash" and follow the instructions "For a unix like system"
-* Use the `adminWindows.bat` script. This script does not offer any configurations so far, but when you start it, the server will start with the default parameters.
+* Use the `adminWindows.bat` script. This script does not offer any configurations so far, but when you run it, the server will start with the default parameters.
 
 ---
 With this tutorial you can check if the server will start correctly. You can't yet compile any code for the robots/systems, but here is a list, what you can already do with the server and maybe this is already sufficient for you:

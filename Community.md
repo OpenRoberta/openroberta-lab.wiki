@@ -1,5 +1,9 @@
 We want to make it easy for our users and contributors to get in touch with us and connect with each other, to make the Open Roberta Lab better and better. Here are the main channels we're running currently, we'd love to hear from you on one of them:
 
+## GSoC 2021
+
+Please have a look  [here](https://github.com/OpenRoberta/openroberta-lab/wiki/Google-Summer-of-Code) or use the [GSoC gitter channel](https://gitter.im/openroberta-lab/GSoC) directly.
+
 ## Google Group
 
 [Open Roberta Google Group](https://groups.google.com/forum/#!forum/open-roberta)

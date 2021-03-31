@@ -7,6 +7,6 @@ Linux, MacOS and Windows. This is heavy-weight, because we need a JRE installati
 
 **idea:** managing three code bases for thre operating systems is no good idea. It should be possible, to have one code base using Go and generate three native programs from that code base including three light-weight installers.
 
-**task:** analyse the existing Java connector program. Redesign it and rewrite it in Go. If you know better solutions, feel free to propose them!
+**task:** analyse the existing [Java connector](https://github.com/OpenRoberta/openroberta-connector) program. Redesign it and rewrite it in Go. If you know better solutions, feel free to propose them!
 
 **notes:** the main job is understanding, designing and programming a stand-alone application. It has a simple GUI, that is needed for all three operationg system. The existing connector program is multi-threaded. 

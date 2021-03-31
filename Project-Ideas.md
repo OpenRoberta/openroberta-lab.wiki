@@ -12,7 +12,6 @@ Also, new project ideas are very welcome!
 * [[Open Roberta Connector in Go]]
 * [[Custom Toolboxes]]
 * [[NEPO2Image]]
-* [[Integrate mBot finally]]
 * [[Calliope mini and Micro:bit Programs: Transfer via Bluetooth]]
 
 ## Documentation Projects

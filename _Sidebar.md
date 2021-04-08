@@ -47,7 +47,7 @@
   * [[Refactoring]]
   * [[URL parameters]]
   * [[Tutorials]]
-  * [[Notification format]]
+  * [[Notifications format]]
 * Notes on robots
   * [[SenseBox]]
   * [[SenseBox - implementation]]

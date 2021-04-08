@@ -8,6 +8,11 @@ We have designed our code style formatter for Java and JavaScript code.
 
 * Go to **Window -> Preferences -> Java -> Code Style-> Formatter** and import _openRobertaJava_ formatter from */Resources/formatter* folder
 * Do the same for JavaScript
+* Go to **Window -> Preferences -> Web -> HTML files -> Editor** and 
+  * set line width to 160
+  * uncheck all following check boxes besides "Indent using spaces"
+  * set "Indentation size" to 4
+  * check "Lowercase" for "Tag names" and "Attribute names"
 
 ### Setup 'save actions'
 

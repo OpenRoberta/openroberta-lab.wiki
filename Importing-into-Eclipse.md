@@ -1,18 +1,26 @@
-Eclipse IDE can be downloaded for free from [here](https://www.eclipse.org/downloads/packages/)
+Eclipse IDE can be downloaded for free from [here](https://www.eclipse.org/downloads/packages/).
+Since openroberta-lab is a fronend- and backend project, we recommend installing `Eclipse IDE for Enterprise Java and Web Developers`. 
 
 Eclipse setup is fairly simple. Before we import the Open Roberta Lab project into the eclipse workspace first we have to modify some settings.
 
 ### Add a custom code style formatter
 
-We have designed our code style formatter for Java and JavaScript code. 
+We have designed our code style formatter for Java code. 
 
-* Go to **Window -> Preferences -> Java -> Code Style-> Formatter** and import _openRobertaJava_ formatter from */Resources/formatter* folder
-* Do the same for JavaScript
+### Java
+* Go to **Window -> Preferences -> Java -> Code Style-> Formatter** and import _openRobertaJava_ formatter from */Resources/formatter* folder   
+
+### Web  
+#### Javascript
+Eclipse formatter in **Window -> Preferences -> Web -> Client-side Javascript -> Formatter** is ignored by the new Eclipse Web Development Plugin `Wild Web Developer` ([more info](https://github.com/eclipse/wildwebdeveloper/issues/225)). Instead WWD uses [tsfmt](https://github.com/vvakame/typescript-formatter) und can be configured by a `tsfmt.json` file in the project root directory.
+
+#### HTML 
 * Go to **Window -> Preferences -> Web -> HTML files -> Editor** and 
-  * set line width to 160
-  * uncheck all following check boxes besides "Indent using spaces"
-  * set "Indentation size" to 4
-  * check "Lowercase" for "Tag names" and "Attribute names"
+  * set `Line width to 160`
+  * select `Indent using spaces`
+  * make sure all other checkboxes are not activated
+  * set `Indentation size` to 4
+  * select "Lowercase" for "Tag names" and "Attribute names"
 
 ### Setup 'save actions'
 

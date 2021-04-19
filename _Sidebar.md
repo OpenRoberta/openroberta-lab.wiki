@@ -23,6 +23,7 @@
   * [[Guide for Contributors (Forks and Pull Requests)]]
   * [[Importing into Eclipse]]
   * [[Importing into IntelliJ]]
+  * [[Importing into Visual Studio Code]]
   * [[Adding a New Block to the Lab]]
   * [[Adding a New Arduino Library]]
   * [[Adding a new plugin]] - under construction

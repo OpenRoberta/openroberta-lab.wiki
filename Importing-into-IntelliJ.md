@@ -2,15 +2,10 @@ IntelliJ IDEA Community Edition can be downloaded for free from [here](https://w
 
 ### Adding the custom code style formatter ###
 
-We have designed our code style formatter for Java code.
+We have designed our code style formatter for Java, Javascript and Typescript code.
 
-* Go to **File->Settings->Plugins** and download the "Eclipse Code Formatter" plugin
-* Restart the IDE
-* Go to **File->Settings->Eclipse Code Formatter** and enable "Use the Eclipse Code Formatter"
-* In the line "Eclipse Java Formatter config file" click "Browse..." and select openRobertaJava formatter from `./Resources/formatter` folder
-
-*Not tested: Javascript in IDEA Ultimate (may produce other formatting than Eclipse, prefer using Eclipse here)*
-* Go to **File->Settings->Editor->Code Style->Javascript->Cog symbol->Import Scheme->Eclipse XML Profile** and import openRobertaJavascript formatter from `./Resources/formatter` folder
+* Go to **File | Settings | Editor | Code Style** click on the geer icon, select **Import Scheme | IntelliJ IDEA code style XML**, navigate to `openroberta-lab/Resources/formatter/openRobertaIdea.xml` and click **ok**.
+* The Scheme `openRoberta` should now be selected
 
 ### Import the project in IntelliJ ###
 This assumes that you have read and followed the 'Prerequisites' page in our wiki with the same paths.

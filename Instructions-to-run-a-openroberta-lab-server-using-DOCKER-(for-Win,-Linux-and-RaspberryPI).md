@@ -90,7 +90,7 @@ docker stop $(docker ps -a -q)
 docker rm $(docker ps -q -f status=exited)
 case "$1" in
     start|restart) echo 'openroberta standalone lab start'
-                   docker run -d -p 80:1999 -v /data/db:/opt/db openroberta/standalone-arm32v7:4.1.2 -d robot.whitelist=sim,microbit
+                   docker run -d -p 80:1999 -v /opt/ora-db:/opt/db openroberta/standalone-arm32v7:4.1.2 -d robot.whitelist=sim,microbit
                    ;;
     stop)          echo 'openroberta standalone lab stop'
                    ;;

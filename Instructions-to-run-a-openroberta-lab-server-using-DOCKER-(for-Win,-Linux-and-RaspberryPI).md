@@ -1,3 +1,7 @@
+**tl;dr** to run the openroberta lab on a local win, linux or raspberry, install docker, select a (unused) directory for the data base and run one command of the example section below
+
+# Introduction
+
 A lot of people around the world, teachers and students, have no good internet connection or other good reasons not to use our online lab at
 https://lab.open-roberta.org. This text explains how to run a local server. The network, the server is part of,
 may be the network of a school (connected to the internet or not) or a computer with an dedicated router creating a network of its own.

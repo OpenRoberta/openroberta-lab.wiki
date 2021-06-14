@@ -1,14 +1,15 @@
-**tl;dr** to run the openroberta lab on a local win, linux or raspberry, install docker, select a (unused) directory for the data base and run one command of the example section below
+**tl;dr** to run the openroberta lab on a local win, linux or raspberry, install docker, select a (unused) directory for the data base and run one command of the example section below.
 
 # Introduction
 
-A lot of people around the world, teachers and students, have no good internet connection or other good reasons not to use our online lab at
+A lot of people around the world, teachers and students, have no good internet connection or other reasons not to use our online lab at
 https://lab.open-roberta.org. This text explains how to run a local server. The network, the server is part of,
 may be the network of a school (connected to the internet or not) or a computer with an dedicated router creating a network of its own.
 
-**This document describes the preferred way to run a local lab.** To have a real lightweight setup and operating, we are using `docker`.
-To use this setup, you have to install docker on the computer on which the lab runs. You can run the lab on windows10, linux system (Ubuntu, Debian, ...)
-and RaspberryPI. In any case you need a running system and a command line tool (cmd, sh, bash).
+To have a real lightweight setup and operating, we are using `docker`. You can run the lab on windows10, linux system (Ubuntu, Debian, ...)
+and RaspberryPI. In any case you need a running system and a command line tool (cmd, sh, bash). To use this setup, you have to install docker on the computer on which the lab runs. 
+
+**This document describes the preferred way to run a local lab, at least for windows10 and linux laptops. It's simple and works great. We have not much experience with RaspberryPI. It works, but I'm not sure, how great a full-fledged data base system as HyperSQL operates with a SD card.** 
   
 # Initial Setup and First Run
 

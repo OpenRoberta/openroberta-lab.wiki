@@ -2,7 +2,7 @@ IntelliJ IDEA Community Edition can be downloaded for free from [here](https://w
 
 ### Adding the custom code style formatter ###
 
-We have designed our code style formatter for Java, Javascript and Typescript code.
+We have designed our code style formatter for Java (Javascript and Typescript only works in the IntelliJ Ultimate edition and not in the IntelliJ Community edition, we are using VS code instead)
 
 * Go to **File | Settings | Editor | Code Style** click on the gear icon, select **Import Scheme | IntelliJ IDEA code style XML**, navigate to `openroberta-lab/Resources/formatter/openRobertaIdea.xml` and click **ok**.
 * The Scheme `openRoberta` should now be selected

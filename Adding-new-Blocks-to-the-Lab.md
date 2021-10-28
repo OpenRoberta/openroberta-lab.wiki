@@ -8,8 +8,9 @@ Information on how to setup Blockly and work with it is explained [here](https:/
 Most text in the lab that's supposed to be translatable is added through Blockly Messages
 
 To Add a new Message do the following:
-* add it to `robMessages.js` in `/robMsg` you can look at other Messages as an orientation
-* if you are fluent in German or other languages also ad it to the related `.json` file in `robMsg/json`, the name has to be identical.
+1.  add it to `robMessages.js` in `/robMsg` you can look at other Messages as an orientation
+2. if you are fluent in German or other languages also ad it to the related `.json` file in `robMsg/json`, the name has to be identical. 
+3. [Build](https://github.com/OpenRoberta/blockly#build-the-resources-for-the-open-roberta-lab) Blockly 
 * never add a message to the msg directory you will find your messages there once you have added them and built Blockly
 
 ## Testing

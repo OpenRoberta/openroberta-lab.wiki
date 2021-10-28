@@ -33,7 +33,7 @@ You should start by making your playground.
 * copy an already existing playground that seems most similar to what you are trying to add
 * modify it to your needs
   * look for `setDevice` and replace the robot name and group with yours
-  * remove blocks from the categories `TOOLBOX_SENSOR` , `TOOLBOX_ACTION` in  `<toolbox_set id="toolbox-Program"...` and `<toolbox_set id="toolbox-Configuration"...`
+  * remove blocks from the categories `TOOLBOX_SENSOR` , `TOOLBOX_ACTION` in  `<toolbox_set id="toolbox-Program"...` and `<toolbox_set id="toolbox-Configuration"...`, this is where you add your new blocks.
 
 
 ***

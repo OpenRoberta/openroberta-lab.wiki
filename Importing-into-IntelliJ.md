@@ -12,20 +12,14 @@ This assumes that you have read and followed the 'Prerequisites' page in our wik
 * Start IntelliJ and use 'File | Open Project (Alt + F + O)'
 * Navigate to the '*openroberta-lab*' directory that was cloned with git and double-click it
 * (In the upcoming dialog select 'Open as project')
-* If 'Unregistered VCS root detected' pops up, click 'Add root'
-* Right click OpenRobertaServer and choose 'Open Module Settings (F4)'
-* Add all robot plugin modules as a Compile dependency (Not WedoInterpreter)
-  * select all 'Robot*' module and make sure it says 'Compile' at the right
 
 ### Start the server ###
-
-* Go to OpenRobertaServer module (*de.fhg.iais.roberta.main*)
-    * locate 'ServerStarter.java' *(src/main/java/de/fhg/iais/roberta/main/ServerStarter.java)* and run it (Ctrl + Shift + F10)
-        * This will immediately start the server, but paths to the compiler are not correct until now
-        * Terminate the server with a click on the red square
-* Open newly generated Run Configuration (Menu: 'Run / Edit Configurations... ')
-    * in `Program Arguments` add: `-d server.staticresources.dir=./OpenRobertaServer/staticResources -d robot.crosscompiler.resourcebase=../ora-cc-rsc`
-    * Make sure the `Working directory` is set: `<path to your git repo>` (relative paths also work)
+* Locate `ServerStarter.java` by pressing `STRG + N` and typing `ServerStarter`
+* When class is loaded press `STRG + SHIFT + F10` to run this class
+* If your generated sources or your ora-cc-rsc aren't in the default directories:
+    * Edit the run configuration of `ServerStarter` (Menu: 'Run / Edit Configurations... ')
+        * in `Program Arguments` add: `-d server.staticresources.dir=./OpenRobertaServer/staticResources -d robot.crosscompiler.resourcebase=../ora-cc-rsc`
+        * Make sure the `Working directory` is set: `<path to your git repo>` (relative paths also work)
 
 ### Run the tests ###
 

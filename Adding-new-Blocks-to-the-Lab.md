@@ -2,7 +2,8 @@ This page is Work in progress
 This Text describes how to add new Blocks to the open-roberta lab.
 
 ## Working with Blockly
-### Setup
+### Setup and Workflow
+Information on how to setup Blockly and work with it is explained [here](https://github.com/OpenRoberta/blockly#readme)
 ### Adding Messages 
 Most text in the lab that's supposed to be translatable is added through Blockly Messages
 
@@ -10,7 +11,6 @@ To Add a new Message do the following:
 * add it to `robMessages.js` in `/robMsg` you can look at other Messages as an orientation
 * if you are fluent in German or other languages also ad it to the related `.json` file in `robMsg/json`, the name has to be identical.
 * never add a message to the msg directory you will find your messages there once you have added them and built Blockly
-### Workflow
 
 ## Testing
 While making your new blocks you should be constantly testing. To do that without constantly switching between repositories you can use a 
@@ -109,3 +109,7 @@ and
 `hidePortIfOnlyInbuilt(this);`
 * you can check what robot is using the block with `this.workspace.device`
      *  a lot of blocks can be reused by adding your own robot-name to it
+
+## Making the block available in the backend: 
+
+WIP

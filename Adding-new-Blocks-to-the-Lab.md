@@ -1,4 +1,4 @@
-This page is Work in progress
+This page is a Work in progress
 This Text describes how to add new Blocks to the open-roberta lab.
 
 ## Working with Blockly
@@ -7,7 +7,7 @@ Information on how to set up Blockly and work with it is explained [here](https:
 ### Adding Messages 
 Most text in the lab that's supposed to be translatable is added through Blockly Messages
 
-To add a new Message, do the following:
+To add a new message, do the following:
 1.  add it to `robMessages.js` in `/robMsg` you can look at other Messages as an orientation
 2. if you are fluent in German or other languages also add it to the related `.json` file in `robMsg/json`, the name has to be identical. 
 3. [Build](https://github.com/OpenRoberta/blockly#build-the-resources-for-the-open-roberta-lab) Blockly 
@@ -20,9 +20,9 @@ Most robots already have a working playground in which you can test blocks inten
 `blockly/tests/`.
 If you need to test configuration blocks you should use a programConfiguration Playground like `programConfiguration_playground_mbed.html`.
 
-Once you made a block you can add it to your playgrounds html and test it by opening it in a browser of your choice.
+Once you made a block you can add it to your playground's HTML and test it by opening it in a browser of your choice.
 
-You can see the generated Xml in the playground by typing `Blockly.Xml.workspaceToDom(Blockly.getMainWorkspace())` into your browsers console.
+You can see the generated XML in the playground by typing `Blockly.Xml.workspaceToDom(Blockly.getMainWorkspace())` into your browsers console.
 
 Testing different languages:
 You can change the language of your playground by swapping `<script src="../msg/js/_.js"></script>` with the msg.js file of your choice, or `robMessages.js` for English
@@ -66,8 +66,8 @@ When adding a new configuration block through the generator, you have the follow
 * `brick:` adds a field connected to blocks with the `getVarDecl` function
 
 If the block you are trying to add is more complex than possible with these variables or for the older version of the configuration, you can make a fully custom block in `robBrick.js`.
-Be aware though that the name of your block actually matters on how it is displayed.
-For example all generated configuration blocks start with `robConf_` so if your block is supposed to behave similar, it should also start with `robConf_`.
+Be aware though that the name of your block actually changes how it is displayed.
+For example, all generated configuration blocks start with `robConf_` so if your block is supposed to behave similarly, it should also start with `robConf_`.
 
 When writing a custom block, you can look at other already implemented blocks or the [Blockly guide](https://developers.google.com/blockly/guides/overview)
 
@@ -109,7 +109,7 @@ and
 * If you want that connection but also want to hide the name of the configuration block because it's inbuilt add:
 `hidePortIfOnlyInbuilt(this);`
 * you can check what robot is using the block with `this.workspace.device`
-     *  a lot of blocks can be reused by adding your own robot-name to it
+     *  a lot of blocks can be reused by adding your own robot name to it
 
 ## Making the block available in the backend: 
 

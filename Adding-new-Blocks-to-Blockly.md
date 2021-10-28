@@ -1,7 +1,7 @@
 This page is Work in progress
 
 ## Testing
-While making your new blocks you should be constantly testing. To do that without changing between repositories constantly you can use a 
+While making your new blocks you should be constantly testing. To do that without constantly switching between repositories you can use a 
 "playground".
 Most robots already have a working playground in which you can test blocks intended for that specific robot, you can find them in 
 `blockly/tests/`.
@@ -45,9 +45,24 @@ when adding a new configuration block through the generator you have the followi
 * `inputs:` additional input fields the user can type in
 * `fixedPorts:` ports that cant be changed by the user
 * `brick:` adds a field connected to blocks with the `getVarDecl` function
-## Program
+
+If the block you are trying to add is more complex than possible with these variables you can make a fully custom block in `robBrick.js`.
+Be aware though that the name of your block actually matters on how it is displayed.
+For example all generated configuration blocks start with `robConf_` so if your block is supposed to behave similar, it should also start with `robConf_`.
+
+When writing a custom block you can look at other already implemented blocks or the [Blockly guide](https://developers.google.com/blockly/guides/overview)
+
+## Adding Program Blocks
 
 ### Adding Sensor Blocks
+If you have a simple sensor block with an output you can use its generator by adding it to the class `robSensorDefinitions.js`
+This is very similar to adding configuration blocks but with a few different options.
+* `title:` name of program block
+* `ports:` sensors the user can choose from, or 'CONFIGURATION' if its supposed to be synced with config blocks that have the same title
+* `slots:` adds a drop-down menu used if a sensor has multiple options for the same type of output e.g sides
+  * you can also make slots that depend on the port chosen you can use `sensors.touch.nao` as a reference
+* `modes:` mode of your sensor corresponding to its output, you can also add multiple which the user can choose from with a drop-down menu
+
 ### Adding Action Blocks e.g. motors
 
 

@@ -3,19 +3,34 @@ Visual Studio Code can be downloaded for free from [here](https://code.visualstu
 ### Setup extensions
 * Go to the Extension tab
 * Install `Java Extension Pack` from Microsoft 
-* Install `tsfmt - TypeScript Formatter` from eternalphane
+* Install `Prettier - Code formatter` from Prettier
 * For Chrome Debugging, Install `Debugger for Chrome` from Microsoft
+* For Firefox Debugging, Install `Debugger for Firefox` from Firefox DevTools
 
 ### Adding the custom code style formatter ###
 
-We have designed our code style formatter for Java, Javascript and Typescript code.
+We have designed our code style formatter for Java for other code we use the [prettier](https://prettier.io/) formatter
 
 #### Java
 * Go to **File | Preferences | Settings** search `formatter`
 * You should find **Java > Format > Settings: Url** 
 * Paste `Resources/formatter/openRobertaJava.xml` to use our eclipse code formatter.
 #### Javascript and Typescript
-* Select `tsfmt` as default formatter 
+* Open you settings.xml file (if you don't have one create one in `.vscode/settings.json`
+* Paste the following snippet into the settings.xml file to select prettier as you default formatter for ts, js and html (leave the first and last curly braces if your file is not empty)
+```json
+{
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+}
+```
 
 ### Importing into Visual Studio Code
 * Navigate to **File | Open Folder** and select the openroberta-lab repository you previosly cloned. 
@@ -48,11 +63,7 @@ We have designed our code style formatter for Java, Javascript and Typescript co
 ```
 
 ### Debugging the openroberta-lab (front-end)
-#### Just javascript
-* Simply click on the **Run and Debug** tab and select in the dropdown **Debug Chrome**
-* Navigate to `OpenRoberta/staticResources/js/` and set breakpoints in your desired file. 
+* Start the compiler in watch mode with source maps `npm run build:sourceMap` or `npm run watch:sourceMap`
+* Click on the **Run and Debug** tab and select in the dropdown **Debug Chrome**
+* Navigate to `OpenRobertaWeb/src` and set breakpoints in your desired files. 
 * Chrome will stop at the the breakpoints whenever they are reached and you can use vs-code to continue, step into, ...
-
-#### Also typescript
-* Do the same as before, just make sure to run `npx tsc --watch --sourceMap` or `npx tsc --sourceMap` in TypescriptSources folder
-* Now you can set breakpoints in typescript-files and debug there, too

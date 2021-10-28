@@ -30,7 +30,7 @@ First check if that sensor already exists for a different robot
     title: 'YOURBLOCK',
 };`
       * "yourblock" should not have uppercase letters
-  * a new message with the name of your robot titled: `Blockly.Msg.SENSOR_YOURBLOCK`
+  * a new message with the name of your robot titled: `Blockly.Msg.SENSOR_YOURSENSOR` or `Blockly.Msg.ACTION_YOURACTOR`
   * a message for the tooltip of your sensor titled: `Blockly.Msg.YOURBLOCK_TOOLTIP`
 
 If that sensor already exists but you want to change the name or tooltip of it you can do that by adding a new message titled:
@@ -58,12 +58,18 @@ When writing a custom block you can look at other already implemented blocks or 
 If you have a simple sensor block with an output you can use its generator by adding it to the class `robSensorDefinitions.js`
 This is very similar to adding configuration blocks but with a few different options.
 * `title:` name of program block
-* `ports:` sensors the user can choose from, or 'CONFIGURATION' if its supposed to be synced with config blocks that have the same title
+* `ports:` sensors the user can choose from, or `'CONFIGURATION'` if its supposed to be synced with config blocks that have the same title
 * `slots:` adds a drop-down menu used if a sensor has multiple options for the same type of output e.g sides
   * you can also make slots that depend on the port chosen you can use `sensors.touch.nao` as a reference
-* `modes:` mode of your sensor corresponding to its output, you can also add multiple which the user can choose from with a drop-down menu
+* `modes:` modes of your sensor corresponding to its output
 
+Every block created using the generator also need these messages added:
+* `Blockly.Msg.SENSOR_YOURBLOCK`
+* `YOURSENSOR_GETSAMPLE_TOOLTIP`
+  * if you want a message specific to your robot add _YOURROBOT
+
+when adding Sensors to a robots toolbox through this method you should also add it to var `sensorsAll` in `robSensorsDefiniton.js` 
 ### Adding Action Blocks e.g. motors
 
 
-## Blockly Messages
+## How to Add Blockly Messages

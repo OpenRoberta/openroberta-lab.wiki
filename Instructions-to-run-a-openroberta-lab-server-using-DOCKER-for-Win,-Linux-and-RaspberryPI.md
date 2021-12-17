@@ -1,4 +1,4 @@
-**tl;dr** to run the openroberta lab on a local win, linux or raspberry, install docker, select a (unused) directory for the data base and run one command of the example section below.
+**tl;dr** to run the openroberta lab on a local win, linux or raspberry, install docker, select (unused) directoriers for the data base and for temporary files (if you want to use crosscompiler for real robots), then run one command of the example section below.
 
 # Introduction
 
@@ -7,7 +7,7 @@ https://lab.open-roberta.org. This text explains how to run a local server. The 
 may be the network of a school (connected to the internet or not) or a computer with an dedicated router creating a network of its own.
 
 To have a real lightweight setup and operating, we are using `docker`. You can run the lab on windows10, linux system (Ubuntu, Debian, ...)
-and RaspberryPI. In any case you need a running system and a command line tool (cmd, sh, bash). To use this setup, you have to install docker on the computer on which the lab runs. 
+and RaspberryPI. In any case you need a command line tool (cmd, sh, bash). To use this setup, you have to install docker on the computer, on which the lab should run. 
 
 **This document describes the preferred way to run a local lab for windows10 and linux laptops. It's simple and works great.** We have not much experience with RaspberryPI. It works, but I'm not sure, how the performance of the data base system (HyperSQL) is, when the container operates on a SD card. I expect, that for classroom usage everything is fine. In any case, use a fast, large SD card.
   
@@ -16,35 +16,28 @@ and RaspberryPI. In any case you need a running system and a command line tool (
 For the initial setup you need access to the internet. When the lab is running later, this is *not* required.
 
 * First install `docker` on your computer. Check, that the docker demon is working. You'll find a lot of resources on the internet about installation and checking.
-* select a directory for the data base. The directory may not exist or be empty. In this case an empty data base is created automatically. Otherwise it must contain a valid
-  data base, for instance from earlier runs of the lab.
-* you have to select the version of the lab server. If you look at `https://hub.docker.com/repository/docker/openroberta/standalone_x64` (or `..._arm32v7`), you get a list
-  of the versions ("tags") we have stored at dockerhub. Probably you will select the highest version number for your local server.
-  From time to time you may look for newer versions and switch to it.
-* When the docker command below is executed for the first time, this takes some time, because the lab image is pulled from dockerhub.
-* start the lab using a command from the example section below. The container gets the name you select, in the example `my-local-lab`.
-  The last parameter specifies the robots your server will support. The internal port 1999
-  is mapped to the external port 80 (you can change it, 80 is a sensible value :-).
+* you need a directory for the data base. The directory may not exist or be empty. In this case an empty data base is created automatically. Otherwise it must contain a valid data base, for instance from earlier runs of the lab.
+* you need a directory for temporary files. This directory is needed by the various crosscompiler. The directory may not exist or exist and even contain files. But it will be crowded with sources and binaries are stored. From time to time you should remove the garbage, otherwise you'll run out of space (for a typical laptop, this will take a very, very long time, but it can happen). If you use no real robots, then you will not use crosscompiler and the directory is *not* used. But you have to define it.
+* you have to select the version of the lab server. If you look at `https://hub.docker.com/repository/docker/openroberta/standalone_x64` (or `..._arm32v7`), you get a list of the versions ("tags") we have stored at dockerhub. Probably you will select the highest version number for your local server. From time to time you may look for newer versions and switch. Please select only tags with versions higher than `4.2.4`.
+* When the docker command below is executed for the first time, this takes some time, because the lab image is pulled from dockerhub. You need internet connection for the pull (not for the run of the lab).
+* start the lab using a command from the example section below. The container gets the name you select, in the example `my-local-lab`. The last parameter specifies the robots your server will support. The internal port 1999 is mapped to the external port 80 (you can change it, 80 is a sensible value :-).
 * Check for success, e.g. `docker ps` or using the docker desktop. The container should be running.
 * Assuming, that your computer name is `squirrel`, point your browser to `squirrel:80`, write a small program and run the simulator to check your installation.
 
 * Later you may stop the container: `docker stop my-local-lab` and remove it: `docker rm my-local-lab`. If you don't remove the container, you have
-  to select new names for every start. You may omit the `--name` parameter and get a name generated by docker, but: be careful to remove exited container,
-  they waste space!
+  to select new names for every start. You may omit the `--name` parameter and get a name generated by docker, but: be careful to remove exited container, they waste space!
 
 # Regular Operation
 
-* switch your computer on, start the docker demon, start the lab. That's it. 
+* switch your computer on, start the docker demon, start the lab. That's it. The lab neede no internet access (nevertheless you may want to have access :-)
 
 # Remarks
 
 * Docker depends on the hardware architecture. We support `x64` or `arm32v7`. `x64` is the *most* used architecture (for windows, linux on
-  desktop, workstations, ...). For all x64 machines *exactly* the same docker image is used, thus the behavior of the lab on all x64 system is *identical*.
-  `arm32v7` is for all versions of the RaspberryPI.
+  desktop, workstations, ...). For all x64 machines *exactly* the same docker image is used, thus the behavior of the lab on all x64 system is *identical*. `arm32v7` is for all versions of the RaspberryPI.
 * logging of the lab server goes to the console. Using the docker desktop, you see the log.
-* when you specify the data base directory, use always a full path (as in the examples)
-* you may want to run the start of the lab as *init commands*. There are descriptions on the net how to do that for all operating systems. See below for an
-  example for linux and RaspberryPI.
+* when you specify the data base directory or the directory for temporary files, use always a full path (as in the examples)
+* you may want to run the start of the lab as *init commands*. There are descriptions on the net how to do that for all operating systems. See below for an example for linux and RaspberryPI.
 * specify the robots you want to support in the -d robot.whitelist and -d robot.default parameters (see example below). Currently our start page expects `sim` as the
   first and the default robot as the second. Furthermore the default robot *must* support simulation *and* must be declared as default robot. This is 
   user-unfriendly and will change in the future. The list of all plugins available currently is:
@@ -55,31 +48,31 @@ For the initial setup you need access to the internet. When the lab is running l
   * some arduinos: -d robot.whitelist=sim,ev3lejosv1,uno,unowifirev2,nano,mega,nano33ble -d robot.default=ev3lejosv1
 * if the lab is stopped, you may backup the data base by simply copying, zipping or tarring the data base directory.
 * if you need more robust operation of the server, e.g.
-  * data base backup. This makes sense, though you can simply copy the data base files after the db server has been stopped (or zip them to a backup file).
+  * data base backup when the lab is running.
   * automatic restart if the server is frozen. This is unlikely to happen, but if the server is unattended, it makes sense.
   * a web server as apache or nginx in front of the lab server
-  ... then you should use the docker setup of our production server, which has this and more. It is more demanding from a technical point of view, but described in our 
-  git repo in file `Docker/_README.md` in detail.
+  ... then you should use the docker setup of our production server, which has this and more. It is more demanding from a technical point of view, but described in our git repo in file `Docker/_README.md` in detail.
 
 # Examples
 
-On my windows 10 I start the lab from `cmd` with a data base located at `D:\data\db`:
+On my windows 10 I start the lab from `cmd` with a data base located at `D:\data\db` and the directory for temporary files located at `D:\tmp\openrobertaTmp`:
 ```sh
-docker run -d --name my-local-lab -p 80:1999 -v D:\data\db:/opt/db openroberta/standalone-x64:4.1.2
+docker run -d --name my-local-lab -p 80:1999 -v D:\data\db:/opt/db -v D:\tmp\openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone-x64:4.1.3
 ```
 
-On my ubuntu18 I start the lab from `bash` with a data base located at `/data/db`:
+On my ubuntu18 I start the lab from `bash` with a data base located at `/data/db` and the directory for temporary files located at `/tmp/openrobertaTmp`:
 ```sh
-docker run -d --name my-local-lab -p 80:1999 -v /data/db:/opt/db openroberta/standalone-x64:4.1.2
+docker run -d --name my-local-lab -p 80:1999 -v /data/db:/opt/db -v /tmp/openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone-x64:4.1.2
 ```
 
-On my RaspberryPI 3/4 I start the lab from `bash` with a data base located at `/opt/ora-db`:
+On my RaspberryPI 3/4 I start the lab from `bash` with a data base located at `/opt/ora-db` and the directory for temporary files located at `/tmp/openrobertaTmp`:
 ```sh
-docker run -d --name my-local-lab -p 80:1999 -v /opt/ora-db:/opt/db openroberta/standalone-arm32v7:4.1.2
+docker run -d --name my-local-lab -p 80:1999 -v /opt/ora-db:/opt/db -v /tmp/openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone-arm32v7:4.1.2
 ```
 
-The following *init script* works for linux and RaspberryPI. First it stops and removes all containers, then for start and restart it starts the standalone lab.
-Obviously this script *only* works nicely if no other container are running on that machine:
+# Miscelleneous
+
+The following *init script* works for linux and RaspberryPI. First it stops and removes all containers, then for start and restart it starts the standalone lab. Obviously this script *only* works nicely if no other container are running on that machine:
 ```sh
 #!/bin/sh
 ### BEGIN INIT INFO

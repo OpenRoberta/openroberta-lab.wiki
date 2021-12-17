@@ -9,7 +9,7 @@
 * [[Open Roberta Lab Cross Compiler Resources - Staging Evironment]]
 * [[Open Roberta Lab Cross Compiler - all Environments]]
 * [[Windows/Linux|Installation]]
-* [[Instructions to run a openroberta lab server using DOCKER (for Win, Linux and RaspberryPI)]]
+* [[Instructions to run a openroberta lab server using DOCKER for Win, Linux and RaspberryPI]]
 * [[Raspberry Pi 2/3/4 and the Open Roberta Lab]]
 * [[EV3 and leJOS]]
 * [[EV3 and ev3dev]]

@@ -40,6 +40,7 @@
 * Blockly
   * [[Notes on Using Blockly and its XML]]
   * [[Used Blockly blocks (3.5.1)]]
+* [[Typicons]]
 * Software engineering issues
   * [[Integration tests]]
   * [[Nepo assertion and debugging]]

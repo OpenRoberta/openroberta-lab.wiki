@@ -21,6 +21,9 @@ To create and use the DALs for micro:bit and Calliope Mini boards, the following
 yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
 yotta build
 ```
+> For generating static libraries for Bluetooth compatible devices, update definition `MICROBIT_BLE_ENABLED` in `MicroBitConfig.h` to 1. The resulting build files (microbit-dal.a, mbed-classic.a) need to be renamed to **microbit-dal-b**.a and **mbed-classic-b**.a respectively.
+
+
 - following is the directory structure after successful running of the two commands:
 
   ![image](https://user-images.githubusercontent.com/43172112/210037075-d0a2ff99-2c6f-4470-9a77-1b1fd66c3f4e.png)

@@ -34,6 +34,13 @@ yotta build
 - repeat the steps for cloned `microbit-dal` directory.
 > For non Bluetooth devices, use branch `calliope-mini-2016 branch` and repeat the steps mentioned.
 
+# Updating the repositories
+The upstream repositories for `microbit` and `microbit-dal` have had new releases since our repositories were last updated.
+
+We use releases [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/microbit-dal/releases/tag/v2.2.0-rc6-calliope.rc3) for `microbit-dal` and [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/microbit/releases/tag/v2.2.0-rc6-calliope.rc3) for `microbit`.
+
+> It is imperative that changes made by us are added to the updated repositories as well, hence `git rebase` carefully!
+ 
 # Automation ideas
 Following is an idea to automate the process for DAL generation:
 - fetch the current (stable) release for the two upstream repositories.

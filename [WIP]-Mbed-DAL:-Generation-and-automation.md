@@ -4,11 +4,12 @@ This text describes the process of generating DAL for micro:bit and Calliope Min
 There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are used to track upstream changes from the vendor.
 
 To create and use the DALs for micro:bit and Calliope Mini boards, the following steps are taken:
-- update these forks to upstream's current master.
+- update these forks to upstream's latest release.
+- accommodate any changes made by us.
 - build and create a release from the updated forks, as outlined below.
-- copy the sources to `ora-cc-rsc` repository's RobotMbed\libs201* folder.
-> There are two folders in RobotMbed, libs2016 and libs2017. libs2016 is for compatibility with older devices, whereas libs2017 is for newer devices.
-- create the lib files (.a) for all libraries in the folder using script `compileLibrary.sh`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`.
+- copy the sources to `ora-cc-rsc` repository's RobotMbed\libs2017 folder.
+> There are two folders in RobotMbed, libs2016 and libs2017. libs2016 is for compatibility with older devices, whereas libs2017 is for newer devices. We focus our attention to the newer devices, thus libs2017.
+- create the lib files (.a) for all libraries in the folder using script `compileLibrary.sh`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`. The script is to be run as follows:
 ```bash
 ./compileLibrary.sh <compiler> <library_name> <library_location> <compiler_resources>
 ```
@@ -16,31 +17,50 @@ To create and use the DALs for micro:bit and Calliope Mini boards, the following
 ## Building and creating releases from the DALs
 - yotta is needed to build the source code, as [outlined here](https://lancaster-university.github.io/microbit-docs/offline-toolchains/).
 > yotta registry usage is [deprecated](https://support.microbit.org/support/solutions/articles/19000123284-arm-yotta-registry-deprecation), target for our usage is `calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
+
+> For Bluetooth compatible devices, checkout branch `bluetooth-enabled` before running the following commands.
+
+> For Bluetooth incompatible devices, checkout branch `bluetooth-disabled` before running the following commands.
+
+- execute the following commands from cloned `microbit-dal` directory:
+```bash
+yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
+yotta --config=./config.json build
+```
 - execute the following commands from cloned `microbit` directory:
 ```bash
-yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
+yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
 yotta build
 ```
-> For generating static libraries for Bluetooth compatible devices, update definition `MICROBIT_BLE_ENABLED` in `MicroBitConfig.h` to 1. The resulting build files (microbit-dal.a, mbed-classic.a) need to be renamed to **microbit-dal-b**.a and **mbed-classic-b**.a respectively.
-
 
 - following is the directory structure after successful running of the two commands:
 
   ![image](https://user-images.githubusercontent.com/43172112/210037075-d0a2ff99-2c6f-4470-9a77-1b1fd66c3f4e.png)
-- now copy directories in `yotta_modules` folder to RobotMbed/libs201* folders.
+- now copy directories in `yotta_modules` folder to RobotMbed/libs2017 folders.
 - static libraries (.a files in Ubuntu) can be found in the following directories:
   
   ![image](https://user-images.githubusercontent.com/43172112/210037651-6c80b95d-1e8d-46dd-a0e2-f729d94c7bb9.png)
-- repeat the steps for cloned `microbit-dal` directory.
-> For non Bluetooth devices, use branch `calliope-mini-2016 branch` and repeat the steps mentioned.
+> The generated static libraries for Bluetooth compatible devices need to be renamed as follows:
+* microbit-dal.a => microbit-dal-b.a
+* mbed-classic.a => mbed-classic-b.a
 
 # Updating the repositories
-The upstream repositories for `microbit` and `microbit-dal` have had new releases since our repositories were last updated.
+The upstream repositories for `microbit` and `microbit-dal` have had new releases since our repositories were last updated. 
 
 We use releases [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/microbit-dal/releases/tag/v2.2.0-rc6-calliope.rc3) for `microbit-dal` and [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/microbit/releases/tag/v2.2.0-rc6-calliope.rc3) for `microbit`.
 
 > It is imperative that changes made by us are added to the updated repositories as well, hence `git rebase` carefully!
- 
+
+> For `microbit`, the dependency on `microbit-dal` needs to be updated in `module.json`, so as to obtain the changes in updated `microbit-dal`. This has been updated to `RaghuvirShirodkar/microbit-dal#<release-version-for-devices>` for now, and will have to be updated after creating releases in `OpenRoberta/microbit-dal`.
+
+# Testing
+Now that the upstream repositories' changes have been included in our forks, we need to check whether device specific functions still work!
+Following tests have been performed successfully:
+- radio transmission
+- radio reception
+- program transfer via Calliope Mini App (Bluetooth connectivity)
+- display, lights and sound blocks in the lab 
+
 # Automation ideas
 Following is an idea to automate the process for DAL generation:
 - fetch the current (stable) release for the two upstream repositories.

@@ -56,9 +56,10 @@ We use releases [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/micro
 # Testing
 Now that the upstream repositories' changes have been included in our forks, we need to check whether device specific functions still work!
 Following tests have been performed successfully:
-- radio transmission
-- radio reception
+- radio transmission [found here](https://github.com/OpenRoberta/openroberta-lab/blob/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope/radio_tx.xml)
+- radio reception [found here](https://github.com/OpenRoberta/openroberta-lab/blob/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope/radio_tx.xml)
 - program transfer via Calliope Mini App (Bluetooth connectivity)
+> To test this, run a local instance of the server, then update Open Roberta Lab's default webpage (lab.open-roberta.org) address in your iOS/Android device's settings to that of the local server's IP.
 - display, lights and sound blocks in the lab 
 
 # Automation ideas
@@ -73,5 +74,4 @@ Following is an idea to automate the process for DAL generation:
 
 # Open questions
 - A distinct repository for RobotMbed, like `arduino-resources`?
-- How are files appended with `-b` (with Bluetooth libs?) created?
 - Set up everything in Docker?

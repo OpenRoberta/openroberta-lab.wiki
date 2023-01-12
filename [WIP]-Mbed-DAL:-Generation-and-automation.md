@@ -75,6 +75,7 @@ The generated .hex files are smaller in size compared to the ones generated with
 | control_logic      | 398       | 396 |
 | **math_lists**      | **472**       | **477** |
 | messages      | 402       | 399 |
+| motors      | 401       | 398 |
 | radio_rx      | 409       | 406 |
 | radio_tx      | 409       | 406 |
 | sensor_pins      | 403       | 400 |

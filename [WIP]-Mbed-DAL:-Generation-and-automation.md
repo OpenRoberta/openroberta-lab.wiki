@@ -62,6 +62,16 @@ Following tests have been performed successfully:
 > To test this, run a local instance of the server, then update Open Roberta Lab's default webpage (lab.open-roberta.org) address in your iOS/Android device's settings to that of the local server's IP.
 - display, lights and sound blocks in the lab 
 
+The generated .hex files are smaller in size compared to the ones generated with the old static libraries:
+| Filename      | Filesize (with old static libs, in kB) | Filesize (with new static libs, in kB) |
+| ----------- | ----------- | ----------- |
+| action_sound      | 395       | 393 |
+| action_sound      | 395       | 393 |
+| action_sound      | 395       | 393 |
+| action_sound      | 395       | 393 |
+| action_sound      | 395       | 393 |
+| Paragraph   | Text        |
+
 # Automation ideas
 Following is an idea to automate the process for DAL generation:
 - fetch the current (stable) release for the two upstream repositories.

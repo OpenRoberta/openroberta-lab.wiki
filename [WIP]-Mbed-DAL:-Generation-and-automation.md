@@ -62,15 +62,26 @@ Following tests have been performed successfully:
 > To test this, run a local instance of the server, then update Open Roberta Lab's default webpage (lab.open-roberta.org) address in your iOS/Android device's settings to that of the local server's IP.
 - display, lights and sound blocks in the lab 
 
-The generated .hex files are smaller in size compared to the ones generated with the old static libraries:
-| Filename      | Filesize (with old static libs, in kB) | Filesize (with new static libs, in kB) |
+The generated .hex files are smaller in size compared to the ones generated with the old static libraries for all except `math_lists` cross compiler test:
+| Filename      | File size (with old static libs, in kB) | File size (with new static libs, in kB) |
 | ----------- | ----------- | ----------- |
 | action_sound      | 395       | 393 |
-| action_sound      | 395       | 393 |
-| action_sound      | 395       | 393 |
-| action_sound      | 395       | 393 |
-| action_sound      | 395       | 393 |
-| Paragraph   | Text        |
+| actor_dualmotor_without_pin      | 401       | 398 |
+| actor_fourdigitdisplay_without_pin      | 419       | 417 |
+| actor_ledbar_without_pin      | 395       | 392 |
+| actors_pins      | 398       | 396 |
+| actors_singlemotor_and_motionkit_without_pins      | 400       | 398 |
+| callibot      | 401       | 399 |
+| control_logic      | 398       | 396 |
+| **math_lists**      | **472**       | **477** |
+| messages      | 402       | 399 |
+| radio_rx      | 409       | 406 |
+| radio_tx      | 409       | 406 |
+| sensor_pins      | 403       | 400 |
+| sensors_all_without_pins_and_callibot_and_ultrasonic      | 443       | 441 |
+| sensors_config_pin_pull      | 394       | 392 |
+| sensor_ultrasonic_and_colourtcs3472      | 409       | 407 |
+| text_colour_images_functions      | 413       | 411 |
 
 # Automation ideas
 Following is an idea to automate the process for DAL generation:

@@ -4,12 +4,12 @@ This text describes the process of generating DAL for micro:bit and Calliope Min
 There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are used to track upstream changes from the vendor.
 
 To create and use the DALs for micro:bit and Calliope Mini boards, the following steps are taken:
-- update these forks to upstream's latest release.
-- accommodate any changes made by us.
-- build and create a release from the updated forks, as outlined below.
-- copy the sources to `ora-cc-rsc` repository's RobotMbed\libs2017 folder.
+- Update these forks to upstream's latest release.
+- Accommodate any changes made by us.
+- Build and create a release from the updated forks, as outlined below.
+- Copy the sources to `ora-cc-rsc` repository's RobotMbed\libs2017 folder.
 > There are two folders in RobotMbed, libs2016 and libs2017. libs2016 is for compatibility with older devices, whereas libs2017 is for newer devices. We focus our attention to the newer devices, thus libs2017.
-- create the lib files (.a) for all libraries in the folder using script `compileLibrary.sh`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`. The script is to be run as follows:
+- Create the lib files (.a) for all libraries in the folder using script `compileLibrary.sh`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`. The script is to be run as follows:
 ```bash
 ./compileLibrary.sh <compiler> <library_name> <library_location> <compiler_resources>
 ```
@@ -22,22 +22,22 @@ To create and use the DALs for micro:bit and Calliope Mini boards, the following
 
 > For Bluetooth incompatible devices, checkout branch `bluetooth-disabled` before running the following commands.
 
-- execute the following commands from cloned `microbit-dal` directory:
+- Execute the following commands from cloned `microbit-dal` directory:
 ```bash
 yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
 yotta --config=./config.json build
 ```
-- execute the following commands from cloned `microbit` directory:
+- Execute the following commands from cloned `microbit` directory:
 ```bash
 yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
 yotta build
 ```
 
-- following is the directory structure after successful running of the two commands:
+- Following is the directory structure after successful running of the two commands:
 
   ![image](https://user-images.githubusercontent.com/43172112/210037075-d0a2ff99-2c6f-4470-9a77-1b1fd66c3f4e.png)
-- now copy directories in `yotta_modules` folder to RobotMbed/libs2017 folders.
-- static libraries (.a files in Ubuntu) can be found in the following directories:
+- Now copy directories in `yotta_modules` folder to RobotMbed/libs2017 folders.
+- Static libraries (.a files in Ubuntu) can be found in the following directories:
   
   ![image](https://user-images.githubusercontent.com/43172112/210037651-6c80b95d-1e8d-46dd-a0e2-f729d94c7bb9.png)
 > The generated static libraries for Bluetooth compatible devices need to be renamed as follows:
@@ -56,11 +56,30 @@ We use releases [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/micro
 # Testing
 Now that the upstream repositories' changes have been included in our forks, we need to check whether device specific functions still work!
 Following tests have been performed successfully:
-- radio transmission [found here](https://github.com/OpenRoberta/openroberta-lab/blob/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope/radio_tx.xml)
-- radio reception [found here](https://github.com/OpenRoberta/openroberta-lab/blob/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope/radio_tx.xml)
-- program transfer via Calliope Mini App (Bluetooth connectivity)
+- Radio transmission [found here](https://github.com/OpenRoberta/openroberta-lab/blob/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope/radio_tx.xml)
+- Radio reception [found here](https://github.com/OpenRoberta/openroberta-lab/blob/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope/radio_tx.xml)
+
+To test the two radio programs, upload the programs to two Calliope Minis, one for transmission and one for reception. The program is as follows:
+- Both programs start with showing string "Hallo!".
+- Next, the display shows a _beating heart_, wherein images of a heart are shown. This is repeated 3 times to simulate a heartbeat.
+- After clearing the display, the LED shows red, orange, yellow, green and blue with an interval of 500 ms. These colours are defined in a variable called colours.
+- Next, the LED is switched off.
+- The display now shows a music symbol (beam note), and three notes (c', g and b') are played. The first two are quarter notes, and the last one is a half note.
+- The display is again cleared. 
+- Next, the displays show an arrow, indicating the user needs to press a button. The program waits until this button has been pressed.
+  - For `radio_tx`, this arrow points to the left, meaning button A needs to be pressed to continue. Upon pressing, a message "Hallo Roberta!" is transmitted.
+  - For `radio_rx`, this arrow points to the right, meaning button B needs to be pressed to continue. Upon pressing, a string message should be received.
+- After transmitting and receiving, the display shows a check mark. This indicates the programs are over.
+
+The programs run successfully, when the receiving Calliope Mini receives the string "Hallo Roberta!", thereby indicating that both transmission and reception work.
+
+- Program transfer via Calliope Mini App (Bluetooth connectivity)
 > To test this, run a local instance of the server, then update Open Roberta Lab's default webpage (lab.open-roberta.org) address in your iOS/Android device's settings to that of the local server's IP.
-- display, lights and sound blocks in the lab 
+  - On iOS devices, the following settings need to be updated:
+  - On Android devices, the following settings need to be updated: 
+
+- Display, lights and sound blocks in the lab 
+- Cross compiler tests [found here]()
 
 The generated .hex files are smaller in size compared to the ones generated with the old static libraries for all except `math_lists` cross compiler test:
 | Filename      | File size (with old static libs, in kB) | File size (with new static libs, in kB) |
@@ -86,10 +105,10 @@ The generated .hex files are smaller in size compared to the ones generated with
 
 # Automation ideas
 Following is an idea to automate the process for DAL generation:
-- fetch the current (stable) release for the two upstream repositories.
-- build and create the static libraries from the DALs.
-- copy the sources to `ora-cc-rsc` repository's RobotMbed\libs201* folder.
-- create the lib files (.a) for all libraries in the folder.
+- Fetch the current (stable) release for the two upstream repositories.
+- Build and create the static libraries from the DALs.
+- Copy the sources to `ora-cc-rsc` repository's RobotMbed\libs201* folder.
+- Create the lib files (.a) for all libraries in the folder.
 
 # PartialFlashingService
 - More information [here](https://lancaster-university.github.io/microbit-docs/ble/partial-flashing-service/)

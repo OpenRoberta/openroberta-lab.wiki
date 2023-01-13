@@ -4,7 +4,7 @@ Also, new project ideas are very welcome!
 
 ## Programming Projects
 
-* [[Tangibles]] already taken
+* [[Tangibles]] -> already taken
 * [[Python server protocol library]]
 * [[Interactive source code view]]
 * [[Tutorials: CRUD + Share]]

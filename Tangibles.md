@@ -1,3 +1,4 @@
+## this project is already taken!
 **preconditions:** experience with visioning; visioning libraries; a bit character recognition; Java; a bit experience with design
 
 **context:** OpenRoberta is a learning platform. It uses a graphical programming language (based on blockly) and has code generators/loader

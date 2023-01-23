@@ -140,7 +140,7 @@ This is the workflow created so far:
 - `microbit-dal` needs two tags to be released for non-Bluetooth and Bluetooth devices respectively.
 > Currently, the two releases are [v2.2.1.2-bluetooth-enabled](https://github.com/RaghuvirShirodkar/microbit-dal/releases/tag/v2.2.1.2-bluetooth-enabled) and [v2.2.1.2-bluetooth-disabled](https://github.com/RaghuvirShirodkar/microbit-dal/releases/tag/v2.2.1.2-bluetooth-disabled)
 - Next, an action is triggered on `microbit` that creates a release after pushing tag with the form v*.
-> Currently, `workflow-dispatch` has been selected for manually testing the workflow.
+> Currently, `workflow_dispatch` has been selected for manually testing the workflow.
 - This completes the process for the two repositories. A `mvn clean install` on `ora-cc-rsc` repository fetches the release from `microbit` and generates static libraries for external libraries. 
 
 # PartialFlashingService

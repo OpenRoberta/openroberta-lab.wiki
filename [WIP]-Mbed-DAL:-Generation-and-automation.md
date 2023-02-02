@@ -144,12 +144,39 @@ Not all commits from us need to be cherry picked, since some simply update the v
 - microbit
   | Commit hash | Commit description | Cherry picked (Y/N) | Files updated | Remarks |
   | ----------- | ------------------ | ------------------- | ------------- | ------- |
-  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
-  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
-  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
-  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
-  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
-
+  | 2457e287 | bump to latest 2017 version | N | - | Version update to module.json |
+  | c7b5ddfd | bump version | N | - | Version update to module.json |
+  | e5470fd3 | Merge remote-tracking branch 'upstream/master' | N | - | Merge commit; we already have the upstream commits |
+  | 4cfc182b | #433 bump version for adding find element in array | N | - | Version update to module.json |
+  | 09bf0ebe | bump version for supporting shift and invert of a function | N | - | Version update to module.json |
+  | 17d73ca3 | OpenRoberta/robertalab#462 add color type to microbit-dal | Y | MicroBit.h | - |
+  | f40b5657 | bump version for added MicroBitColor type | N | - | Version update to module.json |
+  | 7f23702d | sync fork | N | - | Merge commit; we already have the upstream commits |
+  | c72e4239 | bump version for fixed compass sensor | N | - | Version update to module.json |
+  | 857bcdb4 | bump version for supporting Managed String comparation | N | - | Version update to module.json |
+  | e7ae444e | #542 bump version of micrbit-dal | N | - | Version update to module.json |
+  | f23c3b75 | #536 535 bump microbit version | N | - | Version update to module.json |
+  | a58e8979 | bump microbit version | N | - | Version update to module.json |
+  | bc4a31d9 | bump version | N | - | Version update to module.json |
+  | 88f9f2a5 | bump version | N | - | Version update to module.json |
+  | 7dd5f3a1 | OpenRoberta/roberatlab#803 add isPrime and isWhole functions | N | - | Version update to module.json |
+  | f9a60f55 | bump to latest 2017 version | N | - | Same as commit 2457e287 |
+  | aa51278f | bump version | N | - | Same as commit c7b5ddfd |
+  | 512db4bc | #433 bump version for adding find element in array | N | - | Same as commit 4cfc182b |
+  | e87d734e | bump version for supporting shift and invert of a function | N | - | Same as commit 09bf0ebe |
+  | 0f028f3c | OpenRoberta/robertalab#462 add color type to microbit-dal | N | - | Same as commit 17d73ca3 |
+  | 45076518 | bump version for added MicroBitColor type | N | - | Same as commit f40b5657 |
+  | b5aaa8bf | bump version for fixed compass sensor | N | - | Same as commit c72e4239 |
+  | 82085757 | bump version for supporting Managed String comparation | N | - | Same as commit 857bcdb4 |
+  | b7a04c7e | #542 bump version of micrbit-dal | N | - | Same as commit e7ae444e |
+  | b1743c4c | #536 535 bump microbit version | N | - | Same as commit f23c3b75 |
+  | d6b88b7f | bump microbit version | N | - | Same as commit a58e8979 |
+  | 0accddb9 | bump version | N | - | Same as commit bc4a31d9 |
+  | dc0500dd | bump version | N | - | Same as commit 88f9f2a5 |
+  | eb18c2a0 | OpenRoberta/roberatlab#803 add isPrime and isWhole functions | N | - | Same as commit 7dd5f3a1 |
+  | f2476ef4 | updated microbit-dal version | N | - | Merge commit; we already have the upstream commits |
+  | d3d6432c | update to version 2.1.1 | N | - | Merge commit; we already have the upstream commits |
+  | b1868cd0 | bump the version to 2.1.2 | N | - | Version update to module.json |
 
 # Testing
 Now that the upstream repositories' changes have been included in our forks, we need to check whether device specific functions still work!

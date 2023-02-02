@@ -272,9 +272,9 @@ For future upstream integrations, here is the complete workflow to be followed:
   - vX.Y.Z-bluetooth-disabled
 
   where X, Y and Z are appropriate version numbers.
-- Now push a tag of the form v* to trigger the GitHub action on `microbit`. This action creates a release that will later be used by `ora-cc-rsc`.
+- Now push a tag of the form v* to `microbit` to trigger the GitHub action. This action creates a release that will later be used by `ora-cc-rsc`.
   - Tag should typically contain the same version numbering as `microbit-dal` to maintain uniformity between the two repositories.
-- Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/7a8d7c88d8cb32a3c27f2543069c30694a048827/pom.xml#L32) to reflect the correct release name in `microbit`.
+- Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit`.
   - This fetches the release from `microbit` and generates static libraries for external libraries as well.
 - Finally, run `mvn clean install` in `ora-cc-rsc` to fetch and generate libs2017 for RobotMbed.
 

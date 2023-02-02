@@ -63,7 +63,93 @@ Pull these tags to your local repositories, then rebase our `master` branch on i
 
 For reference, [these are the changes](https://github.com/OpenRoberta/microbit-dal/compare/master...calliope-mini:microbit-dal:v2.2.0-rc6-calliope.rc3) from `calliope-mini/microbit-dal#v2.2.0.rc6-calliope.rc3` compared to `OpenRoberta/microbit-dal#v2.1.2`
 
-> For `microbit`, the dependency on `microbit-dal` needs to be updated in `module.json`, so as to obtain the changes in updated `microbit-dal`. This has been updated to `RaghuvirShirodkar/microbit-dal#<release-version-for-devices>` for now, and will have to be updated after creating releases in `OpenRoberta/microbit-dal`.
+> For `microbit`, the dependency on `microbit-dal` needs to be updated in `module.json`, so as to obtain the changes in updated `microbit-dal`.
+
+## Cherry picking
+In order to have a better overview of the changes made from upstream and a _cleaner commit history_, it was decided to start afresh with the latest suitable release from upstream and cherry pick our commits from `master` branches. This holds true for both `microbit` and `microbit-dal`. Following are the steps involved:
+- Start off with a new `--orphan` branch without any commits.
+- Checkout the relevant release from upstream.
+- Cherry pick commits from our `master` branch.
+
+### Cherry picked commits
+Not all commits from us need to be cherry picked, since some simply update the version numbers in `module.json`. These commits can be safely avoided. Here is an overview of all commits, along with reasoning as to why they were/were not cherry picked:
+- microbit-dal
+  | Commit hash | Commit description | Cherry picked (Y/N) | Files updated | Remarks |
+  | ----------- | ------------------ | ------------------- | ------------- | ------- |
+  | cdbbbddb | OpenRoberta/robertalab#335 added animate images function to the dal | Y | MicroBitDisplay (.h and .cpp) | - |
+  | 241a87f9 | create ManagedString from decimal number | Y | MicroBitCompat (.h and .cpp), ManagedString (.h and .cpp) | - |
+  | 0900013f | display decimal only when have number larger then 0 after decimal point | Y | MicroBitCompat.cpp, ManagedString.cpp | - |
+  | 74b7ae58 | OpenRoberta/robertalab#375 bug fix for animateImages | Y | MicroBitDisplay (.h and .cpp) | - |
+  | 87845cea | Merge remote-tracking branch 'upstream/master' | N | - | Merge commit; we already have the upstream commits |
+  | 9041448e | Merge remote-tracking branch 'upstream/master' | N | - | Merge commit; we already have the upstream commits |
+  | 7d7977a3 | create managed string from unsigned long | Y | MicroBitCompat (.h and .cpp), ManagedString (.h and .cpp) | - |
+  | 6f1202d5 | bump version | N | - | Version update to module.json |
+  | 615d46c1 | Merge remote-tracking branch 'upstream/master' | N | - | Merge commit; we already have the upstream commits |
+  | 13b63732 | add function for finding element occurrence in array | Y | MicroBitCompat (.h and .cpp), MicroBitDisplay (.h and .cpp) | - |
+  | 8a64765c | #433 bump version for adding find element in array | N | - | Version update to module.json |
+  | fb5e9dc9 | OpenRoberta/robertalab#410 add support for strength of acceleration | Y | MicroBitAccelerometer (.h and .cpp) | Removed MicroBitAccelerometer-bmx (.h and .cpp) from commit, since it is not used anymore |
+  | 94c792c2 | OpenRoberta/#410 add shifting image functionality | Y | MicroBitImage (.h and .cpp) | - |
+  | 450eaaa5 | OpenRoberta/#410 add invert operation on image | Y | MicroBitImage (.h and .cpp) | - |
+  | 4f3645d7 | bump version for supporting shift and invert of a function | N | - | Version update to module.json |
+  | 36d57eaa | OpenRoberta/robertalab#462 add color type to microbit-dal | Y | CalliopeRGB (.h and .cpp), MicroBitColor (.h and .cpp) | - |
+  | 0c88f7e6 | bump version for added MicroBitColor type | N | - | Version update to module.json |
+  | 908a7c18 | Merge remote-tracking branch 'upstream/master' | N | - | Merge commit; we already have the upstream commits |
+  | fb977862 | bump version for fixing compass | N | - | Version update to module.json |
+  | 48c40e6b | OpenRoberta/robertalab#510 implement != operator for ManagedStrings | Y | ManagedString (.h and .cpp) | - |
+  | 85484d64 | bump version for supporting Managed String comparation | N | - | Version update to module.json |
+  | 8e0946f1 | switched starting polarity of pulses for motor, so different values could be used for duty percentage | Y | CalliopeSoundMotor.cpp | - |
+  | 378b591c | overriding slow speeds to kill the going to 100 on other motor bug | Y | CalliopeSoundMotor.cpp | - |
+  | 4f77e2be | #542 bump version of micrbit-dal | N | - | Version update to module.json |
+  | 6313b616 | #542 forgot semicolon | Y | CalliopeSoundMotor.cpp | - |
+  | 3a4ed829 | #536 #535 normalised microphone values 0-100 and added read pulse | Y | MicroBitPin (.h and .cpp) | - |
+  | 70f6e092 | #536 535 bump microbit version (or6) | N | - | Version update to module.json |
+  | 320219ae | fixed timepulse OpenRoberta/robertalab#536 runtime->pulsetime | Y | MicroBitPin.cpp | - |
+  | 9ff266bd | bump microbit-dal version | N | - | Version update to module.json |
+  | 40b08c65 | OpenRoberta/robertalab#571 math on list implementation | Y | MicroBitCompat.h | Exclude module.json from the commit |
+  | 803bce63 | OpenRoberta/roberatlab#803 add isPrime and isWhole functions | Y | MicroBitCompat (.h and .cpp) | Exclude module.json from the commit |
+  | 2d2b4dd1 | OpenRoberta/robertalab#335 added animate images function to the dal | N | - | Same as commit cdbbbddb |
+  | a9fba22f | create ManagedString from decimal number | N | - | Same as commit 241a87f9 |
+  | 8ec94169 | display decimal only when have number larger then 0 after decimal point | N | - | Same as commit 0900013f |
+  | 0a3215d4 | OpenRoberta/robertalab#375 bug fix for animateImages | N | - | Same as commit 74b7ae58 |
+  | 2cb019e4 | create managed string from unsigned long | N | - | Same as commit 7d7977a3 |
+  | b1868cd0 | bump version | N | - | Same as commit 6f1202d5 |
+  | 7f747e0e | add function for finding element occurrence in array | N | - | Same as commit 13b63732 |
+  | 9703dc3f | #433 bump version for adding find element in array | N | - | Same as commit 8a64765c |
+  | 3cbe2fce | OpenRoberta/robertalab#410 add support for strength of acceleration | N | - | Same as commit fb5e9dc9 |
+  | 8b8ff8f3 | OpenRoberta/#410 add shifting image functionality | N | - | Same as commit 94c792c2 |
+  | 00488be2 | OpenRoberta/#410 add invert operation on image | N | - | Same as commit 450eaaa5 |
+  | dda6e254 | bump version for supporting shift and invert of a function | N | - | Same as commit 4f3645d7 |
+  | e3858315 | OpenRoberta/robertalab#462 add color type to microbit-dal  | N | - | Same as commit 36d57eaa |
+  | bc2d46de | bump version for added MicroBitColor type | N | - | Same as commit 0c88f7e6 |
+  | ae77a277 | bump version for fixing compass | N | - | Same as commit fb977862 |
+  | a5a913a6 | OpenRoberta/robertalab#510 implement != operator for ManagedStrings | N | - | Same as commit 48c40e6b |
+  | e9d250ce | bump version for supporting Managed String comparation | N | - | Same as commit 85484d64 |
+  | e0b0a0d6 | switched starting polarity of pulses for motor, so different values could be used for duty percentage | N | - | Same as commit 8e0946f1 |
+  | 9f25ad5f | overriding slow speeds to kill the going to 100 on other motor bug | N | - | Same as commit 378b591c |
+  | d6bf00a1 | #542 bump version of micrbit-dal | N | - | Same as commit 4f77e2be |
+  | eb68f81d | #542 forgot semicolon | N | - | Same as commit 6313b616 |
+  | 48628b9d | #536 #535 normalised microphone values 0-100 and added read pulse | N | - | Same as commit 3a4ed829 |
+  | 3557e0ba | #536 535 bump microbit version (or6) | N | - | Same as commit 70f6e092 |
+  | dd7359c3 | fixed timepulse OpenRoberta/robertalab#536 runtime->pulsetime | N | - | Same as commit 320219ae |
+  | e74789a5 | bump microbit-dal version | N | - | Same as commit 9ff266bd |
+  | c76c895a | OpenRoberta/robertalab#571 math on list implementation | N | - | Same as commit 40b08c65 |
+  | e2dd07b5 | OpenRoberta/roberatlab#803 add isPrime and isWhole functions | N | - | Same as commit 803bce63 |
+  | 9395adc7 | rebasing with fork | N | - | Merge commit; we already have the upstream commits |
+  | e561adc1 | bump version | N | - | Version update to module.json |
+  | 5c977506 | update to v2.1.1 | N | - | Merge commit; we already have the upstream commits |
+  | 34dadb22 | fix bugs from merging with upstream | N | - | Did not merge manually, so no bug to fix |
+  | 786f2444 | add missing setColour function implementation | Y | CalliopeRGB.cpp | - |
+  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
+
+- microbit
+  | Commit hash | Commit description | Cherry picked (Y/N) | Files updated | Remarks |
+  | ----------- | ------------------ | ------------------- | ------------- | ------- |
+  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
+  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
+  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
+  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
+  | e986dbca | bump the version to 2.1.2 | N | - | Version update to module.json |
+
 
 # Testing
 Now that the upstream repositories' changes have been included in our forks, we need to check whether device specific functions still work!

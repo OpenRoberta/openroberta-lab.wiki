@@ -1,27 +1,28 @@
 This text describes the process of generating DAL for micro:bit and Calliope Mini boards for the Open Roberta Lab.
 
 # Current setup
-There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are used to track upstream changes from the vendor.
+There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are forked and used to track upstream changes from the [calliope-mini project](https://github.com/calliope-mini).
 
-To create and use the DALs for micro:bit and Calliope Mini boards, the following steps are taken:
+To create and use the DALs (device abstraction layer) for micro:bit and Calliope Mini boards, the following steps are necessary (note, that these actions are now processed by a GitHub Action):
 - Update these forks to upstream's latest release.
 - Accommodate any changes made by us.
 - Build and create a release from the updated forks, as outlined below.
-- Copy the sources to `ora-cc-rsc` repository's RobotMbed\libs2017 folder.
+- Copy the resources to `ora-cc-rsc` repository's RobotMbed\libs2017 folder.
 > There are two folders in RobotMbed, libs2016 and libs2017. libs2016 is for compatibility with older devices, whereas libs2017 is for newer devices. We focus our attention to the newer devices, thus libs2017.
-- Create the lib files (.a) for all libraries in the folder using script `compileLibrary.sh`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`. The script is to be run as follows:
+- Create the lib files (.a) for all libraries in RobotMbed\libs2017 folder using script `compileLibrary.sh`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`. The script is to be run as follows:
 ```bash
 ./compileLibrary.sh <compiler> <library_name> <library_location> <compiler_resources>
 ```
 
-## Building and creating releases from the DALs
+## Manually building and creating releases from the DALs, **if** GitHub Action is not being used
 - yotta is needed to build the source code, as [outlined here](https://lancaster-university.github.io/microbit-docs/offline-toolchains/).
-> yotta registry usage is [deprecated](https://support.microbit.org/support/solutions/articles/19000123284-arm-yotta-registry-deprecation), target for our usage is `calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
+> The target embedded device can be found in yotta registry. For calliope-mini, yotta registry usage is [deprecated](https://support.microbit.org/support/solutions/articles/19000123284-arm-yotta-registry-deprecation). We have to use a new target embedded device, found at `calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
 
-> For Bluetooth compatible devices, checkout branch `bluetooth-enabled` before running the following commands.
+> For Bluetooth enabled devices, checkout branch `bluetooth-enabled` before running the following commands.
 
-> For Bluetooth incompatible devices, checkout branch `bluetooth-disabled` before running the following commands.
+> For Bluetooth disabled devices, checkout branch `bluetooth-disabled` before running the following commands.
 
+- Clone the two repositories `microbit-dal` and `microbit` to your local workspace.
 - Execute the following commands from cloned `microbit-dal` directory:
 ```bash
 yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc

@@ -1,19 +1,41 @@
 This text describes the process of generating DAL for micro:bit and Calliope Mini boards for the Open Roberta Lab.
 
-# Current setup
+# Workflow
+For future upstream integrations, here is the complete workflow to be followed:
+> Currently, our GitHub Action to automate release is found in branch `feature/mbed-dal-automation` on `ora-cc-rsc`.
+
+There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are forked and used to track upstream changes from the [calliope-mini project](https://github.com/calliope-mini).
+
+- Look for a new tag that we want to integrate into our repositories. Repeat the following steps for both repositories `microbit-dal` and `microbit`:
+  - Fetch from upstream to your local workspace.
+  - Checkout branch `bluetooth-enabled` from the identified tag from upstream.
+  ```bash
+     git fetch
+     git checkout <tag-name>
+     git checkout -b bluetooth-enabled
+     <cherry-pick all of our commits from cherry-pick-branch>
+  ```
+  - Carry out the above for `bluetooth-disabled`.
+
+- Create and push a new tag to `microbit-dal`. Use the naming convention vX.Y.Z-bluetooth-enabled and vX.Y.Z-bluetooth-disabled, where X, Y and Z are appropriate version numbers.
+- Now go to GitHub and execute GitHub action `release.yml` on `microbit` repository to generate the release.
+  - Release name should typically contain the same version numbering as `microbit-dal` repository to maintain uniformity between the two repositories.
+- Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit` repository.
+- Finally, run `mvn clean install` in `ora-cc-rsc` to fetch and generate libs2017 for RobotMbed. This fetches the release from `microbit` repository.
+
+# Explanation of release creation and generation 
 There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are forked and used to track upstream changes from the [calliope-mini project](https://github.com/calliope-mini).
 
 To create and use the DALs (device abstraction layer) for micro:bit and Calliope Mini boards, the following steps are necessary (note, that these actions are now processed by a GitHub Action):
-- Update these forks to upstream's latest release, as outlined below.
-- Accommodate any changes made by us.
+- Update these forks to upstream's latest release and accommodate any changes made by us, as outlined below.
 - Build and create a release from the updated forks, as outlined below.
 - Copy the resources to `ora-cc-rsc` repository's RobotMbed\libs2017 folder.
 > There are two folders in RobotMbed, libs2016 and libs2017. libs2016 is for compatibility with older devices, whereas libs2017 is for newer devices. We focus our attention to the newer devices, thus libs2017.
-- Create the lib files (.a) for all libraries in RobotMbed\libs2017 folder using script `compileLibrary.sh`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`. The script is to be run as follows:
+- Create the lib files (.a) for all libraries in RobotMbed\libs2017 folder using script `compileLibrary.sh` from `ora-cc-rsc`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`. The script is to be run as follows:
 ```bash
 ./compileLibrary.sh <compiler> <library_name> <library_location> <compiler_resources>
 ```
-# Updating the repositories
+## Updating the repositories
 _The following text describes the procedure to update the two repositories as of Febraury, 2023._
 
 > For Bluetooth enabled devices, checkout branch bluetooth-enabled from microbit-dal before updating.
@@ -259,28 +281,3 @@ This is the workflow created so far:
 - Next, an action is triggered on `microbit` that creates a release after pushing tag with the form v*.
 > Currently, `workflow_dispatch` has been selected for manually testing the workflow.
 - This completes the process for the two repositories. A `mvn clean install` on `ora-cc-rsc` repository fetches the release from `microbit` and generates static libraries for external libraries. 
-
-# Complete workflow
-For future upstream integrations, here is the complete workflow to be followed:
-> Currently, the changes are not yet merged into the main branches for the repositories used. Here is an overview of the current branches being used:
-> - `microbit` and `microbit-dal` => `bluetooth-enabled` and `bluetooth-disabled`
-> - `ora-cc-rsc` => `feature/mbed-dal-automation`
->
-> Be sure to pull/update these branches to test them out!
-
-- Update (rebase) the two repositories `microbit-dal` and `microbit` with new releases from `calliope-mini` upstream. Look for new tags/releases that have not been integrated with our repositories yet. Care should be taken during rebasing `microbit-dal`, so as to not lose our changes!
-  - Working branches for both repositories are `bluetooth-enabled` and `bluetooth-disabled` for Bluetooth and non-Bluetooth devices respectively.
-  - Rebase changes for `microbit-dal` and `microbit` on branches `bluetooth-enabled` and `bluetooth-disabled`.
-- Once rebased, create and push two new tags to `microbit-dal` for non-Bluetooth and Bluetooth devices from the respective branches. Nomeclature to be followed is:
-  - vX.Y.Z-bluetooth-enabled
-  - vX.Y.Z-bluetooth-disabled
-
-  where X, Y and Z are appropriate version numbers.
-- Now create and push a tag of the form v* to `microbit` repository on `master` branch to trigger the GitHub action. This action creates a release that will later be used by `ora-cc-rsc`.
-  - Tag should typically contain the same version numbering as `microbit-dal` repository to maintain uniformity between the two repositories.
-- Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit` repository.
-- Finally, run `mvn clean install` in `ora-cc-rsc` to fetch and generate libs2017 for RobotMbed.
-  - This fetches the release from `microbit` repository and generates static libraries for external libraries as well.
-
-# PartialFlashingService
-- More information [here](https://lancaster-university.github.io/microbit-docs/ble/partial-flashing-service/)

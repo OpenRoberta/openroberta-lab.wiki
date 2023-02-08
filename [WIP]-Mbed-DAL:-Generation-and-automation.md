@@ -4,7 +4,7 @@ This text describes the process of generating DAL for micro:bit and Calliope Min
 There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are forked and used to track upstream changes from the [calliope-mini project](https://github.com/calliope-mini).
 
 To create and use the DALs (device abstraction layer) for micro:bit and Calliope Mini boards, the following steps are necessary (note, that these actions are now processed by a GitHub Action):
-- Update these forks to upstream's latest release.
+- Update these forks to upstream's latest release, as outlined below.
 - Accommodate any changes made by us.
 - Build and create a release from the updated forks, as outlined below.
 - Copy the resources to `ora-cc-rsc` repository's RobotMbed\libs2017 folder.
@@ -13,46 +13,18 @@ To create and use the DALs (device abstraction layer) for micro:bit and Calliope
 ```bash
 ./compileLibrary.sh <compiler> <library_name> <library_location> <compiler_resources>
 ```
-
-## Manually building and creating releases from the DALs, **if** GitHub Action is not being used
-- yotta is needed to build the source code, as [outlined here](https://lancaster-university.github.io/microbit-docs/offline-toolchains/).
-> The target embedded device can be found in yotta registry. For calliope-mini, yotta registry usage is [deprecated](https://support.microbit.org/support/solutions/articles/19000123284-arm-yotta-registry-deprecation). We have to use a new target embedded device, found at `calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
-
-> For Bluetooth enabled devices, checkout branch `bluetooth-enabled` before running the following commands.
-
-> For Bluetooth disabled devices, checkout branch `bluetooth-disabled` before running the following commands.
-
-- Clone the two repositories `microbit-dal` and `microbit` to your local workspace.
-- Execute the following commands from cloned `microbit-dal` directory:
-```bash
-yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
-yotta --config=./config.json build
-```
-- Execute the following commands from cloned `microbit` directory:
-```bash
-yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
-yotta build
-```
-
-- Following is the directory structure after successful running of the two commands:
-
-  ![image](https://user-images.githubusercontent.com/43172112/210037075-d0a2ff99-2c6f-4470-9a77-1b1fd66c3f4e.png)
-- Now copy directories in `yotta_modules` folder to RobotMbed/libs2017 folders.
-- Static libraries (.a files in Ubuntu) can be found in the following directories:
-  
-  ![image](https://user-images.githubusercontent.com/43172112/210037651-6c80b95d-1e8d-46dd-a0e2-f729d94c7bb9.png)
-> The generated static libraries for Bluetooth compatible devices need to be renamed as follows:
-* microbit-dal.a => microbit-dal-b.a
-* mbed-classic.a => mbed-classic-b.a
-
 # Updating the repositories
+_The following text describes the procedure to update the two repositories as of Febraury, 2023._
+
+> For Bluetooth enabled devices, checkout branch bluetooth-enabled from microbit-dal before updating.
+
+> For Bluetooth disabled devices, checkout branch bluetooth-disabled from microbit-dal before updating.
+
 The upstream repositories for `microbit` and `microbit-dal` have had new releases since our repositories were last updated. 
 
 We use releases [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/microbit-dal/releases/tag/v2.2.0-rc6-calliope.rc3) for `microbit-dal` and [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/microbit/releases/tag/v2.2.0-rc6-calliope.rc3) for `microbit`.
-Pull these tags to your local repositories, then rebase our `master` branch on it.
+Pull these tags to your local repositories, then commit our changes from our `master` branch on top of it, as outlined below. 
 
-> It is imperative that changes made by us are added to the updated repositories as well, hence `git rebase` carefully!
-> 
 > Changes made by us are primarily in the following files:
 > - MicroBitCompat.h and MicroBitCompat.cpp
 > - CalliopeRGB.h and CalliopeRGB.cpp
@@ -62,9 +34,9 @@ Pull these tags to your local repositories, then rebase our `master` branch on i
 > - ManagedString.h and ManagedString.cpp
 > - MicroBitImage.h and MicroBitImage.cpp
 
-For reference, [these are the changes](https://github.com/OpenRoberta/microbit-dal/compare/master...calliope-mini:microbit-dal:v2.2.0-rc6-calliope.rc3) from `calliope-mini/microbit-dal#v2.2.0.rc6-calliope.rc3` compared to `OpenRoberta/microbit-dal#v2.1.2`
+After successfully updating the `microbit-dal` repository, create two new tags, one each for bluetooth enabled and bluetooth disabled branches, following the nomenclature vX.Y.Z-bluetooth-enabled.
 
-> For `microbit`, the dependency on `microbit-dal` needs to be updated in `module.json`, so as to obtain the changes in updated `microbit-dal`.
+> In `microbit` repository, there is a dependency on `microbit-dal` that needs to be updated in `module.json`. After updating the `microbit-dal` repository with the our commits, two new tags have to be created and pushed to GitHub, for bluetooth enabled and bluetooth disabled. The new tags are to be repository for bluetooth enabled and bluetooth disabled devices, respectively.
 
 ## Cherry picking
 In order to have a better overview of the changes made from upstream and a _cleaner commit history_, it was decided to start afresh with the latest suitable release from upstream and cherry pick our commits from `master` branches. This holds true for both `microbit` and `microbit-dal`. Following are the steps involved:
@@ -179,6 +151,37 @@ Not all commits from us need to be cherry picked, since some simply update the v
   | d3d6432c | update to version 2.1.1 | N | - | Merge commit; we already have the upstream commits |
   | b1868cd0 | bump the version to 2.1.2 | N | - | Version update to module.json |
 
+## Manually building and creating releases from the DALs, **if** GitHub Action is not being used
+- yotta is needed to build the source code, as [outlined here](https://lancaster-university.github.io/microbit-docs/offline-toolchains/).
+> The target embedded device can be found in yotta registry. For calliope-mini, yotta registry usage is [deprecated](https://support.microbit.org/support/solutions/articles/19000123284-arm-yotta-registry-deprecation). We have to use a new target embedded device, found at `calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
+
+> For Bluetooth enabled devices, checkout branch `bluetooth-enabled` before running the following commands.
+
+> For Bluetooth disabled devices, checkout branch `bluetooth-disabled` before running the following commands.
+
+- Clone the two repositories `microbit-dal` and `microbit` to your local workspace.
+- Execute the following commands from cloned `microbit-dal` directory:
+```bash
+yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
+yotta --config=./config.json build
+```
+- Execute the following commands from cloned `microbit` directory:
+```bash
+yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
+yotta build
+```
+
+- Following is the directory structure after successful running of the two commands:
+
+  ![image](https://user-images.githubusercontent.com/43172112/210037075-d0a2ff99-2c6f-4470-9a77-1b1fd66c3f4e.png)
+- Now copy directories in `yotta_modules` folder to RobotMbed/libs2017 folder, found in `ora-cc-rsc`.
+- The static libraries (.a files in Ubuntu), found in the following directories, need to be copied to RobotMbed/libs2017 folder, found in `ora-cc-rsc`:
+  
+  ![image](https://user-images.githubusercontent.com/43172112/210037651-6c80b95d-1e8d-46dd-a0e2-f729d94c7bb9.png)
+> The generated static libraries for Bluetooth enabled devices need to be renamed as follows:
+* microbit-dal.a => microbit-dal-b.a
+* mbed-classic.a => mbed-classic-b.a
+
 # Testing
 Now that the upstream repositories' changes have been included in our forks, we need to check whether device specific functions still work!
 Following tests have been performed successfully:
@@ -267,17 +270,17 @@ For future upstream integrations, here is the complete workflow to be followed:
 
 - Update (rebase) the two repositories `microbit-dal` and `microbit` with new releases from `calliope-mini` upstream. Look for new tags/releases that have not been integrated with our repositories yet. Care should be taken during rebasing `microbit-dal`, so as to not lose our changes!
   - Working branches for both repositories are `bluetooth-enabled` and `bluetooth-disabled` for Bluetooth and non-Bluetooth devices respectively.
-  - Rebase changes for `microbit-dal` on branches `bluetooth-enabled` and `bluetooth-disabled`.
-- Once rebased, push two new tags to `microbit-dal` for non-Bluetooth and Bluetooth devices. Nomeclature to be followed is:
+  - Rebase changes for `microbit-dal` and `microbit` on branches `bluetooth-enabled` and `bluetooth-disabled`.
+- Once rebased, create and push two new tags to `microbit-dal` for non-Bluetooth and Bluetooth devices from the respective branches. Nomeclature to be followed is:
   - vX.Y.Z-bluetooth-enabled
   - vX.Y.Z-bluetooth-disabled
 
   where X, Y and Z are appropriate version numbers.
-- Now push a tag of the form v* to `microbit` to trigger the GitHub action. This action creates a release that will later be used by `ora-cc-rsc`.
-  - Tag should typically contain the same version numbering as `microbit-dal` to maintain uniformity between the two repositories.
-- Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit`.
-  - This fetches the release from `microbit` and generates static libraries for external libraries as well.
+- Now create and push a tag of the form v* to `microbit` repository on `master` branch to trigger the GitHub action. This action creates a release that will later be used by `ora-cc-rsc`.
+  - Tag should typically contain the same version numbering as `microbit-dal` repository to maintain uniformity between the two repositories.
+- Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit` repository.
 - Finally, run `mvn clean install` in `ora-cc-rsc` to fetch and generate libs2017 for RobotMbed.
+  - This fetches the release from `microbit` repository and generates static libraries for external libraries as well.
 
 # PartialFlashingService
 - More information [here](https://lancaster-university.github.io/microbit-docs/ble/partial-flashing-service/)

@@ -6,7 +6,7 @@ For future upstream integrations, here is the complete workflow to be followed:
 
 There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are forked and used to track upstream changes from the [calliope-mini project](https://github.com/calliope-mini).
 
-- Look for a new tag that we want to integrate into our repositories. Repeat the following steps for both repositories `microbit-dal` and `microbit`:
+- Look for a new tag that we want to integrate into our repositories. Repeat the following steps for repository `microbit-dal` and `microbit`:
   - Fetch from upstream to your local workspace.
   - Checkout branch `bluetooth-enabled` from the identified tag from upstream.
   ```bash
@@ -14,10 +14,13 @@ There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRo
      git checkout <tag-name>
      git checkout -b bluetooth-enabled
      <cherry-pick all of our commits from cherry-pick-branch>
+     <cherry-pick the topmost commit from cherry-pick-bluetooth-enabled branch>
   ```
-  - Carry out the above for `bluetooth-disabled`.
-
-- Create and push a new tag to `microbit-dal`. Use the naming convention vX.Y.Z-bluetooth-enabled and vX.Y.Z-bluetooth-disabled, where X, Y and Z are appropriate version numbers.
+  - Note the marker in the commit history for `cherry-pick-branch` that indicates the commits to be cherry picked.
+  - Carry out the above for `bluetooth-disabled`, using the `cherry-pick-bluetooth-disabled` branch for the last step.
+- Create and push two new tags to `microbit-dal`, using appropriate X, Y and Z values:
+  - on the bluetooth-enabled branch vX.Y.Z-bluetooth-enabled.
+  - on the bluetooth-disabled branch vX.Y.Z-bluetooth-disabled.
 - Now go to GitHub and execute GitHub action `release.yml` on `microbit` repository to generate the release.
   - Release name should typically contain the same version numbering as `microbit-dal` repository to maintain uniformity between the two repositories.
 - Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit` repository.

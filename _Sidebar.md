@@ -16,7 +16,7 @@
 * [[Creating the OR leJOS image]]
 * [[Official server deployment]]
 * [[Arduino Create Agent]]
-* [[ [WIP] Mbed DAL: Generation and automation]]
+* [[Mbed DAL: Generation and automation]]
 
 **Development**
 * Workflows

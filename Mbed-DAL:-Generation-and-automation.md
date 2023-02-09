@@ -12,12 +12,19 @@ There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRo
   ```bash
      git fetch
      git checkout <tag-name>
+     git branch -D bluetooth-enabled
      git checkout -b bluetooth-enabled
      <cherry-pick all of our commits from cherry-pick-branch>
      <cherry-pick the topmost commit from cherry-pick-bluetooth-enabled branch>
   ```
   > Note the marker in the commit history for `cherry-pick-branch` that indicates the commits to be cherry picked.
-  - Carry out the above for `bluetooth-disabled`, using the `cherry-pick-bluetooth-disabled` branch for the last step.
+  - Carry out the following for `bluetooth-disabled`:
+  ```bash
+     git branch -D bluetooth-disabled
+     git checkout -b bluetooth-disabled
+     <cherry-pick all of our commits from cherry-pick-branch>
+     <cherry-pick the topmost commit from cherry-pick-bluetooth-disabled branch>
+  ```
 - Create and push two new tags to `microbit-dal`, using appropriate X, Y and Z values:
   - on the bluetooth-enabled branch vX.Y.Z-bluetooth-enabled.
   - on the bluetooth-disabled branch vX.Y.Z-bluetooth-disabled.
@@ -27,6 +34,7 @@ There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRo
   ```bash
      git fetch
      git checkout <tag-name>
+     git branch -D develop
      git checkout -b develop
      <cherry-pick all of our commits from cherry-pick-branch>
   ```
@@ -36,7 +44,7 @@ There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRo
 - Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit` repository.
 - Finally, run `mvn clean install` in `ora-cc-rsc` to fetch and generate libs2017 for RobotMbed. This fetches the release from `microbit` repository.
 
-# Explanation of release creation and generation 
+# How we did it manually in the past
 There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are forked and used to track upstream changes from the [calliope-mini project](https://github.com/calliope-mini).
 
 To create and use the DALs (device abstraction layer) for micro:bit and Calliope Mini boards, the following steps are necessary (note, that these actions are now processed by a GitHub Action):
@@ -280,17 +288,3 @@ The generated .hex files are smaller in size compared to the ones generated with
 | sensors_config_pin_pull      | 394       | 392 |
 | sensor_ultrasonic_and_colourtcs3472      | 409       | 407 |
 | text_colour_images_functions      | 413       | 411 |
-
-# Automation ideas
-Following is an idea to automate the process for DAL generation:
-- Fetch the current (stable) release for the two upstream repositories.
-- Build and create the static libraries from the DALs.
-- Copy the sources to `ora-cc-rsc` repository's RobotMbed\libs201* folder.
-- Create the lib files (.a) for all libraries in the folder.
-
-This is the workflow created so far:
-- `microbit-dal` needs two tags to be released for non-Bluetooth and Bluetooth devices respectively.
-> Currently, the two releases are [v2.2.1.2-bluetooth-enabled](https://github.com/RaghuvirShirodkar/microbit-dal/releases/tag/v2.2.1.2-bluetooth-enabled) and [v2.2.1.2-bluetooth-disabled](https://github.com/RaghuvirShirodkar/microbit-dal/releases/tag/v2.2.1.2-bluetooth-disabled)
-- Next, an action is triggered on `microbit` that creates a release after pushing tag with the form v*.
-> Currently, `workflow_dispatch` has been selected for manually testing the workflow.
-- This completes the process for the two repositories. A `mvn clean install` on `ora-cc-rsc` repository fetches the release from `microbit` and generates static libraries for external libraries. 

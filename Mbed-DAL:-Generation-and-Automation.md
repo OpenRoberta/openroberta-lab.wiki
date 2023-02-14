@@ -3,7 +3,7 @@ This text describes the process of generating the Device Abstraction Layer (DAL)
 # Workflow
 This is the complete workflow for integrating new upstream releases.
 
-> Currently, changes for `ora-cc-rsc` are found in branch `feature/mbed-dal-automation`. Until [this pull request](https://github.com/OpenRoberta/ora-cc-rsc/pull/11) is merged with `master`, please checkout this branch and continue the steps mentioned in `ora-cc-rsc`.
+> Currently, changes for `ora-cc-rsc` are found in branch `feature/mbed-dal-automation`. Until [this pull request](https://github.com/OpenRoberta/ora-cc-rsc/pull/11) is merged with `master`, please checkout this branch and continue the steps mentioned for `ora-cc-rsc`.
 
 There are two GitHub repositories,
 - https://github.com/OpenRoberta/microbit-dal

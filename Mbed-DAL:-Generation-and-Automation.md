@@ -1,16 +1,25 @@
-This text describes the process of generating DAL for micro:bit and Calliope Mini boards for the Open Roberta Lab.
+This text describes the process of generating the Device Abstraction Layer (DAL) for Calliope Mini boards for the Open Roberta Lab.
 
 # Workflow
-For future upstream integrations, here is the complete workflow to be followed:
+This is the complete workflow for integrating new upstream releases.
+
 > Currently, our GitHub Action to automate release is found in branch `feature/mbed-dal-automation` on `ora-cc-rsc`.
 
-There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are forked and used to track upstream changes from the [calliope-mini project](https://github.com/calliope-mini).
+There are two GitHub repositories,
+- https://github.com/OpenRoberta/microbit-dal
+  - forked from https://github.com/calliope-mini/microbit-dal
+  - create a local clone `git clone https://github.com/OpenRoberta/microbit-dal`
+  - add the original as upstream: `git remote add upstream https://github.com/calliope-mini/microbit-dal`
+- https://github.com/OpenRoberta/microbit
+  - forked from https://github.com/calliope-mini/microbit
+  - create a local clone `git clone https://github.com/OpenRoberta/microbit`
+  - add the original as upstream: `git remote add upstream https://github.com/calliope-mini/microbit`
 
-- Look for a new tag that we want to integrate into our repositories. Carry out the following steps for repository `microbit-dal`:
-  - Fetch from upstream to your local workspace.
-  - Checkout branch `bluetooth-enabled` from the identified tag from upstream.
+This has to be done once. Now we start to work with repository `microbit-dal`.
+- fetch from upstream to your local workspace: `git fetch upstream`
+- select the tag `<tag-name>` we want to integrate into our repositories.
+- carry out the following steps to create the branch `bluetooth-enabled`:
   ```bash
-     git fetch
      git checkout <tag-name>
      git branch -D bluetooth-enabled
      git checkout -b bluetooth-enabled
@@ -18,77 +27,57 @@ There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRo
      <cherry-pick the topmost commit from cherry-pick-bluetooth-enabled branch>
   ```
   > Note the marker in the commit history for `cherry-pick-branch` that indicates the commits to be cherry picked.
-  - Carry out the following for `bluetooth-disabled`:
+  > As of Feb 2023: `git cherry-pick 964cc99 5fcda9f a261ea6 56faa04 1240746 e74d99c 3719c64 835e4cc`
+- carry out the following steps to create the branch `bluetooth-disabled`:
   ```bash
+     git checkout <tag-name>
      git branch -D bluetooth-disabled
      git checkout -b bluetooth-disabled
      <cherry-pick all of our commits from cherry-pick-branch>
      <cherry-pick the topmost commit from cherry-pick-bluetooth-disabled branch>
   ```
-- Create and push two new tags to `microbit-dal`, using appropriate X, Y and Z values:
+- create and push two new tags to `microbit-dal`, using appropriate X, Y and Z values:
   - on the bluetooth-enabled branch vX.Y.Z-bluetooth-enabled.
   - on the bluetooth-disabled branch vX.Y.Z-bluetooth-disabled.
-- Carry out the following steps for `microbit` repository:
-  - Fetch from upstream to your local workspace.
-  - Checkout branch `develop` from the identified tag from upstream.
+
+Now we start to work with repository `microbit`.
+- fetch from upstream to your local workspace: `git fetch upstream`
+- select the _same _tag `<tag-name>` as for `microbit-dal`.
+- carry out the following steps
   ```bash
-     git fetch
      git checkout <tag-name>
      git branch -D develop
      git checkout -b develop
      <cherry-pick all of our commits from cherry-pick-branch>
   ```
   > Note the marker in the commit history for `cherry-pick-branch` that indicates the commits to be cherry picked.
-- Now go to GitHub and execute GitHub action `release.yml` on `microbit` repository to generate the release.
-  - Release name should typically contain the same version numbering as `microbit-dal` repository to maintain uniformity between the two repositories.
-- Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit` repository.
-- Finally, run `mvn clean install` in `ora-cc-rsc` to fetch and generate libs2017 for RobotMbed. This fetches the release from `microbit` repository.
 
-# How we did it manually in the past
-There are two repositories, [OpenRoberta/microbit-dal](https://github.com/OpenRoberta/microbit-dal) and [OpenRoberta/microbit](https://github.com/OpenRoberta/microbit), that are forked and used to track upstream changes from the [calliope-mini project](https://github.com/calliope-mini).
+Go to GitHub and execute the GitHub action `release.yml` on the `microbit` repository to generate the release.
+The release name should typically contain the same version numbering as the `microbit-dal` repository to maintain uniformity between the
+two repositories.
 
-To create and use the DALs (device abstraction layer) for micro:bit and Calliope Mini boards, the following steps are necessary (note, that these actions are now processed by a GitHub Action):
-- Update these forks to upstream's latest release and accommodate any changes made by us, as outlined below.
-- Build and create a release from the updated forks, as outlined below.
-- Copy the resources to `ora-cc-rsc` repository's RobotMbed\libs2017 folder.
-> There are two folders in RobotMbed, libs2016 and libs2017. libs2016 is for compatibility with older devices, whereas libs2017 is for newer devices. We focus our attention to the newer devices, thus libs2017.
-- Create the lib files (.a) for all libraries in RobotMbed\libs2017 folder using script `compileLibrary.sh` from `ora-cc-rsc`. Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`. The script is to be run as follows:
-```bash
-./compileLibrary.sh <compiler> <library_name> <library_location> <compiler_resources>
-```
-## Updating the repositories
-_The following text describes the procedure to update the two repositories as of Febraury, 2023._
+Next, [update pom.xml in `ora-cc-rsc`](https://github.com/OpenRoberta/ora-cc-rsc/blob/8d932d616548712a9bb38cb10beb014fd444ee17/pom.xml#L32) to reflect the correct release name in `microbit` repository. Finally, run `mvn clean install` in `ora-cc-rsc` to fetch and generate the directory `libs2017 `for RobotMbed. This fetches the release from `microbit` repository and contains all resources the integrate the resources from the Calliope tag into
+the OpenRoberta lab.
 
-> For Bluetooth enabled devices, checkout branch bluetooth-enabled from microbit-dal before updating.
+# Notes
 
-> For Bluetooth disabled devices, checkout branch bluetooth-disabled from microbit-dal before updating.
-
-The upstream repositories for `microbit` and `microbit-dal` have had new releases since our repositories were last updated. 
-
-We use releases [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/microbit-dal/releases/tag/v2.2.0-rc6-calliope.rc3) for `microbit-dal` and [v2.2.0-rc6-calliope.rc3](https://github.com/calliope-mini/microbit/releases/tag/v2.2.0-rc6-calliope.rc3) for `microbit`.
-Pull these tags to your local repositories, then commit our changes from our `master` branch on top of it, as outlined below. 
-
-> Changes made by us are primarily in the following files:
-> - MicroBitCompat.h and MicroBitCompat.cpp
-> - CalliopeRGB.h and CalliopeRGB.cpp
-> - MicroBitAccelerometer.h and MicroBitAccelerometer.cpp
-> - MicroBitCompass.h and MicroBitCompass.cpp
-> - MicroBitDisplay.h and MicroBitDisplay.cpp
-> - ManagedString.h and ManagedString.cpp
-> - MicroBitImage.h and MicroBitImage.cpp
-
-After successfully updating the `microbit-dal` repository, create two new tags, one each for bluetooth enabled and bluetooth disabled branches, following the nomenclature vX.Y.Z-bluetooth-enabled.
-
-> In `microbit` repository, there is a dependency on `microbit-dal` that needs to be updated in `module.json`. After updating the `microbit-dal` repository with the our commits, two new tags have to be created and pushed to GitHub, for bluetooth enabled and bluetooth disabled. The new tags are to be repository for bluetooth enabled and bluetooth disabled devices, respectively.
-
-## Cherry picking
-In order to have a better overview of the changes made from upstream and a _cleaner commit history_, it was decided to start afresh with the latest suitable release from upstream and cherry pick our commits from `master` branches. This holds true for both `microbit` and `microbit-dal`. Following are the steps involved:
-- Start off with a new `--orphan` branch without any commits.
-- Checkout the relevant release from upstream.
-- Cherry pick commits from our `master` branch.
-
-### Cherry picked commits
-Not all commits from us need to be cherry picked, since some simply update the version numbers in `module.json`. These commits can be safely avoided. Here is an overview of all commits, along with reasoning as to why they were/were not cherry picked:
+- there are two folders in RobotMbed, libs2016 and libs2017. libs2016 is for compatibility with older devices, whereas libs2017 is for newer devices.
+   We update libs2017 only.
+- the lib files (.a) for libraries in the RobotMbed\libs2017 folder are created by the script `compileLibrary.sh` from `ora-cc-rsc`.
+  Currently, we're using the following additional libraries: `FourDigitDisplay`, `Grove_LED_BAR` and `Sht31`.
+- the script is to be run as follows: `./compileLibrary.sh <compiler> <library_name> <library_location> <compiler_resources>`
+- in Feb 2023 we have used the tag `v2.2.0-rc6-calliope.rc3-iss0.3`.
+- changes (found in the cherry-pick branch) made by us are primarily in the following files:
+  - MicroBitCompat.h and MicroBitCompat.cpp
+  - CalliopeRGB.h and CalliopeRGB.cpp
+  - MicroBitAccelerometer.h and MicroBitAccelerometer.cpp
+  - MicroBitCompass.h and MicroBitCompass.cpp
+  - MicroBitDisplay.h and MicroBitDisplay.cpp
+  - ManagedString.h and ManagedString.cpp
+  - MicroBitImage.h and MicroBitImage.cpp
+- in the `microbit` repository, there is a dependency on `microbit-dal` that needs to be updated in `module.json`. This is done in our GitHub action.
+- in the past, we have created a sequence of commits to change the two repositories. Not all old commits are put into the new `cherry-pick` branch.
+Below is a list of our old commits, along with reasoning why they were (not) cherry picked:
 - microbit-dal
   | Commit hash | Commit description | Cherry picked (Y/N) | Files updated | Remarks |
   | ----------- | ------------------ | ------------------- | ------------- | ------- |
@@ -194,80 +183,79 @@ Not all commits from us need to be cherry picked, since some simply update the v
   | d3d6432c | update to version 2.1.1 | N | - | Merge commit; we already have the upstream commits |
   | b1868cd0 | bump the version to 2.1.2 | N | - | Version update to module.json |
 
-## Manually building and creating releases from the DALs, **if** GitHub Action is not being used
 - yotta is needed to build the source code, as [outlined here](https://lancaster-university.github.io/microbit-docs/offline-toolchains/).
-> The target embedded device can be found in yotta registry. For calliope-mini, yotta registry usage is [deprecated](https://support.microbit.org/support/solutions/articles/19000123284-arm-yotta-registry-deprecation). We have to use a new target embedded device, found at `calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
-
-> For Bluetooth enabled devices, checkout branch `bluetooth-enabled` before running the following commands.
-
-> For Bluetooth disabled devices, checkout branch `bluetooth-disabled` before running the following commands.
-
-- Clone the two repositories `microbit-dal` and `microbit` to your local workspace.
-- Execute the following commands from cloned `microbit-dal` directory:
+  - `microbit-dal`:
 ```bash
 yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
 yotta --config=./config.json build
 ```
-- Execute the following commands from cloned `microbit` directory:
+  - `microbit`:
 ```bash
 yotta target calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc
 yotta build
 ```
-
-- Following is the directory structure after successful running of the two commands:
+- the target embedded device can be found in yotta registry. For calliope-mini, yotta registry usage is deprecated 
+  (see `https://support.microbit.org/support/solutions/articles/19000123284-arm-yotta-registry-deprecation`).
+  We have to use a new target embedded device, found at `calliope-mini-classic-gcc@https://github.com/calliope-mini/target-calliope-mini-classic-gcc`
+- Execute the following commands from cloned `microbit-dal` directory:
+- the directory structure after successful running of the two commands is:
 
   ![image](https://user-images.githubusercontent.com/43172112/210037075-d0a2ff99-2c6f-4470-9a77-1b1fd66c3f4e.png)
-- Now copy directories in `yotta_modules` folder to RobotMbed/libs2017 folder, found in `ora-cc-rsc`.
+- the resources built by yotta are found in the `yotta_modules` folder, to be copied to the `RobotMbed/libs2017` folder, found in `ora-cc-rsc`.
 - The static libraries (.a files in Ubuntu), found in the following directories, need to be copied to RobotMbed/libs2017 folder, found in `ora-cc-rsc`:
   
   ![image](https://user-images.githubusercontent.com/43172112/210037651-6c80b95d-1e8d-46dd-a0e2-f729d94c7bb9.png)
-> The generated static libraries for Bluetooth enabled devices need to be renamed as follows:
-* microbit-dal.a => microbit-dal-b.a
-* mbed-classic.a => mbed-classic-b.a
+- The generated static libraries for Bluetooth enabled devices need to be renamed as follows:
+  - microbit-dal.a => microbit-dal-b.a
+  - mbed-classic.a => mbed-classic-b.a
 
 # Testing
-Now that the upstream repositories' changes have been included in our forks, we need to check whether device specific functions still work!
+
+Now we need to check whether device specific functions still work in the new release.
+
+## Testing Radio
 Following tests have been performed successfully:
 - Radio transmission [found here](https://github.com/OpenRoberta/openroberta-lab/blob/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope/radio_tx.xml).
 - Radio reception [found here](https://github.com/OpenRoberta/openroberta-lab/blob/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope/radio_tx.xml).
 
-> To test the two radio programs, upload the programs to two Calliope Minis, one for transmission and one for reception. The program is as follows:
-> - Both programs start with showing string "Hallo!".
-> - Next, the display shows a _beating heart_, wherein images of a heart are shown. This is repeated 3 times to simulate a heartbeat.
-> - After clearing the display, the LED shows red, orange, yellow, green and blue with an interval of 500 ms. These colours are defined in a variable called colours.
-> - Next, the LED is switched off.
-> - The display now shows a music symbol (beam note), and three notes (c', g and b') are played. The first two are quarter notes, and the last one is a half note.
-> - The display is again cleared. 
-> - Next, the displays show an arrow, indicating the user needs to press a button. The program waits until this button has been pressed.
->  - For `radio_tx`, this arrow points to the left, meaning button A needs to be pressed to continue. Upon pressing, a message "Hallo Roberta!" is transmitted.
->  - For `radio_rx`, this arrow points to the right, meaning button B needs to be pressed to continue. Upon pressing, a string message should be received.
-> - After transmitting and receiving, the display shows a check mark. This indicates the programs are over.
->
-> The programs run successfully, when the receiving Calliope Mini receives the string "Hallo Roberta!", thereby indicating that both transmission and reception work.
+To test the two radio programs, upload the programs to two Calliope Minis, one for transmission and one for reception. The program is as follows:
+- Both programs start with showing string "Hallo!".
+- Next, the display shows a _beating heart_, wherein images of a heart are shown. This is repeated 3 times to simulate a heartbeat.
+- After clearing the display, the LED shows red, orange, yellow, green and blue with an interval of 500 ms. These colours are defined in a variable called colours.
+- Next, the LED is switched off.
+- The display now shows a music symbol (beam note), and three notes (c', g and b') are played. The first two are quarter notes, and the last one is a half note.
+- The display is again cleared. 
+- Next, the displays show an arrow, indicating the user needs to press a button. The program waits until this button has been pressed.
+  - For `radio_tx`, this arrow points to the left, meaning button A needs to be pressed to continue. Upon pressing, a message "Hallo Roberta!" is 
+    transmitted.
+  - For `radio_rx`, this arrow points to the right, meaning button B needs to be pressed to continue. Upon pressing, a string message should be received.
+- After transmitting and receiving, the display shows a check mark. This indicates the programs are over.
 
-- Program transfer via Calliope Mini App (Bluetooth connectivity).
-> To test program transfer, run a local instance of the server, then update Open Roberta Lab's default webpage (lab.open-roberta.org) address in your iOS device's settings to that of the local server's IP.
->  - On iOS devices, the following settings need to be updated:
->
->    ![image](https://user-images.githubusercontent.com/43172112/212259121-367a1338-3f26-4e33-921a-df4d2f0bb928.png)
->    - Under section `OPEN ROBERTA LAB`, replace the url as follows:
->      https://lab.open-roberta.org#loadSystem&&calliope2017 => http://<IP-address-of-local-server>:<port|default-1999>#loadSystem&&calliope2017
->
->  - On Android devices, the following settings need to be updated:
->
->    <img src="https://user-images.githubusercontent.com/43172112/212263377-90be9cd5-6a73-4d34-bac5-434517377250.jpg" width="480" height="640">
->
->    - Click on the custom link icon (top right, wrench icon), replace the url with the following:
->      http://<IP-address-of-local-server>:<port|default-1999>#loadSystem&&calliope2017
->
->    Calliope Mini Android app does not seem to allow IP addresses as urls in custom links:
->
->    <img src="https://user-images.githubusercontent.com/43172112/212263884-a11a6452-9848-4c88-930f-5e86acfd8bf0.jpg" width="480" height="640">
+The programs run successfully, when the receiving Calliope Mini receives the string "Hallo Roberta!", thereby indicating that both transmission and reception work.
 
-- Display, lights and sound blocks in the lab.
-- Cross compiler tests [found here](https://github.com/OpenRoberta/openroberta-lab/tree/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope).
+## Testing Bluetooth connectivity
+To test the program transfer, run a local instance of the server, then update Open Roberta Lab's default webpage (lab.open-roberta.org) address in your device's settings to that of the local server's IP.
+- on iOS devices, the following settings need to be updated:
 
-The generated .hex files are smaller in size compared to the ones generated with the old static libraries for all except `math_lists` cross compiler test:
+   ![image](https://user-images.githubusercontent.com/43172112/212259121-367a1338-3f26-4e33-921a-df4d2f0bb928.png)
+   Under section `OPEN ROBERTA LAB`, replace the url as follows:
+    https://lab.open-roberta.org#loadSystem&&calliope2017 => http://<IP-address-of-local-server>:<port|default-1999>#loadSystem&&calliope2017
+
+- On Android devices, the following settings need to be updated:
+
+   <img src="https://user-images.githubusercontent.com/43172112/212263377-90be9cd5-6a73-4d34-bac5-434517377250.jpg" width="480" height="640">
+
+   Click on the custom link icon (top right, wrench icon), replace the url with the following:
+   http://<IP-address-of-local-server>:<port|default-1999>#loadSystem&&calliope2017
+
+   Calliope Mini Android app does not seem to allow IP addresses as urls in custom links:
+
+   <img src="https://user-images.githubusercontent.com/43172112/212263884-a11a6452-9848-4c88-930f-5e86acfd8bf0.jpg" width="480" height="640">
+
+- write and upload a test program.
+
+- Cross compiler tests [found here](https://github.com/OpenRoberta/openroberta-lab/tree/feature/calliope-rx-tx-tests/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific/calliope) should run. Note, that the generated .hex files are
+smaller in size compared to the ones generated with the old static libraries for all except `math_lists` cross compiler test:
 | Filename      | File size (with old static libs, in kB) | File size (with new static libs, in kB) |
 | ----------- | ----------- | ----------- |
 | action_sound      | 395       | 393 |

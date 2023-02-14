@@ -32,8 +32,8 @@ This has to be done once. Now we start to work with repository `microbit-dal`.
      git checkout <tag-name>
      git branch -D bluetooth-disabled
      git checkout -b bluetooth-disabled
-     <cherry-pick all of our commits from cherry-pick-branch>
-     <cherry-pick the topmost commit from cherry-pick-bluetooth-disabled branch>
+     <cherry-pick all of our commits from cherry-pick-branch, as of Feb 2023 see above>
+     <cherry-pick the topmost commit from cherry-pick-bluetooth-disabled branch, as of Feb 2023: 2b06970>
   ```
 - create and push two new tags to `microbit-dal`, using appropriate X, Y and Z values:
   - on the bluetooth-enabled branch vX.Y.Z-bluetooth-enabled.
@@ -47,9 +47,11 @@ Now we start to work with repository `microbit`.
      git checkout <tag-name>
      git branch -D develop
      git checkout -b develop
-     <cherry-pick all of our commits from cherry-pick-branch>
+     <cherry-pick all of our commits from cherry-pick-branch, as of Feb 2023: 2485e9a 55f6185>
+     git push origin
   ```
   > Note the marker in the commit history for `cherry-pick-branch` that indicates the commits to be cherry picked.
+  > It may be possible to set-upstream and to force. _**Be very careful!**_
 
 Go to GitHub and execute the GitHub action `release.yml` on the `microbit` repository to generate the release.
 The release name should typically contain the same version numbering as the `microbit-dal` repository to maintain uniformity between the

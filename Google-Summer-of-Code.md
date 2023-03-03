@@ -1,4 +1,4 @@
-We have been accepted to GSOC 2019, 2020 and 2021. We hope, to be accepted in 2022.
+We have been accepted to GSOC 2019, 2020 and 2021. We do not participate in 2022 and 2023. We hope to be back in 2024, because we like GSOC.
 
 ## Application instructions
 

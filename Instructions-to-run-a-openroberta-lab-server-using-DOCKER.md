@@ -1,13 +1,16 @@
-**tl;dr** to run the openroberta lab on a local win, linux or raspberry, install docker, select (unused) directoriers for the data base and for temporary files (if you want to use crosscompiler for real robots), then run one command of the example section below.
+**tl;dr** to run the openroberta lab on a local win or linux system, install docker, select (unused) directoriers for the data base and for temporary
+files (for crosscompilation for real robots), then run one command of the example section below.
 
-# Introduction
+## Introduction
 
-A lot of people around the world, teachers and students, have no good internet connection or other reasons not to use our online lab at
-https://lab.open-roberta.org. This text explains how to run a local server. The network, the server is part of,
-may be the network of a school (connected to the internet or not) or a computer with an dedicated router creating a network of its own.
+A lot of teachers, companies and people have reasons not to use our online lab at https://lab.open-roberta.org. Even if we prefer if you use the
+official lab, this text describes how to run a local installtion of the lab :-).
 
-To have a real lightweight setup and operating, we are using `docker`. You can run the lab on windows10, linux system (Ubuntu, Debian, ...)
-and RaspberryPI. In any case you need a command line tool (cmd, sh, bash). To use this setup, you have to install docker on the computer, on which the lab should run. 
+Almost all server, laptops, workstations are powerful enough to run the lab with some hundred users. You can run the lab on windows10 and linux systems
+(Ubuntu, Debian, ...). A RaspberryPI is possible, but due to the slow SD card, it doesn't perform as good as the systems mentioned before.
+The network, the server is part of, may be connected to the internet or not. Note, that during setup connection internet acces is mandatory.
+
+To have a real lightweight setup and operating, we are using `docker`.  In any case you need a command line tool (cmd, sh, bash). To use this setup, you have to install docker on the computer, on which the lab should run. 
 
 **This document describes the preferred way to run a local lab for windows10 and linux laptops. It's simple and works great.** We have not much experience with RaspberryPI. It works, but I'm not sure, how the performance of the data base system (HyperSQL) is, when the container operates on a SD card. I expect, that for classroom usage everything is fine. In any case, use a fast, large SD card.
   

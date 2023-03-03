@@ -18,4 +18,3 @@ Also, new project ideas are very welcome!
 
 * [[Describing the REST-Endpoint structure and usage through the frontend]]
 * [[Describing and visualizing the database usage model]]
-* [[Running a private OpenRoberta server on your laptop or your RaspberryPi]]

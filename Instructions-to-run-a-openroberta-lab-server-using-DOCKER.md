@@ -68,7 +68,7 @@ For the initial setup you need access to the internet.
   * some arduinos: -d robot.whitelist=sim,ev3lejosv1,uno,unowifirev2,nano,mega,nano33ble -d robot.default=ev3lejosv1
 * if the lab is stopped, you may backup the data base by simply copying, zipping or tarring the data base directory.
 
-## example commands
+## Example commands
 
 On my windows 10 I start the lab from `cmd` with a data base located at `D:\data\db` and the directory for temporary files located at `D:\tmp\openrobertaTmp`:
 ```sh
@@ -80,7 +80,7 @@ On my ubuntu I start the lab from `bash` with a data base located at `/data/db` 
 docker run -d --name my-local-lab -p 80:1999 -v /data/db:/opt/db -v /tmp/openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone-x64:4.1.2
 ```
 
-# Miscelleneous
+## Miscelleneous
 
 * The following primitive *init script* works for linux (and RaspberryPI). First it stops and removes all containers, then it starts the standalone lab. Obviously this script *only* works nicely if no other container are running on that machine:
 ```sh
@@ -115,4 +115,4 @@ esac
   It is more demanding from a technical point of view, but described in our git repo in file `Docker/_README.md` in detail.
   Please contact me (address below) and I support your setup.
 
-**do not hesitate to ask us or send corrections and proposals (mail to reinhard.budde at iais.fraunhofer.de**
+**do not hesitate to ask us or send corrections and proposals to reinhard.budde at iais.fraunhofer.de**

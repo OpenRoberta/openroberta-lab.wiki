@@ -25,8 +25,8 @@ For the initial setup you need access to the internet.
   space (for a typical laptop, this will take a very, very long time, but it can happen). If you use no real robots, then you will not use
   crosscompiler and the directory is *not* used. But it must be declared.
 * you have to select the version of the lab server. If you look at `https://hub.docker.com/r/openroberta/standalone/tags`, you get a list of
-  the versions ("tags") we have stored at dockerhub. Use the appropriate architecture: `x64` (almost always :-) or `arm32v7` (for RaspberryPi).
-  It is likely that you select the highest version number for your local server. From time to time you may look for newer versions and switch.
+  the versions ("tags") we have stored at dockerhub. It is likely that you select the highest version number for your local server.
+  From time to time you may look for newer versions and switch.
 * When the local lab is started for the first time, this takes some time, because the lab image is pulled from dockerhub.
   You need internet connection for the pull (not for the later runs of the lab).
 * start the lab using a command from the example section below. The container gets the name you select, in the example `my-local-lab`.
@@ -72,16 +72,17 @@ For the initial setup you need access to the internet.
 
 On my windows 10 I start the lab from `cmd` with a data base located at `D:\data\db` and the directory for temporary files located at `D:\tmp\openrobertaTmp`:
 ```sh
-docker run -d --name my-local-lab -p 80:1999 -v D:\data\db:/opt/db -v D:\tmp\openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone-x64:4.1.3
+docker run -d --name my-local-lab -p 80:1999 -v D:\data\db:/opt/db -v D:\tmp\openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone:5.0.11
 ```
 
 On my ubuntu I start the lab from `bash` with a data base located at `/data/db` and the directory for temporary files located at `/tmp/openrobertaTmp`:
 ```sh
-docker run -d --name my-local-lab -p 80:1999 -v /data/db:/opt/db -v /tmp/openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone-x64:4.1.2
+docker run -d --name my-local-lab -p 80:1999 -v /data/db:/opt/db -v /tmp/openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone:5.0.11
 ```
 
 ## Miscelleneous
 
+* We generate docker images for two architecture: `x64` (almost always :-) or `arm32v7` (for RaspberryPi).
 * The following primitive *init script* works for linux (and RaspberryPI). First it stops and removes all containers, then it starts the standalone lab. Obviously this script *only* works nicely if no other container are running on that machine:
 ```sh
 #!/bin/sh

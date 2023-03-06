@@ -45,7 +45,7 @@ For the initial setup you need access to the internet.
 
 ## Remarks
 
-* logging of the lab server goes to the console. Using `docker log my-local-lab` or the docker desktop, you see the log.
+* logging of the lab server goes to the console. Use `docker log my-local-lab` to see the log.
 * when you specify the data base directory or the directory for temporary files, use always a full path (as in the examples)
 * you may want to start the lab when the computer is switched on (_init_). There are descriptions on the net how to do that for all operating systems.
   See below for an example for linux.

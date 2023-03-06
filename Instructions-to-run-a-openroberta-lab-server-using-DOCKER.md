@@ -32,7 +32,7 @@ For the initial setup you need access to the internet.
 * start the lab using a command from the example section below. The container gets the name you select, in the example `my-local-lab`.
   The internal containr port 1999 is mapped to the external port 80 (you can change it, 80 is a sensible value :-).
 * Check for success, e.g. by `docker ps` or with docker desktop. The container should be running.
-* Assuming, that your computer name is `cavy`, point your browser to `cavy:80`, select the simlutor plugin, write a small program and
+* Assuming, that your computer name is `cavy`, point your browser to `http://cavy:80`, select the simlutor plugin, write a small program and
   run the simulator to check your installation.
 * Later you may stop the container: `docker stop my-local-lab` and remove it: `docker rm my-local-lab`. The data base is _not_ lost.
   For stopping you may use docker desktop.
@@ -108,11 +108,12 @@ case "$1" in
 esac
 ```
 
+* it is likely, that you want to access the lab using https. In this case you have to run for example `apache2` or `nginx`. This is quite easy. You
+  find examples of setups in directory `Docker/openroberta/conf` of out GitHub repo.
 * if you need more robust operation of the server, e.g.
-  * data base backup when the lab is running.
+  * data base access and/or backup when the lab is running (This requires a container running a data base server).
   * automatic restart if the server is frozen. This is unlikely to happen, but if the server is unattended, it makes sense.
-  * a web server as apache or nginx in front of the lab server
-  ... then you should use the docker setup of our production server, which has this and much more.
+  ... then you should use the docker setup of our production server, which has this and more.
   It is more demanding from a technical point of view, but described in our git repo in file `Docker/_README.md` in detail.
   Please contact me (address below) and I support your setup.
 

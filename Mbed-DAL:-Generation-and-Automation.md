@@ -24,7 +24,7 @@ This has to be done once. Now we start to work with repository `microbit-dal`.
      git branch -D bluetooth-enabled
      git checkout -b bluetooth-enabled
      <cherry-pick all of our commits from cherry-pick-branch, as of Feb 2023: 964cc99 5fcda9f a261ea6 56faa04 1240746 e74d99c 3719c64 835e4cc
-     <cherry-pick the topmost commit from cherry-pick-bluetooth-enabled, as of Feb 2023: 2ba2a4a>
+     <cherry-pick the topmost commit from cherry-pick-bluetooth-enabled, as of Feb 2023: d702ae64bd>
   ```
   > Note the marker in the commit history for `cherry-pick-branch` that indicates the commits to be cherry picked.
 - carry out the following steps to create the branch `bluetooth-disabled`:

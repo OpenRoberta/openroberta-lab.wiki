@@ -33,7 +33,7 @@ This has to be done once. Now we start to work with repository `microbit-dal`.
      git branch -D bluetooth-disabled
      git checkout -b bluetooth-disabled
      <cherry-pick all of our commits from cherry-pick-branch, as of Feb 2023 see above>
-     <cherry-pick the topmost commit from cherry-pick-bluetooth-disabled branch, as of Feb 2023: 2b06970>
+     <cherry-pick the topmost commit from cherry-pick-bluetooth-disabled branch, as of Feb 2023: 57047414ab>
   ```
 - create and push two new tags to `microbit-dal`, using appropriate X, Y and Z values:
   - on the bluetooth-enabled branch vX.Y.Z-bluetooth-enabled.

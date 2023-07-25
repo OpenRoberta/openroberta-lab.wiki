@@ -25,8 +25,8 @@ Add your robot system to the testSpec.yml this is self-explanatory when referrin
 8. The differences between the expected and generated files can be checked using an IntelliJ plugin called "[Validation-File Comparison](https://plugins.jetbrains.com/plugin/12931-validation-file-comparison)".
 
    Install it and go to the plugin settings to add the following: <br>
-_Output-File Directory Path_: `target/unitTests/_expected`  <br>
-_Validation-File Directory Path_: `src/test/resources/crossCompilerTests/_expected`	<br> 
+   _Output-File Directory Path_: `target/unitTests/_expected`  <br>
+   _Validation-File Directory Path_: `src/test/resources/crossCompilerTests/_expected`	<br> 
 
 9. To quickly check the integration tests added, run the file [ReuseIntegrationAsUnitTest.java](https://github.com/OpenRoberta/openroberta-lab/blob/a06f7b3ef0cac84b653ad4c3207af6cb3794535a/OpenRobertaServer/src/test/java/de/fhg/iais/roberta/javaServer/integrationTest/ReuseIntegrationAsUnitTest.java). 
 

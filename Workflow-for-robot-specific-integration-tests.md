@@ -6,14 +6,14 @@ This wiki page describes a general step-by-step approach on how to add new robot
 2. Go to the directory [OpenRobertaServer/src/test/resources/crossCompilerTests/common/template](https://github.com/OpenRoberta/openroberta-lab/tree/a06f7b3ef0cac84b653ad4c3207af6cb3794535a/OpenRobertaServer/src/test/resources/crossCompilerTests/common/template).
 
 3. Add new Template: <br>
-   The usual approach for this is to copy an existing template with the same start block as your robot system. The name of the template should have the same as the name of the ".properties" file of your robot system.
+   The usual approach for this is to copy an existing template with the same start block as your robot system. The name of the template should have the same name as the ".properties" file of your robot system.
 
 4. Add to [testSpec.yml](https://github.com/OpenRoberta/openroberta-lab/blob/a06f7b3ef0cac84b653ad4c3207af6cb3794535a/OpenRobertaServer/src/test/resources/crossCompilerTests/testSpec.yml):<br>
 Add your robot system to the testSpec.yml this is self-explanatory when referring to other robot systems. 
 
 5. Go to [/robotSpecific](https://github.com/OpenRoberta/openroberta-lab/tree/a06f7b3ef0cac84b653ad4c3207af6cb3794535a/OpenRobertaServer/src/test/resources/crossCompilerTests/robotSpecific) and add a new directory for your robot, again give it the same name as your ".properties" file.
 
-6. This is where you will create your test programs. To make a new test program, simply create it in the Open Roberta Lab and export it and add it to this directory.
+6. This is where you will create your test programs. To make a new test program, simply create it in the Open Roberta Lab, export it and add it to this directory.
 
     Note: When creating tests, create multiple test files covering each aspect of your robot system, every block except for some general blocks like math and logic blocks needs to appear in at least one test for the integration tests to pass. One test could be sound blocks, while another XML tests driving blocks. All tests should also be testable on the real robot, so don't just add every block but try to make the functionality as observable as possible when executing on the real robot.
 

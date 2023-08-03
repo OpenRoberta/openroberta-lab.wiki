@@ -1,5 +1,7 @@
 **preconditions:** Experience with TypeScript, Java, REST, usability
 
+This project is more complex as it seems to be.
+
 **context:** OpenRoberta is a learning platform. It uses a graphical programming language (based on blockly) and has code generators/loader
          for many robots and embedded systems used in education. Browse through https:lab.open-roberta.org . Use the simulator and
             write some simple programs

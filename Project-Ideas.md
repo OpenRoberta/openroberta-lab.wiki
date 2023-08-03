@@ -6,7 +6,7 @@ Also, new project ideas are very welcome!
 
 * [[Tangibles]] -> already taken
 * [[Python server protocol library]]
-* [[Interactive source code view]]
+* [[Relate NEPO blocks to target code]]
 * [[Tutorials: CRUD + Share]]
 * [[Develop a generic Interpreter for the simulator's Byte Code]]
 * [[Open Roberta Connector in Go]]

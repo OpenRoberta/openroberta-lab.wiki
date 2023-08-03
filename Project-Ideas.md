@@ -4,7 +4,7 @@ Also, new project ideas are very welcome!
 
 ## Programming Projects
 
-* [[Tangibles]] -> already taken
+* [[Tangibles]]
 * [[Python server protocol library]]
 * [[Relate NEPO blocks to target code]]
 * [[Create a tutorial editor for user]]

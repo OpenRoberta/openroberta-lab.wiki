@@ -86,7 +86,7 @@ You access the OpenRoberta lab in both cases with the URL `http://<name-of-the-m
 
 ## Miscelleneous
 
-The following primitive *init script* works for linux (and RaspberryPI). First it stops and removes all containers, then it starts the standalone lab. Obviously this script *only* works as expected if no other container are running on that machine:
+The following primitive *init script* works for linux. It starts the lab when the machine powers up. For safety reasons first it stops and removes all containers, then it starts the standalone lab. Obviously this script *only* works as expected if no other container are running on that machine:
 ```sh
 #!/bin/sh
 ### BEGIN INIT INFO
@@ -102,7 +102,7 @@ docker stop $(docker ps -a -q)
 docker rm $(docker ps -q -f status=exited)
 case "$1" in
     start|restart) echo 'openroberta standalone lab start'
-                   docker run -d -p 80:1999 -v /opt/ora-db:/opt/db openroberta/standalone-arm32v7:4.1.2 -d robot.whitelist=sim,microbit
+                   docker run -d --name my-local-lab -p 8080:1999 -v /data/db:/opt/db -v /tmp/openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone:5.2.2
                    ;;
     stop)          echo 'openroberta standalone lab stop'
                    ;;

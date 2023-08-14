@@ -1,4 +1,6 @@
-**tl;dr** to run the openroberta lab on a local win or linux system, install docker, select (unused) directoriers for the data base and for temporary
+## tl;dr
+
+to run the openroberta lab on a local win or linux system, install docker, select (unused) directoriers for the data base and for temporary
 files (for crosscompilation for real robots), then run one command of the example section below.
 
 ## Introduction

@@ -74,18 +74,19 @@ For the initial setup you need access to the internet.
 
 On my windows 10 I start the lab from `cmd` with a data base located at `D:\data\db` and the directory for temporary files located at `D:\tmp\openrobertaTmp`:
 ```sh
-docker run -d --name my-local-lab -p 8080:1999 -v D:\data\db:/opt/db -v D:\tmp\openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone:5.0.11
+docker run -d --name my-local-lab -p 8080:1999 -v D:\data\db:/opt/db -v D:\tmp\openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone:5.2.2
 ```
 
 On my ubuntu I start the lab from `bash` with a data base located at `/data/db` and the directory for temporary files located at `/tmp/openrobertaTmp`:
 ```sh
-docker run -d --name my-local-lab -p 8080:1999 -v /data/db:/opt/db -v /tmp/openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone:5.0.11
+docker run -d --name my-local-lab -p 8080:1999 -v /data/db:/opt/db -v /tmp/openrobertaTmp:/tmp/openrobertaTmp openroberta/standalone:5.2.2
 ```
+
+You access the OpenRoberta lab in both cases with the URL `http://<name-of-the-machine-running-the-lab>:8080`
 
 ## Miscelleneous
 
-* We generate docker images for two architecture: `x64` (almost always :-) or `arm32v7` (for RaspberryPi).
-* The following primitive *init script* works for linux (and RaspberryPI). First it stops and removes all containers, then it starts the standalone lab. Obviously this script *only* works nicely if no other container are running on that machine:
+The following primitive *init script* works for linux (and RaspberryPI). First it stops and removes all containers, then it starts the standalone lab. Obviously this script *only* works as expected if no other container are running on that machine:
 ```sh
 #!/bin/sh
 ### BEGIN INIT INFO
@@ -110,8 +111,8 @@ case "$1" in
 esac
 ```
 
-* it is likely, that you want to access the lab using https. In this case you have to run for example `apache2` or `nginx`. This is quite easy. You
-  find examples of setups in directory `Docker/openroberta/conf` of out GitHub repo.
+* it is likely, that you want to access the lab using https. In this case you will use `apache2` or `nginx` as webserver. This is quite easy. You
+  have to install the certificates needed, of course..
 * if you need more robust operation of the server, e.g.
   * data base access and/or backup when the lab is running (This requires a container running a data base server).
   * automatic restart if the server is frozen. This is unlikely to happen, but if the server is unattended, it makes sense.

@@ -10,7 +10,7 @@ official lab, this text describes how to run a local installation of the lab :-)
 
 Almost all server, laptops, workstations are powerful enough to run the lab with some hundred users. You can run the lab on windows10 and linux systems
 (Ubuntu, Debian, ...). A RaspberryPI is possible, but due to the slow SD card, it doesn't perform as good as the systems mentioned before.
-The network, the server is part of, may be connected to the internet or not. Note, that during setup connection internet acces is mandatory.
+The network, the server is part of, may be connected to the internet or not. Note, that during the _initial setup _ described below internet access is mandatory.
 
 To have a real lightweight setup and operating, we are using `docker`.
   

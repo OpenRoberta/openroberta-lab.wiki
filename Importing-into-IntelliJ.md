@@ -7,6 +7,11 @@ If you have already cloned our repository, there is no need to instruct IntelliJ
 
 # IntelliJ setup #
 
+### Befor you start ###
+If you are using Ubuntu 22 or higher, you need to disable the JCEF in the IDE by adding the following line to the VM options file.
+* Go to `Help | Edit Custom VM Options`.
+* Add the line `-Dide.browser.jcef.enabled=false` and save.
+
 ## Set JDK version ##
 * Go to **File | Project structure…** and make sure that SDK is set to *11*. Acknowledge with **OK.**
 This is very important even if a later JDK version is available on your system. In case *11* is not a selectable option, install JDK version 11 on your machine first.

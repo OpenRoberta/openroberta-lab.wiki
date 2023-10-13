@@ -39,8 +39,8 @@ Go to **Run | Edit Configurations….**
 ## Integration tests ##
 This action runs a series of tests to ensure that all cross compilers are working correctly. If you have not yet installed all cross compilers, an error message will be displayed after some time.
 * In the window *Run/Debug Configurations* press the button **+** in the upper left corner, choose **Maven**.
-* Change the *Name* to `maven clean install -PrunIT`.
-* In the *Command line* field enter `Integration tests`.
+* Change the *Name* to `Integration tests`.
+* In the *Command line* field enter `mvn clean install -PrunIT`.
 * Click **Apply.**
 
 ## npm run build ##
@@ -53,7 +53,7 @@ This action runs a series of tests to ensure that all cross compilers are workin
 ## npm run watch ##
 This action does the same thing as *npm run build*. While *npm run build* runs the process exactly once and then stops, *npm run watch* remains active and continuously checks the source files for changes. Once changes are detected, the file is processed immediately. This saves you from having to run *npm run build* every time you make a change.
 * In the window *Run/Debug Configurations* press the button **+** in the upper left corner, choose **npm**.
-* Change the *Name* to `npm run build`.
+* Change the *Name* to `npm run watch`.
 * Make sure the *Command* is set to `run`.
 * Choose `watch` in the *Scripts* field.
 * Click **Apply.**

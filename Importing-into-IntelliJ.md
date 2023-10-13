@@ -40,7 +40,7 @@ Go to **Run | Edit Configurations….**
 This action runs a series of tests to ensure that all cross compilers are working correctly. If you have not yet installed all cross compilers, an error message will be displayed after some time.
 * In the window *Run/Debug Configurations* press the button **+** in the upper left corner, choose **Maven**.
 * Change the *Name* to `Integration tests`.
-* In the *Command line* field enter `mvn clean install -PrunIT`.
+* In the *Command line* field enter `clean install -PrunIT`.
 * Click **Apply.**
 
 ## npm run build ##

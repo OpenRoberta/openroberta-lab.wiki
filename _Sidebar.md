@@ -30,11 +30,12 @@
   * [[Adding a New Arduino Library]]
   * [[Adding a new plugin]] - under construction
 * Architecture
-  * [[Workflows, Worker and Visitors]]
   * [[System Overview]]
+  * [[Workflows, Worker and Visitors]]
   * [[Database Model]]
   * [[Robot-Server Protocol]]
   * [[Plugin Structure for Robots]]
+  * [[Workflow for robot specific integration tests]]
   * [[Transformers]]
   * [[NAO client]]
   * [[Colors and Colours in OpenRoberta]]

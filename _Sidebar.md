@@ -28,7 +28,7 @@
   * [[System Overview]]
   * [[Workflows, Worker and Visitors]]
   * [[Database Model]]
-  * [[Robot-Server Protocol]]
+  * [[The Robot-Server Protocol]]
   * [[Plugin Structure for Robots]]
   * [[Workflow for robot specific integration tests]]
   * [[Transformers]]

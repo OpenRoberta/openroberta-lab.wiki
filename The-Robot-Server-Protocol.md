@@ -27,18 +27,18 @@ The protocol itself is intended to be generic for many robots. If you have sugge
 To not require any "push"- technology from the robot side, the protocol is based on long polling
 [rfc6202](https://tools.ietf.org/html/rfc6202)).
 
-First the robot has to identify itself. This is done once. We call this the identify command. 
-The robot sends one request after the other to the server (we call this a push command). The server returns the response ...
-* after a period of time (say 5 seconds) with a notification, that nothing has occured.
-  In this case the robot should issue the same push command again immediately. The robot knows, that
+First the robot has to identify itself. This is done once. We call this the _identify_ command. After identification the
+robot sends one request after the other to the server (we call this a _push_ command). The server returns a response:
+* after a period of time (say 5 seconds) with a ''repeat'' notification, that nothing has happened at server side.
+  In this case the robot should issue the same push command again. The robot knows, that
   the server is alive (at least for the last seconds).
-* if a specific event occured server-side, e.g. a hex-file to be transferred is made available by the user.
+* if a hex-file to be transferred to the robot is made available by the user, the server returns a ''download'' notification.
+  This instructs the robot, to download the hex-file and execute it.
 
-This keeps the whole system responsive, without demanding too many resources on server side. Based on the response data,
-that the server returns, the robot knows what to do next.
+This keeps the whole system responsive, without demanding too many resources on server side.
 
 The request from the robot can be either http or https using the POST method. To make information easy to process, the data is encoded
-in an JSONObject. A hex-file is embedded in the JSONObject as binary content.
+as an JSONObject. A hex-file is transferred as octet-stream.
 
 ## The _identify_ command as issued by the robot
 
@@ -57,7 +57,7 @@ The payload of the server respone is a JSONObject described in a section of its 
 The identify command must be the first command issued by the robot. The robot must generate a token. The token consists of 8 numbers 0-9
 and characters a-z. This token must be presented
 to the user by the robot. When the identify-command hits the server, the server will put the token into a wait list. Later
-the user supplies this token in the form activated when the menu entry ''verbinden''/''connect'' is clicked. As a result, the 
+the user may write this token into the form activated when the menu entry ''verbinden''/''connect'' is clicked. As a result, the 
 client and the robot are  "linked together" on server side by using the token as a unique identifier.
 
 If the user doesn't supply the token for a given period (about 5 minutes), the token expires.
@@ -81,9 +81,9 @@ The payload of the server respone is a JSONObject described in a section of its 
 
 When the push commands hits the server, the server knows, whether the user has generated a program to be uploaded to the robot or not.
 
-* if nothing is to do, the server returns after a small amout of time (say 5 seconds) a response with a payload of a JSNObject.
-  It will be `{"response":"ok","cmd":"repeat"}`. Now the next push command from the robot is expected.
-* if a program is to transfer, the server returns a response with a payload of a JSNObject.
+* if nothing is to do, the server returns a response with a JSNObject.
+  It will be `{"response":"ok","cmd":"repeat"}`. Now the next push command from the robot is expected after some time (say 5 seconds).
+* if a program is to execute, the server returns a response with a JSNObject.
   It will be `{"response":"ok","cmd":"download"}`. Now a download command from the robot is expected.
 
 ## The _download_ command as issued by the robot
@@ -99,9 +99,9 @@ When the push commands hits the server, the server knows, whether the user has g
 ```
 Some optional fields are described in a section of its own. Usually they are not used by the robot.
 
-The payload of the server respone is a `application/octet-stream` and consists of the bytes of the hex-file,
-the file name is set in the header field "Filename".
-The robot will execute the hex-file ad if the programm terminates in the future, the robot issues the next push command.
+The payload of the server respone is a `application/octet-stream` and consists of the bytes of the hex-file.
+The file name is set in the header field "Filename".
+The robot will execute the hex-file. If the programm terminates sometimes in the future, the robot issues the next push command.
 
 ## The payload of a server response to the _identify_ and _push_ commands issued by the robot
 
@@ -118,7 +118,7 @@ The payload is a JSONObject consisting of the fields
 * <<cmd>> is either "repeat", "abort" or "download" with the obvious meaning. The commands "update" and "configuration" are not
   described here.
 
-## The (seldom used) optional fields of the JSONObject commands, that are issued by the robot
+## The (seldom used) optional fields of the JSONObject, that can be supplied by the robot
 
 The optional fields (with an example value) are:
 ```json
@@ -140,11 +140,11 @@ program was successful (''0'') or not (value not equal ''0''). Values are:
   * 2: program execution error (NAO python)
   * ...
   * 143: program was killed from the ui
-This field is not mandatory for the registration but can be added later after a nepo program was executed the first time. How to react on different exit codes must be programmed in the javascript client (e. g. popup for the user with a message).
+This field is not mandatory for the registration but can be added later after a nepo program was executed. How to react on different exit codes must be programmed in the javascript client (e. g. popup for the user with a message).
 
 ## Notes
 
-While running a user program on the robot, there is no communication (push requests) between the robot and the server. This is ok, because the server considers the robot as "running the program" for a long time, until another push request arrives.
+While running a hex-file on the robot, there is no communication (push requests) between the robot and the server. This is ok, because the server considers the robot as "running the program" for a long time, until another push request arrives.
 
 The push requests tell the server, that the robot is alive and connected to Open Roberta Lab. If a push request was answered by the server,
 but the no push command arrives for some time interval (about 10 sec), the robot is considered as offline/disconnected by the server.
@@ -156,10 +156,6 @@ reconnected by a new identify command and a new token.
 As development continues, most likely there are library and system updates for the robot. Because reinstalling the firmware (on a micro SD-card for example) is time consuming and not trivial, Open Roberta Lab is able to provide the necessary files as a download for the robot system. The version number of the robot is compared to the version number from the server everytime a new robot is connected to Open Roberta Lab by a token and before running a program. If the firmware needs to be updated, the server answers the push request with an "update" command. This issues the robot to download files from the/rest/update/<filename> endpoint. At this point, the robot is not considered connected to Open Roberta Lab. To download the files, a request with method GET is used. The filename is available in the header field "Filename" of the response.
 
 Usually, to take benefit of the new files, the robot system has to reboot or it has to restart some parts of the system (for example the menu on the EV3). After that, the robot is able to register with Open Roberta Lab again.
-
-## Additional information
-Because of firewall restrictions of routers and operating system, it is important that the connection is initiated from the "correct" side. For example, the server will not be able to access a robot device which is behind a router (unless you manually open some ports). Therefor it is important to let the robot initiate the connection. If there are helper programs for USB on Windows, similar thinks have to be kept in mind. In case of helper programs for USB, it is a good idea to have some robot test requests, to check, if a program is currently running or not. This kind of functionality can be used specifically for individual robot systems.
-Our Lego EV3 firmware (based on leJOS as well as ev3dev) both are using a network emulation for the USB connection. This enables the use of Http connections via USB to keep it "high level" and simple.
 
 ## Sensor logging (not in use anymore)
 

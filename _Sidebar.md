@@ -4,16 +4,11 @@
 
 **Installation Tutorials**
 * [[Instructions to run a openroberta lab server using DOCKER]]
-* [[[Open Roberta Lab Server - Staging Environment](https://github.com/OpenRoberta/openroberta-lab/wiki/Instructions-to-run-the-Open-Roberta-Lab-Server-natively-on-ubuntu-%E2%80%90-not-recommended)]]
-* [[Open Roberta Lab Cross Compiler Resources - Developement Evironment|https://github.com/OpenRoberta/openroberta-lab/tree/develop]]
-* [[Open Roberta Lab Cross Compiler Resources - Staging Evironment]]
-* [[Open Roberta Lab Cross Compiler - all Environments]]
-* [[Windows/Linux|Installation]]
+* [[Instructions to run the Open Roberta Lab Server natively on ubuntu ‐ not recommended]]
 * [[Raspberry Pi 2/3/4 and the Open Roberta Lab]]
 * [[EV3 and leJOS]]
 * [[EV3 and ev3dev]]
 * [[Creating the OR leJOS image]]
-* [[Official server deployment]]
 * [[Arduino Create Agent]]
 * [[Mbed DAL: Generation and automation]]
 

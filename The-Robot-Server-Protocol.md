@@ -40,6 +40,8 @@ This keeps the whole system responsive, without demanding too many resources on 
 The request from the robot can be either http or https using the POST method. To make information easy to process, the data is encoded
 as an JSONObject. A hex-file is transferred as octet-stream.
 
+![p-1](https://github.com/OpenRoberta/openroberta-lab/assets/15834363/cb7c3fe3-dcee-4abf-8df1-80d80ac05e66)
+
 ## The _identify_ command as issued by the robot
 
 * REST endpoint is /rest/pushcmd, method is POST

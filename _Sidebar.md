@@ -51,7 +51,6 @@
 * Notes on robots
   * [[SenseBox]]
   * [[SenseBox - implementation]]
-  * [[Robowunderkind]]
 
 **Contribution**
 * [[Translations]]

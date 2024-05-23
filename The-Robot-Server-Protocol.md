@@ -40,20 +40,21 @@ This keeps the whole system responsive, without demanding too many resources on 
 The request from the robot can be either http or https using the POST method. To make information easy to process, the data is encoded
 as an JSONObject. A hex-file is transferred as octet-stream.
 
-![p-1](https://github.com/OpenRoberta/openroberta-lab/assets/15834363/cb7c3fe3-dcee-4abf-8df1-80d80ac05e66)
+![robot-server-protocol](https://github.com/OpenRoberta/openroberta-lab/assets/15834363/0087bb5d-eaa1-4ef5-9a5e-eb99087c925c)
 
 ## The _register_ command as issued by the robot
 
 * REST endpoint is /rest/pushcmd, method is POST
 
-* the payload is a JSONObject consisting of the required fields (with an example value):
+* the payload is a JSONObject consisting of the required fields (with example values):
 ```json
 {
   "cmd":"register",
-  "token":"AMKAQM23"
+  "token":"AMKAQM23",
+  "firmwarename":"fwn"
 }
 ```
-Some optional fields are described in a section of its own. Usually they are not used by the robot.
+Some optional fields are described in a section of its own.
 The payload of the server respone is a JSONObject described in a section of its own.
 
 The register command must be the first command issued by the robot. The robot must generate a token. The token consists of 8 numbers 0-9
@@ -71,11 +72,12 @@ In this case the robot should issue an endless sequence of push commands.
 
 * REST endpoint is /rest/pushcmd, method is POST
 
-* the payload is a JSONObject consisting of the required field (with an example value):
+* the payload is a JSONObject consisting of the required field (with example values):
 ```json
 {
   "cmd":"push",
-  "token":"AMKAQM23"
+  "token":"AMKAQM23",
+  "firmwarename":"fwn"
 }
 ```
 Some optional fields are described in a section of its own. Usually they are not used by the robot.
@@ -111,16 +113,14 @@ The payload is a JSONObject consisting of the fields
 
 ```json
 {
-  "response":"<<response>>",
   "cmd":"<<command>>"
 }
 ```
 
-* <<response>> is either "ok" or "error"
 * <<cmd>> is either "repeat", "abort" or "download" with the obvious meaning. The commands "update" and "configuration" are not
-  described here.
+  described here. There may be more (optional) fields, which can be ignored.
 
-## The (seldom used) optional fields of the JSONObject, that can be supplied by the robot
+## The (seldom used) optional fields of the JSONObject, that can be supplied _by the robot_
 
 The optional fields (with an example value) are:
 ```json
@@ -152,6 +152,23 @@ The push requests tell the server, that the robot is alive and connected to Open
 but the no push command arrives for some time interval (about 10 sec), the robot is considered as offline/disconnected by the server.
 In case of heavy lagspikes in the network, it can occur, that the robot loses the connection to Open Roberta Lab and must be
 reconnected by a new register command and a new token.
+
+This REST-based protocol can easily tested either with a gui-client or with command line tools like `curl`. If you run a local instance of the lab, at port `1999` for example, you can register with `(1)`. This command terminates successful, if you enter the token
+into the connect form. Afterwards `(2)` can be sent repeatedly to keep the communication alive.
+
+```bash
+URL=http://localhost:1999/rest/pushcmd
+
+curl --header "Content-Type: application/json" \
+  --request POST \
+  --data '{"cmd":"register","token":"MINSCHA1","firmwarename":"txt4"}' \
+  $URL # register command (1)
+
+curl --header "Content-Type: application/json" \
+  --request POST \
+  --data '{"cmd":"push","token":"MINSCHA1","firmwarename":"txt4"}' \
+  $URL  # push command (2)
+```
 
 ## Updating firmware (not in use anymore, could be reactivated if needed)
 

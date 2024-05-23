@@ -27,7 +27,7 @@ The protocol itself is intended to be generic for many robots. If you have sugge
 To not require any "push"- technology from the robot side, the protocol is based on long polling
 [rfc6202](https://tools.ietf.org/html/rfc6202)).
 
-First the robot has to identify itself. This is done once. We call this the _identify_ command. After identification the
+First the robot has to register itself. This is done once. We call this the _register_ command. After identification the
 robot sends one request after the other to the server (we call this a _push_ command). The server returns a response:
 * after a period of time (say 5 seconds) with a ''repeat'' notification, that nothing has happened at server side.
   In this case the robot should issue the same push command again. The robot knows, that
@@ -42,7 +42,7 @@ as an JSONObject. A hex-file is transferred as octet-stream.
 
 ![p-1](https://github.com/OpenRoberta/openroberta-lab/assets/15834363/cb7c3fe3-dcee-4abf-8df1-80d80ac05e66)
 
-## The _identify_ command as issued by the robot
+## The _register_ command as issued by the robot
 
 * REST endpoint is /rest/pushcmd, method is POST
 
@@ -56,9 +56,9 @@ as an JSONObject. A hex-file is transferred as octet-stream.
 Some optional fields are described in a section of its own. Usually they are not used by the robot.
 The payload of the server respone is a JSONObject described in a section of its own.
 
-The identify command must be the first command issued by the robot. The robot must generate a token. The token consists of 8 numbers 0-9
+The register command must be the first command issued by the robot. The robot must generate a token. The token consists of 8 numbers 0-9
 and characters a-z. This token must be presented
-to the user by the robot. When the identify-command hits the server, the server will put the token into a wait list. Later
+to the user by the robot. When the register-command hits the server, the server will put the token into a wait list. Later
 the user may write this token into the form activated when the menu entry ''verbinden''/''connect'' is clicked. As a result, the 
 client and the robot are  "linked together" on server side by using the token as a unique identifier.
 
@@ -105,7 +105,7 @@ The payload of the server respone is a `application/octet-stream` and consists o
 The file name is set in the header field "Filename".
 The robot will execute the hex-file. If the programm terminates sometimes in the future, the robot issues the next push command.
 
-## The payload of a server response to the _identify_ and _push_ commands issued by the robot
+## The payload of a server response to the _register_ and _push_ commands issued by the robot
 
 The payload is a JSONObject consisting of the fields
 
@@ -151,26 +151,10 @@ While running a hex-file on the robot, there is no communication (push requests)
 The push requests tell the server, that the robot is alive and connected to Open Roberta Lab. If a push request was answered by the server,
 but the no push command arrives for some time interval (about 10 sec), the robot is considered as offline/disconnected by the server.
 In case of heavy lagspikes in the network, it can occur, that the robot loses the connection to Open Roberta Lab and must be
-reconnected by a new identify command and a new token.
+reconnected by a new register command and a new token.
 
-## Updating firmware (not in use anymore, could be activated again if needed)
+## Updating firmware (not in use anymore, could be reactivated if needed)
 
 As development continues, most likely there are library and system updates for the robot. Because reinstalling the firmware (on a micro SD-card for example) is time consuming and not trivial, Open Roberta Lab is able to provide the necessary files as a download for the robot system. The version number of the robot is compared to the version number from the server everytime a new robot is connected to Open Roberta Lab by a token and before running a program. If the firmware needs to be updated, the server answers the push request with an "update" command. This issues the robot to download files from the/rest/update/<filename> endpoint. At this point, the robot is not considered connected to Open Roberta Lab. To download the files, a request with method GET is used. The filename is available in the header field "Filename" of the response.
 
 Usually, to take benefit of the new files, the robot system has to reboot or it has to restart some parts of the system (for example the menu on the EV3). After that, the robot is able to register with Open Roberta Lab again.
-
-## Sensor logging (not in use anymore)
-
-This has been de-activated because it can create a huge load on the server. It should not be re-activated. It should be revised if used in
-the future. It is ev3-centric.
-
-A robot can send sensor data either to a websocket or as a fallback to a special rest address. The sensor messages look like this:
-```json
-{
-  "token":"AMKAQM23",
-  "1-<sensor-name>":"<value>",
-  "2-<sensor-name>":"<value>",
-  "A-<motor-name>":"<value>"
-}
-```
-The fields starting with numbers are sensors, the fields starting with letters are motor positions for motors that can report them.

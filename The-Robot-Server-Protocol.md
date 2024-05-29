@@ -36,10 +36,10 @@ robot sends one request after the other to the server (a _push_ command). The se
 
 This keeps the whole system responsive, without demanding too many resources on server side.
 
-The request from the robot can be either http or https using the POST method. The data payload is encoded
-as an JSONObject. A hex-file is transferred as octet-stream.
+The request from the robot should be https and must use the POST method. The data payload is a JSONObject.
+A hex-file is transferred as octet-stream.
 
-![robot-server-protocol](https://github.com/OpenRoberta/openroberta-lab/assets/15834363/0087bb5d-eaa1-4ef5-9a5e-eb99087c925c)
+![p-1](https://github.com/OpenRoberta/openroberta-lab/assets/15834363/de861c4b-300e-4a60-be93-9de2ea6ce714)
 
 ## The _register_ command is issued by the robot
 
@@ -49,25 +49,24 @@ as an JSONObject. A hex-file is transferred as octet-stream.
 ```json
 {
   "cmd":"register",
-  "token":"AMKAQM23",
+  "token":"LINA1234",
   "pluginname":"txt4"
 }
 ```
-Some optional fields are described in a later section. The server respone is a JSONObject.
+Some optional fields are described later. The server respone is a JSONObject.
 
 The register command must be the first command issued by the robot. The robot must generate a token. The token consists of 8 numbers 0-9
-and characters a-z. This token must be presented
-to the user by the robot. When the register-command hits the server, the server will put the token into a wait list. Later
+and _upper_ characters A-Z. The token must be shown on a display by the robot. When the register-command hits the server, the server will put the token into a wait list. Later
 the user may type this token into a form activated by the menu entry ''verbinden''/''connect''. As a result, the 
 client and the robot are  "linked together" on server side by the token as a unique identifier. The token must be presented in _all_
 REST-calls.
 
-If the user doesn't supply the token for a given period (about 20 minutes), the token expires.
+If the user doesn't supply the token for a given period (about 10 minutes), the token expires.
 
 When client and robot get paired, the server returns the payload `{"response":"ok","cmd":"repeat"}`.
 In this case the robot should issue an endless sequence of push commands.
 
-## The _push_ command as issued by the robot
+## The _push_ command is issued by the robot
 
 * REST endpoint is /rest/pushcmd, method is POST
 
@@ -75,11 +74,11 @@ In this case the robot should issue an endless sequence of push commands.
 ```json
 {
   "cmd":"push",
-  "token":"AMKAQM23",
+  "token":"LINA1234",
   "pluginname":"txt4"
 }
 ```
-Some optional fields are described in a later section. The payload of the server respone is a JSONObject.
+Some optional fields are described later. The payload of the server respone is a JSONObject.
 
 When the push commands hits the server, the server has two options:
 
@@ -88,7 +87,7 @@ When the push commands hits the server, the server has two options:
 * if a program is to execute, the server returns the JSNObject
   `{"response":"ok","cmd":"download"}`. Now a download command from the robot is expected.
 
-## The _download_ command as issued by the robot
+## The _download_ command is issued by the robot
 
 * REST endpoint is /rest/download, method is POST
 
@@ -96,11 +95,11 @@ When the push commands hits the server, the server has two options:
 ```json
 {
   "cmd":"download",
-  "token":"AMKAQM23"
+  "token":"LINA1234"
 }
 ```
 
-The payload of the server respone is a `application/octet-stream` and consists of the program as expected by the robot.
+The payload of the server response is a `application/octet-stream` and consists of the program as expected by the robot.
 A file name is set in the HTTP-header field "Filename".
 The robot will execute the progran. If the programm terminates sometimes in the future, the robot issues the next push command.
 
@@ -110,7 +109,7 @@ The optional fields (with an example value) are:
 ```json
 {
   "robotname":"myTxt4",
-  "robot":"ev3",
+  "robot":"Txt4 Controller",
   "nepoexitvalue":"0",
   "battery":"8.4",
 
@@ -122,7 +121,7 @@ The optional fields (with an example value) are:
 
 "robotname", "robot" and "battery" can be viewed in the "info"-popup of the browser window.
 The ''nepoexitvalue'' communicates whether the execution of a previously transferred
-program was successful (''0'') or not (value not equal ''0'').
+program was successful (''0'') or not (value not equal ''0''). Other fields are currently unused.
 
 ## Notes
 
@@ -137,7 +136,7 @@ This REST-based protocol can easily tested either with a gui-client or with comm
 into the connect form. Afterwards `(2)` can be sent repeatedly to keep the communication alive.
 
 ```bash
-URL=http://localhost:1999/rest/pushcmd
+URL=https://dev3.open-roberta.org
 
 curl --header "Content-Type: application/json" \
   --request POST \
@@ -148,6 +147,72 @@ curl --header "Content-Type: application/json" \
   --request POST \
   --data '{"cmd":"push","token":"MINSCHA1","pluginname":"txt4"}' \
   $URL  # push command (2)
+```
+
+The following python3 program demonstrates how the protocol can be used by the robot. The downloaded program is written to the console.
+
+```python
+# Remarks please to reinhard.budde AT iais.fraunhofer.de
+
+# Run a python3 interpreter on a laptop. The device needs access to the internet (to access the url below).
+# Point your browser to the url, select the txt4 controller plugin, in the robot menu type the token.
+# Then write a program and press the run button (black triangle on the botton of the tab).
+# The generated program is written to stdout.
+
+# This demonstrates that it works.
+# What has to be done:
+# - iais: instead of sending the program, a zip file has to be sent with multiple files (as discussed in the meeting at 24.5.)
+# - FT:   test it on the controller. Write code to unzip, compile and run the program. Decide whether the Python code
+#         should stay in a stand-alone program or integrated into the firmware. Both should work.
+# for tests some 'print' commands are put into the code.
+
+import requests
+import time
+
+url = 'https://dev3.open-roberta.org'
+rest_endpoint_push = url + '/rest/pushcmd'
+rest_endpoint_download = url + '/rest/download'
+
+while (True):
+
+# 'identify' is the very first request. First a token is generated and shown to the user. The user has to type it in the browser session
+# of the lab to create a connection between the browser session and the controller. The request blocks until the connection is established
+# or a timeout occurs. In this case a new token has to be generated. This is simulated by the 'token_suffix'
+
+    token_suffix = 0
+    while (True):
+        token_suffix += 1
+        token_value = 'LINA{:04d}'.format(token_suffix) # a new token is generated
+        print('use the token "' + token_value + '"')
+        r = requests.post(rest_endpoint_push, json={"cmd":"register","token":token_value,"pluginname":"txt4","robotname":"myTxt4"})
+        if (r.status_code == 200):
+            result = r.json()
+            if (result['cmd'] == 'repeat'):
+                break
+        print('register command failed and must be re-issued with a new token')
+
+# the repeat loop: execute the repeat command over and over again. Terminate if the server returns 'download'.
+
+    repeat_count = 1
+    while (True):
+        while (True):
+            print('repeat ' + str(repeat_count))
+            repeat_count += 1
+            r = requests.post(rest_endpoint_push, json={"cmd":"push","token":token_value,"pluginname":"txt4","battery":'9'})
+            if (r.status_code == 200):
+                result = r.json()
+                if (result['cmd'] == 'download'):
+                    break
+
+        # retrieve the download, execute the program
+        # after the program has terminated, resume the repeat loop
+
+        r = requests.post(rest_endpoint_download, json={"cmd":"download","token":token_value,"pluginname":"txt4"})
+        if (r.status_code == 200):
+            result = r.content
+            print('download successful')
+            print(str(result)) # for testing!
+            # work with the downloaded data. Run the program. If that terminates, the repeat loop gets control again.
 ```
 
 ## Updating firmware (not in use anymore, could be reactivated if needed)

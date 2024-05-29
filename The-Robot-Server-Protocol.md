@@ -154,17 +154,10 @@ The following python3 program demonstrates how the protocol can be used by the r
 ```python
 # Remarks please to reinhard.budde AT iais.fraunhofer.de
 
-# Run a python3 interpreter on a laptop. The device needs access to the internet (to access the url below).
-# Point your browser to the url, select the txt4 controller plugin, in the robot menu type the token.
-# Then write a program and press the run button (black triangle on the botton of the tab).
-# The generated program is written to stdout.
-
-# This demonstrates that it works.
-# What has to be done:
-# - iais: instead of sending the program, a zip file has to be sent with multiple files (as discussed in the meeting at 24.5.)
-# - FT:   test it on the controller. Write code to unzip, compile and run the program. Decide whether the Python code
-#         should stay in a stand-alone program or integrated into the firmware. Both should work.
-# for tests some 'print' commands are put into the code.
+# Run this python3 program on a laptop. The device needs access to the internet (to access the url below).
+# Point your browser to the url, select the controller plugin to be tested, in the robot menu type the token.
+# Then write a block-based program in the bowser and press the run button (the black triangle on the botton of the tab).
+# The generated program is transferred from the openrovberta lab to this program and then written to stdout.
 
 import requests
 import time

@@ -39,7 +39,7 @@ This keeps the whole system responsive, without demanding too many resources on 
 The request from the robot should be https and must use the POST method. The data payload is a JSONObject.
 A hex-file is transferred as octet-stream.
 
-![p-1](https://github.com/OpenRoberta/openroberta-lab/assets/15834363/de861c4b-300e-4a60-be93-9de2ea6ce714)
+![p-1](https://github.com/OpenRoberta/openroberta-lab/assets/15834363/fe3695c5-dc99-406a-8a49-ab1d077ac012)
 
 ## The _register_ command is issued by the robot
 
@@ -140,12 +140,12 @@ URL=https://dev3.open-roberta.org
 
 curl --header "Content-Type: application/json" \
   --request POST \
-  --data '{"cmd":"register","token":"MINSCHA1","pluginname":"txt4"}' \
+  --data '{"cmd":"register","token":"LINA123D","pluginname":"txt4"}' \
   $URL # register command (1)
 
 curl --header "Content-Type: application/json" \
   --request POST \
-  --data '{"cmd":"push","token":"MINSCHA1","pluginname":"txt4"}' \
+  --data '{"cmd":"push","token":"LINA123D","pluginname":"txt4"}' \
   $URL  # push command (2)
 ```
 
@@ -172,6 +172,8 @@ import time
 url = 'https://dev3.open-roberta.org'
 rest_endpoint_push = url + '/rest/pushcmd'
 rest_endpoint_download = url + '/rest/download'
+
+print('url of openroberta lab server is ' + url)
 
 while (True):
 

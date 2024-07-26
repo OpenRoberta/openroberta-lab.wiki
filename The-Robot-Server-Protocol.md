@@ -48,9 +48,10 @@ A hex-file is transferred as octet-stream.
 * the payload is a JSONObject consisting of the required fields (with example values):
 ```json
 {
-  "cmd":"register",
-  "token":"LINA1234",
-  "pluginname":"txt4"
+  "cmd":"register", 
+  "token":"LINA1234", 
+  "pluginname":"txt4", 
+  "macaddr": "01-23-45-67-89-ab"
 }
 ```
 Some optional fields are described later. The server respone is a JSONObject.
@@ -112,8 +113,6 @@ The optional fields (with an example value) are:
   "robot":"Txt4 Controller",
   "nepoexitvalue":"0",
   "battery":"8.4",
-
-  "macaddr":"74-DA-38-28-9F-A6",
   "firmwareversion":"0.9.1-beta",
   "menuversion":"1.3.0"
 }

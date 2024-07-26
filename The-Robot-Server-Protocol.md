@@ -62,7 +62,7 @@ the user may type this token into a form activated by the menu entry ''verbinden
 client and the robot are  "linked together" on server side by the token as a unique identifier. The token must be presented in _all_
 REST-calls.
 
-If the user doesn't supply the token for a given period (about 10 minutes), the token expires.
+If the user doesn't supply the token for a given period (about 5 minutes), the token expires.
 
 When client and robot get paired, the server returns the payload `{"response":"ok","cmd":"repeat"}`.
 In this case the robot should issue an endless sequence of push commands.

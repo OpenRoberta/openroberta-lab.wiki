@@ -180,7 +180,7 @@ while (True):
         print('use the token "' + token_value + '"')
         r = requests.post(rest_endpoint_push, json={"cmd":"register","token":token_value,"pluginname":"txt4","robotname":"myTxt4"})
         result = r.json()
-        if (result['response'] == 'ok'):
+        if (result['cmd'] == 'repeat'):
             break
         print('register command failed and must be re-issued with a new token')
 

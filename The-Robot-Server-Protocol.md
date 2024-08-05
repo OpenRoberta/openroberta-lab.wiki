@@ -179,10 +179,9 @@ while (True):
         token_value = 'LINA{:04d}'.format(token_suffix) # a new token is generated
         print('use the token "' + token_value + '"')
         r = requests.post(rest_endpoint_push, json={"cmd":"register","token":token_value,"pluginname":"txt4","robotname":"myTxt4"})
-        if (r.status_code == 200):
-            result = r.json()
-            if (result['cmd'] == 'repeat'):
-                break
+        result = r.json()
+        if (result['response'] == 'ok'):
+            break
         print('register command failed and must be re-issued with a new token')
 
 # the repeat loop: execute the repeat command over and over again. Terminate if the server returns 'download'.
@@ -193,19 +192,17 @@ while (True):
             print('repeat ' + str(repeat_count))
             repeat_count += 1
             r = requests.post(rest_endpoint_push, json={"cmd":"push","token":token_value,"pluginname":"txt4","battery":'9'})
-            if (r.status_code == 200):
-                result = r.json()
-                if (result['cmd'] == 'download'):
-                    break
+            result = r.json()
+            if (result['cmd'] == 'download'):
+                break
 
-        # retrieve the download, execute the program
-        # after the program has terminated, resume the repeat loop
+# retrieve the download, execute the program
+# after the program has terminated, resume the repeat loop
 
         r = requests.post(rest_endpoint_download, json={"cmd":"download","token":token_value,"pluginname":"txt4"})
         if (r.status_code == 200):
             result = r.content
             print('download successful')
-            print(str(result)) # for testing!
             # work with the downloaded data. Run the program. If that terminates, the repeat loop gets control again.
 ```
 

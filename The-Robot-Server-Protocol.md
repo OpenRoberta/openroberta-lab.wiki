@@ -64,8 +64,8 @@ REST-calls.
 
 If the user doesn't supply the token for a given period (about 5 minutes), the token expires.
 
-When client and robot get paired, the server returns the payload `{"response":"ok","cmd":"repeat"}`.
-In this case the robot should issue an endless sequence of push commands.
+When client and robot get paired, the server returns the payload `{"cmd":"repeat","response":"ok"}`.
+In this case the robot should issue an endless (repeated) sequence of push commands.
 
 ## The _push_ command is issued by the robot
 
@@ -84,9 +84,9 @@ Some optional fields are described later. The payload of the server respone is a
 When the push commands hits the server, the server has two options:
 
 * if there is nothing to do, the server returns the JSNObject
-  `{"response":"ok","cmd":"repeat"}`. Another push command is expected from the robot immediately.
+  `{"cmd":"repeat","response":"ok"}`. Another push command is expected from the robot immediately.
 * if a program is to execute, the server returns the JSNObject
-  `{"response":"ok","cmd":"download"}`. Now a download command from the robot is expected.
+  `{"cmd":"download","response":"ok"}`. Now a download command from the robot is expected.
 
 ## The _download_ command is issued by the robot
 

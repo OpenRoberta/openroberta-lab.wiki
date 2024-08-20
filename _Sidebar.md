@@ -48,6 +48,7 @@
   * [[URL parameters]]
   * [[Tutorials]]
   * [[Notifications format]]
+  * [[Expression Block Description]]
 * Notes on robots
   * [[SenseBox]]
   * [[SenseBox - implementation]]

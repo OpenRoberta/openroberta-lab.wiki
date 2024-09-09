@@ -52,7 +52,8 @@
 * Notes on robots
   * [[SenseBox]]
   * [[SenseBox - implementation]]
-
+**Textly**
+  * [[Textly]]
 **Contribution**
 * [[Translations]]
 

@@ -53,7 +53,7 @@
   * [[SenseBox]]
   * [[SenseBox - implementation]]
 **Contribution**
-* [[Translations]]
+  * [[Translations]]
 
 **Discussions on future development**
  * [[Lists]]

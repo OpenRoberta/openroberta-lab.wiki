@@ -261,102 +261,44 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 
 ### MicrobitV2
 
-<table>
-  <thead>
-    <tr>
-      <th>Block (Image)</th>
-      <th>Textly Representation</th>
-      <th>Example</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/3493fb2b-fecd-48e9-a679-f352961cf174" alt="Predefined Image" width="200"></td>
-      <td><code>image(ImageName)</code><br> <strong>ImageName options:</strong> heart, heartSmall, happy, smile, sad, confused, angry, asleep, surprised, silly, fabulous, meh, yes, no, triangle, triangleLeft, chessboard, diamond, diamondSmall, square, squareSmall, rabbit, cow, musicCrotchet, musicQuaver, musicQuavers, pitchfork, xmas, pacman, target, tshirt, rollerskate, duck, house, tortoise, butterfly, stickFigure, ghost, sword, giraffe, skull, umbrella, snake</td>
-      <td><code>image(heart)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/57ed4f74-2089-457a-8122-a1b9b3740d99" alt="User-Defined Image" width="200"></td>
-      <td><code>image.define(USER_DEFINED_IMAGE)</code></td>
-      <td><code>image.define([ [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #] ])</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/d5b8e871-b63c-48ed-8b02-9894fefb68dd" alt="Image Shift" width="200"></td>
-      <td><code>image.shift(Direction, expr, expr)</code><br> <strong>Direction options:</strong> up, down, left, right</td>
-      <td><code>image.shift(left, 2, 3)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/f62f7280-d7e5-4799-aad4-40a52f8367d2" alt="Image Invert" width="200"></td>
-      <td><code>image.invert(expr)</code></td>
-      <td><code>image.invert(image)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/59c4b7b5-eaa9-41c5-9df5-99581a3fdd9a" alt="Accelerometer Sensor" width="4000"></td>
-      <td><code>microbitv2.accelerometerSensor(Slot)</code><br> <strong>Slot options:</strong> x, y, z, strength</td>
-      <td><code>microbitv2.accelerometerSensor(x)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/443cfc4a-d108-4715-ba65-777d7226bcc3" alt="Logo Touch Sensor" width="200"></td>
-      <td><code>microbitv2.logoTouchSensor.isPressed()</code></td>
-      <td><code>microbitv2.logoTouchSensor.isPressed()</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/884f9fff-d2ab-415e-ab4f-e72f0ebe47d8" alt="Compass Sensor" width="200"></td>
-      <td><code>microbitv2.compassSensor.getAngle()</code></td>
-      <td><code>microbitv2.compassSensor.getAngle()</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/74f4b34d-9217-43a8-97c4-2ab8cff02084" alt="Gesture Sensor" width="200"></td>
-      <td><code>microbitv2.gestureSensor.currentGesture(Gesture)</code><br> <strong>Gesture options:</strong> up, down, faceDown, faceUp, shake, freefall</td>
-      <td><code>microbitv2.gestureSensor.currentGesture(shake)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/0c4f8182-3ba8-4d64-8817-05c20f7fe978" alt="Keys Sensor" width="200"></td>
-      <td><code>microbitv2.keysSensor.isPressed(Button)</code><br> <strong>Button options:</strong> A, B</td>
-      <td><code>microbitv2.keysSensor.isPressed(A)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/6c5638b7-830b-47de-8f93-d8058711d4a6" alt="Light Sensor" width="200"></td>
-      <td><code>microbitv2.lightSensor.getLevel()</code></td>
-      <td><code>microbitv2.lightSensor.getLevel()</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/03c3a267-3731-458a-8279-53e7df5499ae" alt="Pin Get Value Sensor" width="200"></td>
-      <td><code>microbitv2.pinGetValueSensor(Pin, Mode)</code><br> <strong>Mode options:</strong> analog, digital, pulseHigh, pulseLow</td>
-      <td><code>microbitv2.pinGetValueSensor(P0, analog)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/c77fcf04-7ddc-4e27-aa55-c874f92de419" alt="Pin Touch Sensor" width="200"></td>
-      <td><code>microbitv2.pinTouchSensor.isPressed(INT)</code></td>
-      <td><code>microbitv2.pinTouchSensor.isPressed(1)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/c253d257-288d-47d3-b459-12fa511659c9" alt="Sound Sensor" width="200"></td>
-      <td><code>microbitv2.soundSensor.microphone.soundLevel()</code></td>
-      <td><code>microbitv2.soundSensor.microphone.soundLevel()</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/6d383e4b-eb52-4595-94d9-077cfedc7a64" alt="Temperature Sensor" width="200"></td>
-      <td><code>microbitv2.temperatureSensor()</code></td>
-      <td><code>microbitv2.temperatureSensor()</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/c8c12058-b0cc-4f03-860e-c64b5202f0da" alt="Timer Sensor" width="200"></td>
-      <td><code>microbitv2.timerSensor()</code></td>
-      <td><code>microbitv2.timerSensor()</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/5a2afa64-5b13-4a13-baf9-5d872498bcbf" alt="Get LED Brightness" width="200"></td>
-      <td><code>microbitv2.getLedBrightness(expr, expr)</code></td>
-      <td><code>microbitv2.getLedBrightness(1, 2)</code></td>
-    </tr>
-    <tr>
-      <td><img src="https://github.com/user-attachments/assets/ae1d1c96-2064-4207-ad78-8827dd0704a7" alt="Receive Message" width="200"></td>
-      <td><code>microbitv2.receiveMessage(DataType)</code><br> <strong>DataType options:</strong> Number, Boolean, String</td>
-      <td><code>microbitv2.receiveMessage(Number)</code></td>
-    </tr>
-  </tbody>
-</table>
+| Block (Image)                                | Textly Representation                                               | Example                                                                                   |
+|----------------------------------------------|---------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| ![Predefined Image][predefined_image]        | `image(ImageName)` <br> **ImageName options:** heart, heartSmall, happy, smile, sad, confused, angry, asleep, surprised, silly, fabulous, meh, yes, no, triangle, triangleLeft, chessboard, diamond, diamondSmall, square, squareSmall, rabbit, cow, musicCrotchet, musicQuaver, musicQuavers, pitchfork, xmas, pacman, target, tshirt, rollerskate, duck, house, tortoise, butterfly, stickFigure, ghost, sword, giraffe, skull, umbrella, snake | `image(heart)` |
+| ![User-Defined Image][user_defined_image]    | `image.define(USER_DEFINED_IMAGE)`                                  | `image.define([ [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #] ])` |
+| ![Image Shift][image_shift]                  | `image.shift(Direction, expr, expr)` <br> **Direction options:** up, down, left, right                                | `image.shift(left, 2, 3)` |
+| ![Image Invert][image_invert]                | `image.invert(expr)`                                                | `image.invert(image)`                                                                     |
+| <img src="https://github.com/user-attachments/assets/59c4b7b5-eaa9-41c5-9df5-99581a3fdd9a" alt="Accelerometer Sensor" width="4000">| `microbitv2.accelerometerSensor(Slot)` <br> **Slot options:** x, y, z, strength | `microbitv2.accelerometerSensor(x)` |
+| ![Logo Touch Sensor][logo_touch_sensor]      | `microbitv2.logoTouchSensor.isPressed()`                                        | `microbitv2.logoTouchSensor.isPressed()`                                                             |
+| ![Compass Sensor][compass_sensor]            | `microbitv2.compassSensor.getAngle()`                                           | `microbitv2.compassSensor.getAngle()`                                                                |
+| ![Gesture Sensor][gesture_sensor]            | `microbitv2.gestureSensor.currentGesture(Gesture)` <br> **Gesture options:** up, down, faceDown, faceUp, shake, freefall | `microbitv2.gestureSensor.currentGesture(shake)` |
+| ![Keys Sensor][keys_sensor]                  | `microbitv2.keysSensor.isPressed(Button)` <br> **Button options:** A, B | `microbitv2.keysSensor.isPressed(A)` |
+| ![Light Sensor][light_sensor]                | `microbitv2.lightSensor.getLevel()`                                             | `microbitv2.lightSensor.getLevel()`                                                                  |
+| ![Pin Get Value Sensor][pin_get_value_sensor]| `microbitv2.pinGetValueSensor(Pin, Mode)` <br> **Mode options:** analog, digital, pulseHigh, pulseLow | `microbitv2.pinGetValueSensor(P0, analog)` |
+| ![Pin Touch Sensor][pin_touch_sensor]        | `microbitv2.pinTouchSensor.isPressed(INT)`                                      | `microbitv2.pinTouchSensor.isPressed(1)`                                                             |
+| ![Sound Sensor][sound_sensor]                | `microbitv2.soundSensor.microphone.soundLevel()`                                | `microbitv2.soundSensor.microphone.soundLevel()`                                                     |
+| ![Temperature Sensor][temperature_sensor]    | `microbitv2.temperatureSensor()`                                                | `microbitv2.temperatureSensor()`                                                                     |
+| ![Timer Sensor][timer_sensor]                | `microbitv2.timerSensor()`                                                      | `microbitv2.timerSensor()`                                                                           |
+| ![Get LED Brightness][led_brightness]        | `microbitv2.getLedBrightness(expr, expr)`                                       | `microbitv2.getLedBrightness(1, 2)`                                                                  |
+| ![Receive Message][receive_message]          | `microbitv2.receiveMessage(DataType)` <br> **DataType options:** Number, Boolean, String | `microbitv2.receiveMessage(Number)` |
+
+
+[accelerometer_sensor]: https://github.com/user-attachments/assets/59c4b7b5-eaa9-41c5-9df5-99581a3fdd9a
+[compass_sensor]: https://github.com/user-attachments/assets/884f9fff-d2ab-415e-ab4f-e72f0ebe47d8
+[gesture_sensor]: https://github.com/user-attachments/assets/74f4b34d-9217-43a8-97c4-2ab8cff02084
+[image_invert]: https://github.com/user-attachments/assets/f62f7280-d7e5-4799-aad4-40a52f8367d2
+[image_shift]: https://github.com/user-attachments/assets/d5b8e871-b63c-48ed-8b02-9894fefb68dd
+[keys_sensor]: https://github.com/user-attachments/assets/0c4f8182-3ba8-4d64-8817-05c20f7fe978
+[led_brightness]: https://github.com/user-attachments/assets/5a2afa64-5b13-4a13-baf9-5d872498bcbf
+[light_sensor]: https://github.com/user-attachments/assets/6c5638b7-830b-47de-8f93-d8058711d4a6
+[logo_touch_sensor]: https://github.com/user-attachments/assets/443cfc4a-d108-4715-ba65-777d7226bcc3
+[pin_get_value_sensor]: https://github.com/user-attachments/assets/03c3a267-3731-458a-8279-53e7df5499ae
+[pin_touch_sensor]: https://github.com/user-attachments/assets/c77fcf04-7ddc-4e27-aa55-c874f92de419
+[predefined_image]: https://github.com/user-attachments/assets/3493fb2b-fecd-48e9-a679-f352961cf174
+[receive_message]: https://github.com/user-attachments/assets/ae1d1c96-2064-4207-ad78-8827dd0704a7
+[sound_sensor]: https://github.com/user-attachments/assets/c253d257-288d-47d3-b459-12fa511659c9
+[temperature_sensor]: https://github.com/user-attachments/assets/6d383e4b-eb52-4595-94d9-077cfedc7a64
+[timer_sensor]: https://github.com/user-attachments/assets/c8c12058-b0cc-4f03-860e-c64b5202f0da
+[user_defined_image]: https://github.com/user-attachments/assets/57ed4f74-2089-457a-8122-a1b9b3740d99
 
 
 

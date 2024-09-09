@@ -37,21 +37,21 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 
 ### Logic Expressions 
 
-| Block (Image)                               | Textly Representation                         |
-|---------------------------------------------|-----------------------------------------------|
-| ![AND Block][and]                           | `expr && expr`                                |
-| ![OR Block][or]                             | `expr || expr`                                |
-| ![Equal Block][equal]                       | `expr == expr`                                |
-| ![Not Equal Block][not_equal]               | `expr != expr`                                |
-| ![Greater Than Block][greater]              | `expr > expr`                                 |
-| ![Less Than Block][less]                    | `expr < expr`                                 |
-| ![Greater Equal Block][greater_equal]       | `expr >= expr`                                |
-| ![Less Equal Block][less_equal]             | `expr <= expr`                                |
-| ![Ternary Block][ternary]                   | `expr ? expr : expr`                          |
-| ![NOT Block][not]                           | `!expr`                                       |
-| ![True Block][true]                   | `true` or `false`                             |
-| ![False Block][false]                   | `true` or `false`                             |
-| ![Null Block][null]                         | `null`                                        |
+| Block (Image)                               | Textly Representation                         | Example                                  |
+|---------------------------------------------|-----------------------------------------------|------------------------------------------|
+| ![AND Block][and]                           | `expr && expr`                                | `a && b`                                 |
+| ![OR Block][or]                             | `expr \|\| expr`                              | `a \|\| b`                               |
+| ![Equal Block][equal]                       | `expr == expr`                                | `a == b`                                 |
+| ![Not Equal Block][not_equal]               | `expr != expr`                                | `a != b`                                 |
+| ![Greater Than Block][greater]              | `expr > expr`                                 | `a > b`                                  |
+| ![Less Than Block][less]                    | `expr < expr`                                 | `a < b`                                  |
+| ![Greater Equal Block][greater_equal]       | `expr >= expr`                                | `a >= b`                                 |
+| ![Less Equal Block][less_equal]             | `expr <= expr`                                | `a <= b`                                 |
+| ![Ternary Block][ternary]                   | `expr ? expr : expr`                          | `a == b ? x : y`                         |
+| ![NOT Block][not]                           | `!expr`                                       | `!a`                                     |
+| ![True Block][true]                         | `true`                                        | `true`                                   |
+| ![False Block][false]                       | `false`                                       | `false`                                  |
+| ![Null Block][null]                         | `null`                                        | `null`                                   |
 
 [and]: https://github.com/user-attachments/assets/76d2e6f8-28ad-4e62-9d22-b682b1b87997
 [or]: https://github.com/user-attachments/assets/a4be6b14-7d4d-4cd3-a99d-dd848812d9f1

@@ -190,3 +190,61 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [createTextWith]: https://github.com/user-attachments/assets/c42262bf-9484-4157-9f69-b45f577569f3
 [castToNumber]: https://github.com/user-attachments/assets/ca010b75-f547-47c2-a8fb-6b6f9b543c27
 [castStringToNumber]: https://github.com/user-attachments/assets/6b8d5384-3704-401f-b9b2-dcf5eba4e685
+
+
+### List Expressions
+
+| Block (Image)                               | Textly Representation                         | Example                                  |
+|---------------------------------------------|-----------------------------------------------|------------------------------------------|
+| ![List Block][list]                         | `[expr, expr, ...]`                           | `[1, 2, 3, 4, 5]`                       |
+| ![Create List With Block][createListWith]   | `createListWith(expr, expr, ...)`             | `createListWith(1, 5)`               |
+| ![Create Empty List Block][createEmptyList] | `createEmptyList(Type of list)`               | `createEmptyList(Number)`                     |
+| ![Size Block][size]                         | `size(ListExpression)`                        | `size(ListExpression)`                  |
+| ![Is Empty Block][isEmpty]                  | `isEmpty(ListExpression)`                     | `isEmpty(ListExpression)`               |
+| ![Index of First Block][indexOfFirst]       | `indexOfFirst(ListExpression, expr)`          | `indexOfFirst(ListExpression, 2)`       |
+| ![Index of Last Block][indexOfLast]         | `indexOfLast(ListExpression, expr)`           | `indexOfLast(ListExpression, 3)`        |
+| ![Get Block][get]                           | `get(ListExpression, index)`                  | `get(ListExpression, 0)`                |
+| ![Get From End Block][getFromEnd]           | `getFromEnd(ListExpression, index)`           | `getFromEnd(ListExpression, 1)`         |
+| ![Get First Block][getFirst]                | `getFirst(ListExpression)`                    | `getFirst(ListExpression)`              |
+| ![Get Last Block][getLast]                  | `getLast(ListExpression)`                     | `getLast(ListExpression)`               |
+| ![Get and Remove Block][getAndRemove]       | `getAndRemove(ListExpression, index)`         | `getAndRemove(ListExpression, 1)`       |
+| ![Get and Remove From End Block][getAndRemoveFromEnd] | `getAndRemoveFromEnd(ListExpression, index)` | `getAndRemoveFromEnd(ListExpression, 1)` |
+| ![Get and Remove First Block][getAndRemoveFirst] | `getAndRemoveFirst(ListExpression)`      | `getAndRemoveFirst(ListExpression)`     |
+| ![Get and Remove Last Block][getAndRemoveLast] | `getAndRemoveLast(ListExpression)`        | `getAndRemoveLast(ListExpression)`      |
+| ![Sub List Block][subList]                  | `subList(ListExpression, from, to)`           | `subList(ListExpression, 1, 3)`         |
+| ![Sub List From Index to Last Block][subListFromIndexToLast] | `subListFromIndexToLast(ListExpression, index)` | `subListFromIndexToLast(ListExpression, 1)` |
+| ![Sub List From Index to End Block][subListFromIndexToEnd] | `subListFromIndexToEnd(ListExpression, index)` | `subListFromIndexToEnd(ListExpression, 1)` |
+| ![Sub List From First to Index Block][subListFromFirstToIndex] | `subListFromFirstToIndex(ListExpression, index)` | `subListFromFirstToIndex(ListExpression, 1)` |
+| ![Sub List From First to Last Block][subListFromFirstToLast] | `subListFromFirstToLast(ListExpression)` | `subListFromFirstToLast(ListExpression)` |
+| ![Sub List From First to End Block][subListFromFirstToEnd] | `subListFromFirstToEnd(ListExpression)` | `subListFromFirstToEnd(ListExpression)` |
+| ![Sub List From End to Index Block][subListFromEndToIndex] | `subListFromEndToIndex(ListExpression, index)` | `subListFromEndToIndex(ListExpression, 1)` |
+| ![Sub List From End to End Block][subListFromEndToEnd] | `subListFromEndToEnd(ListExpression, index)` | `subListFromEndToEnd(ListExpression, 1)` |
+| ![Sub List From End to Last Block][subListFromEndToLast] | `subListFromEndToLast(ListExpression, index)` | `subListFromEndToLast(ListExpression, 1)` |
+
+
+
+[createEmptyList]: https://github.com/user-attachments/assets/74eb5064-cbc8-4394-8a2c-4d6fdd3e8d31
+[createListWith]: https://github.com/user-attachments/assets/7d800ce9-7ff7-492a-8fc5-bb5ef5ecd284
+[get]: https://github.com/user-attachments/assets/69943e4a-06f8-4bf7-86ba-e9cddcca745e
+[getAndRemove]: https://github.com/user-attachments/assets/4455df4b-e476-44b7-8dd7-3cbde986f98e
+[getAndRemoveFirst]: https://github.com/user-attachments/assets/342550a1-1c1a-46c6-ad27-2b08d47a084e
+[getAndRemoveFromEnd]: https://github.com/user-attachments/assets/3f02ef7a-bf7d-41b8-b5d6-36d3bf417662
+[getAndRemoveLast]: https://github.com/user-attachments/assets/4fdb3bae-4fbc-4708-9eae-6db2642ce1cd
+[getFirst]: https://github.com/user-attachments/assets/395c6956-ffe6-4f92-91eb-41371fe24a03
+[getFromEnd]: https://github.com/user-attachments/assets/3078c16d-4b1e-4d8a-b5b3-dbd962015259
+[getLast]: https://github.com/user-attachments/assets/d5b79f49-594a-4a2e-a23a-99cad175e675
+[indexOfFirst]: https://github.com/user-attachments/assets/c6810d80-0d4d-4237-8acd-0c8fee1799cb
+[indexOfLast]: https://github.com/user-attachments/assets/ce79e19e-38fc-4f2a-a08a-e309f5c3f3c6
+[isEmpty]: https://github.com/user-attachments/assets/02987151-9b38-42b9-97e9-d8ac95fde031
+[list]: https://github.com/user-attachments/assets/acacbe01-3468-403b-a8d6-669ca7d75570
+[size]: https://github.com/user-attachments/assets/31659ee8-2428-4c70-b709-0323ef8546b3
+[subList]: https://github.com/user-attachments/assets/e32700cd-6d97-45fb-b11a-396e66ee53b0
+[subListFromEndToEnd]: https://github.com/user-attachments/assets/29de1ba2-a732-4a6b-a766-e5c080364324
+[subListFromEndToIndex]: https://github.com/user-attachments/assets/97053dfc-f09a-406e-90a2-159d975d7839
+[subListFromEndToLast]: https://github.com/user-attachments/assets/b3386e74-a95c-4186-a98a-8de5fb7e607b
+[subListFromFirstToEnd]: https://github.com/user-attachments/assets/eb1c2889-42a1-41fe-b779-cb1cc3121291
+[subListFromFirstToIndex]: https://github.com/user-attachments/assets/a8cef888-abee-426e-8d70-a86f31d37f51
+[subListFromFirstToLast]: https://github.com/user-attachments/assets/fde41940-3d22-48f3-bab3-db8fb0d3a40c
+[subListFromIndexToEnd]: https://github.com/user-attachments/assets/1b622f4e-b627-44c0-a674-6576cbddbb57
+[subListFromIndexToLast]: https://github.com/user-attachments/assets/71d0bc69-1e39-412d-be5f-268a36e422bb
+

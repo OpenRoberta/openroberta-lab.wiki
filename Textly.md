@@ -291,7 +291,7 @@ Each expression can perform arithmetic, logical operations, and string manipulat
       <td><code>image.invert(image)</code></td>
     </tr>
     <tr>
-      <td><img src="https://github.com/user-attachments/assets/59c4b7b5-eaa9-41c5-9df5-99581a3fdd9a" alt="Accelerometer Sensor" width="2000"></td>
+      <td><img src="https://github.com/user-attachments/assets/59c4b7b5-eaa9-41c5-9df5-99581a3fdd9a" alt="Accelerometer Sensor" width="4000"></td>
       <td><code>microbitv2.accelerometerSensor(Slot)</code><br> <strong>Slot options:</strong> x, y, z, strength</td>
       <td><code>microbitv2.accelerometerSensor(x)</code></td>
     </tr>

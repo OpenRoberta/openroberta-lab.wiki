@@ -49,9 +49,22 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 | ![Less Equal Block][less_equal]             | `expr <= expr`                                |
 | ![Ternary Block][ternary]                   | `expr ? expr : expr`                          |
 | ![NOT Block][not]                           | `!expr`                                       |
-| ![Boolean Block][boolean]                   | `true` or `false`                             |
+| ![True Block][true]                   | `true` or `false`                             |
+| ![False Block][false]                   | `true` or `false`                             |
 | ![Null Block][null]                         | `null`                                        |
 
-[and]:(https://github.com/user-attachments/assets/76d2e6f8-28ad-4e62-9d22-b682b1b87997)
-[or]:(https://github.com/user-attachments/assets/a4be6b14-7d4d-4cd3-a99d-dd848812d9f1)
+[and]: https://github.com/user-attachments/assets/76d2e6f8-28ad-4e62-9d22-b682b1b87997
+[or]: https://github.com/user-attachments/assets/a4be6b14-7d4d-4cd3-a99d-dd848812d9f1
+[equal]: https://github.com/user-attachments/assets/268f1579-dcbf-41f4-81e4-ae237f9663c2
+[false]: https://github.com/user-attachments/assets/e4b7fd07-6de8-48ba-854c-b09b72ff9e01
+[greater]: https://github.com/user-attachments/assets/1c5337ef-081e-4da0-94de-7ad0aac40ef5
+[greater_equal]: https://github.com/user-attachments/assets/147bc5df-7490-4ca2-9a94-260a2bfe4aa5
+[less]: https://github.com/user-attachments/assets/0abb5043-c561-474d-a0ab-f15d04ac7282
+[less_equal]: https://github.com/user-attachments/assets/87339916-c499-4412-8e1e-9834d1253e14
+[not]: https://github.com/user-attachments/assets/dc2f737c-1474-4c5e-94ad-fcd0cb263081
+[not_equal]: https://github.com/user-attachments/assets/b945d15e-4bcc-42b0-94af-b018fcef4c92
+[null]: https://github.com/user-attachments/assets/fa4998dd-d066-4536-a553-086c5ff4b571
+[ternary]: https://github.com/user-attachments/assets/dc8e8c4b-481e-4b11-af62-7af104c24b7d
+[true]: https://github.com/user-attachments/assets/244c6239-3adf-4869-af5a-feff0f50acf4
+
 

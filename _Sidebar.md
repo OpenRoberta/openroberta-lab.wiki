@@ -53,6 +53,9 @@
   * [[SenseBox]]
   * [[SenseBox - implementation]]
 
+**Textual Representation**
+  * [[Textly]]
+
 **Contribution**
   * [[Translations]]
 

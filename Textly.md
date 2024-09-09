@@ -33,7 +33,7 @@ Expressions in TextlyJava represent programmable blocks of various types, such a
 
 Each expression can perform arithmetic, logical operations, and string manipulations, with specialized expressions for specific robots.
 
-## General Expression Types
+## General Expressions:
 
 ### Logic Expressions 
 
@@ -248,3 +248,15 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [subListFromIndexToEnd]: https://github.com/user-attachments/assets/1b622f4e-b627-44c0-a674-6576cbddbb57
 [subListFromIndexToLast]: https://github.com/user-attachments/assets/71d0bc69-1e39-412d-be5f-268a36e422bb
 
+### User-Defined Function Call
+
+| Block (Image)                               | Textly Representation                         | Example                                  |
+|---------------------------------------------|-----------------------------------------------|------------------------------------------|
+| ![User-Defined Function Call Block][userDefCall] | `functionName(expr, expr, ...)`              | `myFunction(0, 0)`                      |
+
+
+[userDefCall]: https://github.com/user-attachments/assets/a6727043-9476-4bab-8e00-ae77980b813c
+
+## Specific Robot Expressions
+
+### MicrobitV2

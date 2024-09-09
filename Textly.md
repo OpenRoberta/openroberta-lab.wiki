@@ -36,3 +36,22 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 ## General Expression Types
 
 ### Logic Expressions 
+
+| Block (Image)                               | Textly Representation                         |
+|---------------------------------------------|-----------------------------------------------|
+| ![AND Block][and]                           | `expr && expr`                                |
+| ![OR Block][or]                             | `expr || expr`                                |
+| ![Equal Block][equal]                       | `expr == expr`                                |
+| ![Not Equal Block][not_equal]               | `expr != expr`                                |
+| ![Greater Than Block][greater]              | `expr > expr`                                 |
+| ![Less Than Block][less]                    | `expr < expr`                                 |
+| ![Greater Equal Block][greater_equal]       | `expr >= expr`                                |
+| ![Less Equal Block][less_equal]             | `expr <= expr`                                |
+| ![Ternary Block][ternary]                   | `expr ? expr : expr`                          |
+| ![NOT Block][not]                           | `!expr`                                       |
+| ![Boolean Block][boolean]                   | `true` or `false`                             |
+| ![Null Block][null]                         | `null`                                        |
+
+[and]:(https://github.com/user-attachments/assets/76d2e6f8-28ad-4e62-9d22-b682b1b87997)
+[or]:(https://github.com/user-attachments/assets/a4be6b14-7d4d-4cd3-a99d-dd848812d9f1)
+

@@ -78,7 +78,6 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 | ![Divide Block][div]                        | `expr / expr`                                 | `a / b`                                  |
 | ![Power Block][pow]                         | `expr ^ expr`                                 | `a ^ b`                                  |
 | ![Modulo Block][mod]                        | `expr % expr`                                 | `a % b`                                  |
-| ![Unary Plus Block][uadd]                   | `+ expr`                                      | `+a`                                     |
 | ![Unary Minus Block][usub]                  | `- expr`                                      | `-a`                                     |
 | ![Sin Block][sin]                           | `sin(expr)`                                   | `sin(90)`                                |
 | ![Cos Block][cos]                           | `cos(expr)`                                   | `cos(90)`                                |
@@ -91,7 +90,6 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 | ![Sqrt Block][sqrt]                         | `sqrt(expr)`                                  | `sqrt(4)`                                |
 | ![Abs Block][abs]                           | `abs(expr)`                                   | `abs(-10)`                               |
 | ![Log10 Block][log10]                       | `log10(expr)`                                 | `log10(100)`                             |
-| ![Pow10 Block][pow10]                       | `pow10(expr)`                                 | `pow10(2)`                               |
 | ![Log Block][log]                           | `log(expr)`                                   | `log(10)`                                |
 | ![Random Int Block][randomInt]              | `randomInt(expr, expr)`                       | `randomInt(1, 100)`                      |
 | ![Random Float Block][randomFloat]          | `randomFloat()`                               | `randomFloat()`                          |
@@ -103,7 +101,6 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 | ![Is Odd Block][isOdd]                      | `isOdd(expr)`                                 | `isOdd(3)`                               |
 | ![Is Prime Block][isPrime]                  | `isPrime(expr)`                               | `isPrime(7)`                             |
 | ![Is Whole Block][isWhole]                  | `isWhole(expr)`                               | `isWhole(3)`                             |
-| ![Is Empty Block][isEmpty]                  | `isEmpty(ListExpression)`                     | `isEmpty(ListExpression)`                |
 | ![Is Positive Block][isPositive]            | `isPositive(expr)`                            | `isPositive(10)`                         |
 | ![Is Negative Block][isNegative]            | `isNegative(expr)`                            | `isNegative(-5)`                         |
 | ![Is Divisible By Block][isDivisibleBy]     | `isDivisibleBy(expr, expr)`                   | `isDivisibleBy(10, 5)`                   |

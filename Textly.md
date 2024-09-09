@@ -169,10 +169,24 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [tan]: https://github.com/user-attachments/assets/c5757e5c-2d65-4ab7-a213-8ce57b1af0f5
 [usub]: https://github.com/user-attachments/assets/2a3b02c1-3ebc-468a-a27d-1ad4a7165fd8
 
-### Clarification:
+#### Clarification:
 
 - **ListExpression**: In all examples where `ListExpression` is used, it refers to a **predefined list of numbers**. In TextlyJava, you can only work with predefined lists, so you need to define `ListExpression` beforehand. An example of a predefined list could be:
 
-```textly
-ListExpression = [1, 2, 3, 4, 5]
+` textly ListExpression = [1, 2, 3, 4, 5]  `
 
+
+### Text Expressions
+
+| Block (Image)                               | Textly Representation                         | Example                                  |
+|---------------------------------------------|-----------------------------------------------|------------------------------------------|
+| ![ConstStr Block][conststr]                 | `"String"`                                    | `"Hello World"`                          |
+| ![Create Text With Block][createTextWith]   | `createTextWith(expr, expr, ...)`             | `createTextWith("Hello", " ", "World")`  |
+| ![Cast To Number Block][castToNumber]       | `castToNumber(expr)`                          | `castToNumber("123")`                    |
+| ![Cast String To Number Block][castStringToNumber] | `castStringToNumber(expr)`             | `castStringToNumber("HelloWorld", 1)`           |
+
+
+[conststr]: https://github.com/user-attachments/assets/8b191a79-7fe7-43e9-b8f4-3073c93e3f20
+[createTextWith]: https://github.com/user-attachments/assets/c42262bf-9484-4157-9f69-b45f577569f3
+[castToNumber]: https://github.com/user-attachments/assets/ca010b75-f547-47c2-a8fb-6b6f9b543c27
+[castStringToNumber]: https://github.com/user-attachments/assets/6b8d5384-3704-401f-b9b2-dcf5eba4e685

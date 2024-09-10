@@ -37,6 +37,7 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 
 ### Logic Expressions 
 
+
 | Block (Image)                               | Textly Representation                         | Example                                  |
 |---------------------------------------------|-----------------------------------------------|------------------------------------------|
 | ![AND Block][and]                           | `expr && expr`                                | `a && b`                                 |
@@ -68,7 +69,9 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [true]: https://github.com/user-attachments/assets/244c6239-3adf-4869-af5a-feff0f50acf4
 
 
+
 ### Mathematical and Function Expressions
+
 
 | Block (Image)                               | Textly Representation                         | Example                                  |
 |---------------------------------------------|-----------------------------------------------|------------------------------------------|
@@ -169,14 +172,18 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [tan]: https://github.com/user-attachments/assets/c5757e5c-2d65-4ab7-a213-8ce57b1af0f5
 [usub]: https://github.com/user-attachments/assets/2a3b02c1-3ebc-468a-a27d-1ad4a7165fd8
 
+
 #### Clarification:
+
 
 - **ListExpression**: In all examples where `ListExpression` is used, it refers to a **predefined list of numbers**. In TextlyJava, you can only work with predefined lists, so you need to define `ListExpression` beforehand. An example of a predefined list could be:
 
 ` textly ListExpression = [1, 2, 3, 4, 5]  `
 
 
+
 ### Text Expressions
+
 
 | Block (Image)                               | Textly Representation                         | Example                                  |
 |---------------------------------------------|-----------------------------------------------|------------------------------------------|
@@ -192,7 +199,9 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [castStringToNumber]: https://github.com/user-attachments/assets/6b8d5384-3704-401f-b9b2-dcf5eba4e685
 
 
+
 ### List Expressions
+
 
 | Block (Image)                               | Textly Representation                         | Example                                  |
 |---------------------------------------------|-----------------------------------------------|------------------------------------------|
@@ -248,7 +257,9 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [subListFromIndexToEnd]: https://github.com/user-attachments/assets/1b622f4e-b627-44c0-a674-6576cbddbb57
 [subListFromIndexToLast]: https://github.com/user-attachments/assets/71d0bc69-1e39-412d-be5f-268a36e422bb
 
+
 ### User-Defined Function Call
+
 
 | Block (Image)                               | Textly Representation                         | Example                                  |
 |---------------------------------------------|-----------------------------------------------|------------------------------------------|
@@ -257,10 +268,10 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 
 [userDefCall]: https://github.com/user-attachments/assets/a6727043-9476-4bab-8e00-ae77980b813c
 
+
 ## Specific Robot Expressions
 
 ### MicrobitV2
-
 
 | Block (Image)                                | Textly Representation                                               | Example                                                                                   |
 |----------------------------------------------|---------------------------------------------------------------------|-------------------------------------------------------------------------------------------|

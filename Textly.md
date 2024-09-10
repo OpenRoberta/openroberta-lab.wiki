@@ -269,7 +269,7 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 | ![User-Defined Image][user_defined_image]    | `image.define(USER_DEFINED_IMAGE)`                                  | `image.define([ [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #] ])` |
 | ![Image Shift][image_shift]                  | `image.shift(Direction, expr, expr)` <br> **Direction options:** up, down, left, right                                | `image.shift(left, 2, 3)` |
 | ![Image Invert][image_invert]                | `image.invert(expr)`                                                | `image.invert(image)`                                                                     |
-| ![Accelerometer Sensor][accelerometer_sensor]| `microbitv2.accelerometerSensor(Slot)` <br> **Slot options:** x, y, z, strength | `microbitv2.accelerometerSensor(x)` |
+| ![Accelerometer Sensor][accelerometer_sensor]      | `microbitv2.accelerometerSensor(Slot)` <br> **Slot options:** x, y, z, strength | `microbitv2.accelerometerSensor(x)` |
 | ![Logo Touch Sensor][logo_touch_sensor]      | `microbitv2.logoTouchSensor.isPressed()`                                        | `microbitv2.logoTouchSensor.isPressed()`                                                             |
 | ![Compass Sensor][compass_sensor]            | `microbitv2.compassSensor.getAngle()`                                           | `microbitv2.compassSensor.getAngle()`                                                                |
 | ![Gesture Sensor][gesture_sensor]            | `microbitv2.gestureSensor.currentGesture(Gesture)` <br> **Gesture options:** up, down, faceDown, faceUp, shake, freefall | `microbitv2.gestureSensor.currentGesture(shake)` |

@@ -275,17 +275,17 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 
 | Block (Image)                                | Textly Representation                                               | Example                                                                                   |
 |----------------------------------------------|---------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| ![Predefined Image][predefined_image]        | `image(ImageName)` <br> **ImageName options:** heart, heartSmall, happy, smile, sad, confused, angry, asleep, surprised, silly, fabulous, meh, yes, no, triangle, triangleLeft, chessboard, diamond, diamondSmall, square, squareSmall, rabbit, cow, musicCrotchet, musicQuaver, musicQuavers, pitchfork, xmas, pacman, target, tshirt, rollerskate, duck, house, tortoise, butterfly, stickFigure, ghost, sword, giraffe, skull, umbrella, snake | `image(heart)` |
-| ![User-Defined Image][user_defined_image]    | `image.define(USER_DEFINED_IMAGE)`                                  | `image.define([ [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #] ])` |
+| ![Predefined Image][predefined_image]        | `image(ImageName)` <br> <sub>**ImageName options:** <br> heart, heartSmall, happy, smile,<br> sad, confused, angry, asleep,<br> surprised, silly, fabulous, meh, <br> yes, no, triangle, triangleLeft, <br> chessboard, diamond, diamondSmall, square, <br> squareSmall, rabbit, cow, musicCrotchet, <br> musicQuaver, musicQuavers, pitchfork, xmas, <br> pacman, target, tshirt, rollerskate, <br> duck, house, tortoise, butterfly, <br> stickFigure, ghost, sword, giraffe, <br> skull, umbrella, snake</sub> | `image(heart)` |
+| ![User-Defined Image][user_defined_image]    | `image.define(Image defined by the user)`                                  | `image.define([ [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #], [0, 0, 0, 0, #] ])` |
 | ![Image Shift][image_shift]                  | `image.shift(Direction, expr, expr)` <br> **Direction options:** up, down, left, right                                | `image.shift(left, 2, 3)` |
 | ![Image Invert][image_invert]                | `image.invert(expr)`                                                | `image.invert(image)`                                                                     |
 | ![Accelerometer Sensor][accelerometer_sensor] | `microbitv2.accelerometerSensor(Slot)` <br> **Slot options:** x, y, z, strength | `microbitv2.accelerometerSensor(x)` |
 | ![Logo Touch Sensor][logo_touch_sensor]      | `microbitv2.logoTouchSensor.isPressed()`                                        | `microbitv2.logoTouchSensor.isPressed()`                                                             |
 | ![Compass Sensor][compass_sensor]            | `microbitv2.compassSensor.getAngle()`                                           | `microbitv2.compassSensor.getAngle()`                                                                |
 | ![Gesture Sensor][gesture_sensor]            | `microbitv2.gestureSensor.currentGesture(Gesture)` <br> **Gesture options:** up, down, faceDown, faceUp, shake, freefall | `microbitv2.gestureSensor.currentGesture(shake)` |
-| ![Keys Sensor][keys_sensor]                  | `microbitv2.keysSensor.isPressed(Button)` <br> **Button options:** A, B | `microbitv2.keysSensor.isPressed(A)` |
+| ![Keys Sensor][keys_sensor]                  | `microbitv2.keysSensor.isPressed(Button)` <br> **Button options:** Defined in robot configuration | `microbitv2.keysSensor.isPressed(A)` |
 | ![Light Sensor][light_sensor]                | `microbitv2.lightSensor.getLevel()`                                             | `microbitv2.lightSensor.getLevel()`                                                                  |
-| ![Pin Get Value Sensor][pin_get_value_sensor]| `microbitv2.pinGetValueSensor(Pin, Mode)` <br> **Mode options:** analog, digital, pulseHigh, pulseLow | `microbitv2.pinGetValueSensor(P0, analog)` |
+| ![Pin Get Value Sensor][pin_get_value_sensor]| `microbitv2.pinGetValueSensor(Pin, Mode)` <br> **Pin:** Defined in robot configuration <br>**Mode options:** analog, digital, pulseHigh, pulseLow | `microbitv2.pinGetValueSensor(P0, analog)` |
 | ![Pin Touch Sensor][pin_touch_sensor]        | `microbitv2.pinTouchSensor.isPressed(INT)`                                      | `microbitv2.pinTouchSensor.isPressed(1)`                                                             |
 | ![Sound Sensor][sound_sensor]                | `microbitv2.soundSensor.microphone.soundLevel()`                                | `microbitv2.soundSensor.microphone.soundLevel()`                                                     |
 | ![Temperature Sensor][temperature_sensor]    | `microbitv2.temperatureSensor()`                                                | `microbitv2.temperatureSensor()`                                                                     |
@@ -311,4 +311,32 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [temperature_sensor]: https://github.com/user-attachments/assets/6d383e4b-eb52-4595-94d9-077cfedc7a64
 [timer_sensor]: https://github.com/user-attachments/assets/c8c12058-b0cc-4f03-860e-c64b5202f0da
 [user_defined_image]: https://github.com/user-attachments/assets/57ed4f74-2089-457a-8122-a1b9b3740d99
+
+
+### WeDo Specific Expressions
+
+
+
+| Block (Image)                           | Textly Representation                        | Example                                  |
+|-----------------------------------------|----------------------------------------------|------------------------------------------|
+| ![Pink][pink] ![Purple][purple] ![Blue][blue] ![Green][green] ![LightGreen][lightgreen] ![Orange][orange] ![Red][red] ![White][white] ![Yellow][yellow] | `#color` <br> **Color options:** `#pink`, `#purple`, `#blue`, `#green`, `#lightgreen`, `#yellow`, `#orange`, `#red`, `#white`, `#rgb(XXXXXX)` | `#green`, `#rgb(008000)`        |
+| ![Gyro Sensor - isTilted][gyroSensor]  | `gyroSensor.isTilted(port, direction)` <br> **Port options:** Defined in robot configuration <br> **Direction options:** `up`, `down`, `back`, `front`, `no`, `any` | `gyroSensor.isTilted(port1, front)`      |
+| ![Infrared Sensor][infraredSensor]     | `infraredSensor(port)` <br> **Port options:** Defined in robot configuration | `infraredSensor(port2)`                  |
+| ![Keys Sensor][keysSensor]             | `keysSensor.isPressed(button)` <br> **Button options:** Defined in robot configuration | `keysSensor.isPressed(button1)`          |
+| ![Timer Sensor][timerSensor]           | `timerSensor()`                              | `timerSensor()`                          |
+
+[pink]:https://github.com/user-attachments/assets/1ae679e3-82d7-454c-bdcd-3a271efd5ca9
+[purple]:https://github.com/user-attachments/assets/1cf3c8e3-ff02-4151-96ff-f9843a6196a5
+[blue]:https://github.com/user-attachments/assets/7a8da2b5-ab74-428d-a42c-d948044a1bdd
+[green]:https://github.com/user-attachments/assets/7fbc3ae1-1eed-46f5-b074-95321c7a5d95
+[lightgreen]:https://github.com/user-attachments/assets/f104e531-3a06-4967-8e16-9c5d8339762b
+[orange]:https://github.com/user-attachments/assets/301edaba-8e7b-40c3-baea-305e5d544bc0
+[red]:https://github.com/user-attachments/assets/eda3eb63-5b1e-4062-a74a-acb900b5154e
+[white]:https://github.com/user-attachments/assets/9cb3c5a3-43ff-49ae-a91c-b3d1dd3ab6ae
+[yellow]:https://github.com/user-attachments/assets/0ff43d83-939d-4dfc-9985-a96a91919472
+[gyroSensor]: https://github.com/user-attachments/assets/f5e5a346-4941-4733-b64d-e3ca5bc86fac
+[infraredSensor]: https://github.com/user-attachments/assets/f7faa9d1-d226-47c7-9c6c-8426ff8d05e8
+[keysSensor]: https://github.com/user-attachments/assets/07609df8-f15d-4b69-bde5-33fefd8635a9
+[timerSensor]: https://github.com/user-attachments/assets/23c14c51-adbc-446b-95c3-8cf5f268feb4
+
 

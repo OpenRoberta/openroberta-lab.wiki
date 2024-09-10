@@ -262,7 +262,6 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 ### MicrobitV2
 
 
-
 | Block (Image)                                | Textly Representation                                               | Example                                                                                   |
 |----------------------------------------------|---------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
 | ![Predefined Image][predefined_image]        | `image(ImageName)` <br> **ImageName options:** heart, heartSmall, happy, smile, sad, confused, angry, asleep, surprised, silly, fabulous, meh, yes, no, triangle, triangleLeft, chessboard, diamond, diamondSmall, square, squareSmall, rabbit, cow, musicCrotchet, musicQuaver, musicQuavers, pitchfork, xmas, pacman, target, tshirt, rollerskate, duck, house, tortoise, butterfly, stickFigure, ghost, sword, giraffe, skull, umbrella, snake | `image(heart)` |

@@ -313,7 +313,7 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [user_defined_image]: https://github.com/user-attachments/assets/57ed4f74-2089-457a-8122-a1b9b3740d99
 
 
-### WeDo Specific Expressions
+### WeDo 
 
 
 

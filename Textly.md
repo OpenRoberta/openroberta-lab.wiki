@@ -320,9 +320,9 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 | Block (Image)                           | Textly Representation                        | Example                                  |
 |-----------------------------------------|----------------------------------------------|------------------------------------------|
 | ![Pink][pink] ![Purple][purple] ![Blue][blue] ![Green][green] ![LightGreen][lightgreen] ![Orange][orange] ![Red][red] ![White][white] ![Yellow][yellow] | `#color` <br> **Color options:** `#pink`, `#purple`, `#blue`, `#green`, `#lightgreen`, `#yellow`, `#orange`, `#red`, `#white`, `#rgb(XXXXXX)` | `#green`, `#rgb(008000)`        |
-| ![Gyro Sensor - isTilted][gyroSensor]  | `gyroSensor.isTilted(port, direction)` <br> **Port options:** Defined in robot configuration <br> **Direction options:** `up`, `down`, `back`, `front`, `no`, `any` | `gyroSensor.isTilted(port1, front)`      |
-| ![Infrared Sensor][infraredSensor]     | `infraredSensor(port)` <br> **Port options:** Defined in robot configuration | `infraredSensor(port2)`                  |
-| ![Keys Sensor][keysSensor]             | `keysSensor.isPressed(button)` <br> **Button options:** Defined in robot configuration | `keysSensor.isPressed(button1)`          |
+| ![Gyro Sensor - isTilted][gyroSensor]  | `wedo.gyroSensor.isTilted(port, direction)` <br> **Port options:** Defined in robot configuration <br> **Direction options:** `up`, `down`, `back`, `front`, `no`, `any` | `wedo.gyroSensor.isTilted(port1, front)`      |
+| ![Infrared Sensor][infraredSensor]     | `wedo.infraredSensor(port)` <br> **Port options:** Defined in robot configuration | `wedo.infraredSensor(port2)`                  |
+| ![Keys Sensor][keysSensor]             | `wedo.keysSensor.isPressed(button)` <br> **Button options:** Defined in robot configuration | `wedo.keysSensor.isPressed(button1)`          |
 | ![Timer Sensor][timerSensor]           | `timerSensor()`                              | `timerSensor()`                          |
 
 [pink]:https://github.com/user-attachments/assets/1ae679e3-82d7-454c-bdcd-3a271efd5ca9
@@ -338,5 +338,70 @@ Each expression can perform arithmetic, logical operations, and string manipulat
 [infraredSensor]: https://github.com/user-attachments/assets/f7faa9d1-d226-47c7-9c6c-8426ff8d05e8
 [keysSensor]: https://github.com/user-attachments/assets/07609df8-f15d-4b69-bde5-33fefd8635a9
 [timerSensor]: https://github.com/user-attachments/assets/23c14c51-adbc-446b-95c3-8cf5f268feb4
+
+### Ev3
+
+| **Block (Image)**                 | **Textly Representation**                                 | **Example**                                 |
+|-----------------------------------|-----------------------------------------------------------|---------------------------------------------|
+| ![Color1][color1] <br> ![Color2][color2] <br> ![Color3][color3] <br> ![Color4][color4] <br> ![Color5][color5] <br> ![Color6][color6] <br> ![Color7][color7] <br> ![Color8][color8]  | `#rgb(hex)` or `#colorName` <br> **Colors**: `#rgb(0057a6)` or `#blue`, `#rgb(585858)` or `#gray`, `#rgb(000000)` or `#black`, `#rgb(f7d117)` or `#yellow`, `#rgb(00642e)` or `#green`, `#rgb(b30006)` or `#red`, `#rgb(FFFFFF)` or `#white`, `#rgb(532115)` or `#brown` | `#rgb(0057a6)` <br> `#rgb(f7d117)` |
+| ![Connect1][connect1]             | `ev3.connectToRobot(expr)`                                | `ev3.connectToRobot("weDo")`                |
+| ![Connect2][connect2]             | `ev3.receiveMessage(expr)`                                | `ev3.receiveMessage(null)`                  |
+| ![Connect3][connect3]             | `ev3.waitForConnection()`                                 | `ev3.waitForConnection()`                   |
+| ![MotorSpeed1][motorspeed1]       | `ev3.getSpeedMotor(port)` <br> **Port options**: `A`, `B`, `C`, `D` | `ev3.getSpeedMotor(B)`                      |
+| ![Volume1][volume1]               | `ev3.getVolume()`                                          | `ev3.getVolume()`                           |
+| ![TouchSensor1][touchsensor1]      | `ev3.touchSensor.isPressed(port)` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.touchSensor.isPressed(1)`              |
+| ![Ultrasonic1][ultrasonic1] <br> ![Ultrasonic2][ultrasonic2]  | `ev3.ultrasonicSensor.getDistance(port)` <br> `ev3.ultrasonicSensor.getPresence(port)` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.ultrasonicSensor.getDistance(4)` <br> `ev3.ultrasonicSensor.getPresence(4)` |
+| ![ColorSensor1][colorsensor1]  | `ev3.colorSensor(mode, port)` <br> **Modes**: `colour`, `light`, `ambientlight`, `rgb` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.colorSensor(colour, 3)` <br> `ev3.colorSensor(light, 3)` |
+| ![Infrared1][infrared1] <br> ![Infrared2][infrared2] | `ev3.infraredSensor.getDistance(port)` <br> `ev3.infraredSensor.getPresence(port)` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.infraredSensor.getDistance(4)` <br> `ev3.infraredSensor.getPresence(4)` |
+| ![Encoder1][encoder1] <br> ![Encoder2][encoder2] <br> ![Encoder3][encoder3] | `ev3.encoderSensor.getDegree(port)` <br> `ev3.encoderSensor.getRotation(port)` <br> `ev3.encoderSensor.getDistance(port)` <br> **Port options**: `A`, `B`, `C`, `D` | `ev3.encoderSensor.getDegree(B)` <br> `ev3.encoderSensor.getRotation(B)` <br> `ev3.encoderSensor.getDistance(B)` |
+| ![KeysSensor1][keyssensor1] | `ev3.keysSensor.isPressed(button)` <br> **Buttons**: `up`, `down`, `left`, `right`, `escape`, `any` | `ev3.keysSensor.isPressed(up)` <br> `ev3.keysSensor.isPressed(any)` |
+| ![Gyro1][gyro1] <br> ![Gyro2][gyro2] | `ev3.gyroSensor.getAngle(port)` <br> `ev3.gyroSensor.getRate(port)` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.gyroSensor.getAngle(2)` <br> `ev3.gyroSensor.getRate(2)` |
+| ![Timer1][timer1]                 | `ev3.timerSensor(port)` <br> **Port options**: `1`, `2`, `3`, `4`, `5` | `ev3.timerSensor(1)` |
+| ![Sound1][sound1]                 | `ev3.soundSensor.getSoundLevel(port)` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.soundSensor.getSoundLevel(4)` |
+| ![HiTechCompass1][hitechcompass1] <br> ![HiTechCompass2][hitechcompass2] | `ev3.hiTechCompassSensor.getAngle(port)` <br> `ev3.hiTechCompassSensor.getCompass(port)` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.hiTechCompassSensor.getAngle(4)` <br> `ev3.hiTechCompassSensor.getCompass(4)` |
+| ![HiTechInfrared1][hitechinfrared1] <br> ![HiTechInfrared2][hitechinfrared2] | `ev3.hiTechInfraredSensor.getModulated(port)` <br> `ev3.hiTechInfraredSensor.getUnmodulated(port)` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.hiTechInfraredSensor.getModulated(4)` <br> `ev3.hiTechInfraredSensor.getUnmodulated(4)` |
+| ![HiTechColor1][hitechcolor1] | `ev3.hiTechColorSensor(mode, port)` <br> **Modes**: `colour`, `light`, `ambientlight`, `rgb` <br> **Port options**: `1`, `2`, `3`, `4` | `ev3.hiTechColorSensor(colour, 3)` <br> `ev3.hiTechColorSensor(rgb, 3)` |
+
+
+[color1]: https://github.com/user-attachments/assets/21afbd0d-7fd6-4d57-b099-7a95267ac1be
+[color2]: https://github.com/user-attachments/assets/55cddc0d-e63d-4b01-96a6-58c2d9cd5040
+[color3]: https://github.com/user-attachments/assets/3e2fa895-e42d-4f5c-9288-acb761632383
+[color4]: https://github.com/user-attachments/assets/18a40789-05e8-4d79-9564-b60d5ac154dc
+[color5]: https://github.com/user-attachments/assets/68b944b1-74b6-4117-ad3d-7788d1cb031a
+[color6]: https://github.com/user-attachments/assets/843f82c9-d789-4a22-971a-c0e0ff29894c
+[color7]: https://github.com/user-attachments/assets/42175b74-f53f-4f58-8957-ea906478b82f
+[color8]: https://github.com/user-attachments/assets/6fbd780b-5aa1-44a0-b8b6-8f0c7843b045
+[connect1]: https://github.com/user-attachments/assets/6ca711a5-229f-4299-9b6e-dafd269c37cf
+[connect2]: https://github.com/user-attachments/assets/5b6dc85e-800a-4ba3-a7d3-656114b684fe
+[connect3]: https://github.com/user-attachments/assets/ea4116b1-e069-431f-a1e1-052b15ee1dd3
+[motorspeed1]: https://github.com/user-attachments/assets/49a7bd6e-d980-40d6-8416-83da90022fc2
+[volume1]: https://github.com/user-attachments/assets/b503592d-aa0d-44a3-851c-35b9ed4e8a75
+[touchsensor1]: https://github.com/user-attachments/assets/129789ea-454b-4b50-94f3-64653b9bda7e
+[ultrasonic1]: https://github.com/user-attachments/assets/5810d279-94e5-44f6-b9af-ed2346453a96
+[ultrasonic2]: https://github.com/user-attachments/assets/b797b66a-b695-442e-91b4-f1b7c89aa60b
+[colorsensor1]: https://github.com/user-attachments/assets/4e93eccc-5889-4402-9caf-94a0a06c8d9c
+[infrared1]: https://github.com/user-attachments/assets/9ca310e5-a380-48de-b48f-06d36262a640
+[infrared2]: https://github.com/user-attachments/assets/3035460c-6daf-43e6-bc2c-6670ecd73a09
+[encoder1]: https://github.com/user-attachments/assets/c9656fd6-0504-400f-aa3b-d404e6fbc55e
+[encoder2]: https://github.com/user-attachments/assets/98f3a39c-2f2b-429e-8fab-ab891967cdcd
+[encoder3]: https://github.com/user-attachments/assets/8855dcb3-3a5a-45d4-9ba3-fa9ee7639f4c
+[keyssensor1]: https://github.com/user-attachments/assets/4ddc41d4-c105-40ae-b2fd-8577ff8f0e0e
+[gyro1]: https://github.com/user-attachments/assets/e36cccf7-cd8b-4d72-8f68-72cd258bfbfd
+[gyro2]: https://github.com/user-attachments/assets/5fdd86e5-ebae-4744-a354-8e18b368d073
+[timer1]: https://github.com/user-attachments/assets/524cfcf8-1a60-4a3c-90ac-00b3282e3f78
+[sound1]: https://github.com/user-attachments/assets/e024215f-b97c-449f-82d8-98650aa980f4
+[hitechcompass1]: https://github.com/user-attachments/assets/f6f2c69d-02e0-4335-82c4-ffbf958be297
+[hitechcompass2]: https://github.com/user-attachments/assets/503a9687-c9c8-4be4-b584-97847de39c40
+[hitechinfrared1]: https://github.com/user-attachments/assets/311b2f89-cb22-46ee-a429-eaca546adc2f
+[hitechinfrared2]: https://github.com/user-attachments/assets/c92e0cea-b24e-4d96-95ef-fd61bfe585ad
+[hitechcolor1]: https://github.com/user-attachments/assets/881f09b1-86fc-42f0-ac08-3dbcfa1175e2
+
+
+
+
+
+
+
+
 
 

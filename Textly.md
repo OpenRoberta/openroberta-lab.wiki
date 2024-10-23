@@ -10,12 +10,22 @@ The Expression block includes a combo box that allows users to select the approp
 
 Consider the mathematical expression:
 
-$$ \frac{\sqrt{31^2 + \sin^2(10)}}{e^{\pi}} $$
+$$ c = \sqrt{a^2 + b^2 - 2ab \cdot \cos(\gamma)} $$
 
 While this expression could be represented using multiple NEPO blocks, using the Expression block allows for a faster textual representation:
 
-sqrt(31^2 + sin(10)^2) / exp(pi)
+sqrt(a^2 + b^2 - 2\*a\*b * cos(gamma))
 
+For example, given:
+- a = 5
+- b = 7
+- gamma = $$\frac{\pi}{3} \$$ 
+
+To compute the value of \( c \) using the Law of Cosines, the corresponding NEPO program representation is as follows:
+![block_2](https://github.com/user-attachments/assets/cca32007-8c72-4aff-a3a3-cabdba63da76)
+When utilizing the **EvalExpr** block for a textual expression, the representation of the equation is:
+
+![block_3](https://github.com/user-attachments/assets/2c16e222-99bb-4e43-bbd6-a237be610740)
 
 # TextlyJava Expression Language Guide
 

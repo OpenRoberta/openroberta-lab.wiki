@@ -5,10 +5,12 @@ In this situation you would consider it a big advantage, if you had started your
 Exactly this question is answered by the command "git rebase develop". You are working in your branch "myFeature". Git returns to a common ancestor commit of both branches (that must exist, you departed from develop in the past!), saves all changes you have committed in your branch "myFeature" starting from that ancestor. Then it takes the _actual_ branch "develop" and applies your changes one after the other. There are two outcomes:
 
    + you didn't change resources that the other developers changed and the other developers didn't change resources you changed.
-   + you are lucky, nothing to do. Git says "fast forward" to express that. Fine.
+
+     _you are lucky, nothing to do. Git says "fast forward" to express that. Fine._
 
    + other developers and you changed the same resource, Git complains about a conflict. Fine too, but work.
-   + use a merge-tool (e.g. that builtin into eclipse) to solve the conflict by copying, ignoring or editing the resources one after the other, then commit your edit. This will complete the rebase. You have solved the problem.
+
+     _use a merge-tool (builtin into your IDE) to solve the conflict by copying, ignoring or editing the resources one after the other, then commit your edit. This will complete the rebase. You have solved the problem.
 
 In both cases your branch now originates from the current develop. If you have rebased, do not forget to run all tests!
 

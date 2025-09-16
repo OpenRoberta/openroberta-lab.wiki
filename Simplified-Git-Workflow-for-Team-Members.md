@@ -9,7 +9,7 @@ git status | list all files, that you created, modified or deleted
 git add --all | add all your changes for committing them.
 git commit -m "reasonable message" | commit into your local feature branch. coding, adding, committing may happen many times. All changes are local.
 ! | now everything is committed, the work is done, others should take advantage of your work
-git checkout develop | you need to know, what others have done since your branch diverged from develop. Thus: get their work ...
+git checkout develop; git pull | you need to know, what others have done since your branch diverged from develop. Thus: get their work ...
 git checkout myFeature | you have to check, whether work of others conflicts with your work
 git rebase develop | this is the crucial part. Read about the need of rebasing! We assume, that the rebase finished successfully. Run all unit tests. If errors pop up, you have to solve conflicts. If you are a beginner, get help!
 git checkout develop ; git merge myFeature | Hurry to checkout develop and merge your changes. If the rebase terminated with "fast forward", there should be no problem. The merge will terminate with "fast forward", too.

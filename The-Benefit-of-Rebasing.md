@@ -10,7 +10,7 @@ Exactly this question is answered by the command "git rebase develop". You are w
 
    + other developers and you changed the same resource, Git complains about a conflict. Fine too, but work.
 
-     _use a merge-tool (builtin into your IDE) to solve the conflict by copying, ignoring or editing the resources one after the other, then commit your edit. This will complete the rebase. You have solved the problem.
+     _use a merge-tool (builtin into your IDE) to solve the conflict by copying, ignoring or editing the resources one after the other, then commit your edit. This will complete the rebase. You have solved the problem._
 
 In both cases your branch now originates from the current develop. If you have rebased, do not forget to run all tests!
 
